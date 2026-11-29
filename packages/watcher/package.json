@@ -9,7 +9,8 @@
   "scripts": {
     "start": "node src/index.ts",
     "once": "node src/index.ts --once",
-    "test": "node --test src/*.test.ts"
+    "test": "node --test src/*.test.ts",
+    "attest": "node src/attest.ts"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "17.4.0"
