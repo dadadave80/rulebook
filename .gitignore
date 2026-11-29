@@ -8,3 +8,7 @@ node_modules/
 # Stellar CLI config (can hold keys)
 .stellar/
 .soroban/
+
+# Local runtime data and test snapshots
+data/
+**/test_snapshots/

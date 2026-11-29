@@ -1,5 +1,16 @@
 #![no_std]
-use soroban_sdk::{contract, contractimpl, contracttype, Address, BytesN, Env, Vec};
+use soroban_sdk::{
+    contract, contracterror, contractevent, contractimpl, contracttype,
+    token::{StellarAssetClient, TokenClient},
+    Address, BytesN, Env, Vec,
+};
+
+#[cfg(test)]
+mod test;
+
+const DAY: u32 = 17_280;
+const BUMP_THRESHOLD: u32 = 7 * DAY;
+const BUMP_TO: u32 = 30 * DAY;
 
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -17,13 +28,146 @@ pub enum DataKey {
     Token,
     FreezeAuthorities,
     ClawbackAuthorities,
+    Officer(Address),
+    Case(u64),
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Case {
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+    pub opened_by: Address,
+    pub open: bool,
+}
+
+#[contracterror]
+#[derive(Copy, Clone, Debug, Eq, PartialEq, PartialOrd, Ord)]
+#[repr(u32)]
+pub enum Error {
+    NotOfficer = 1,
+    CaseExists = 2,
+    CaseNotFound = 3,
+    CaseNotOpen = 4,
+    AuthorityNotPermitted = 5,
+    InvalidAmount = 6,
+    AdminCannotBeOfficer = 7,
+}
+
+#[contractevent]
+pub struct OfficerSet {
+    #[topic]
+    pub officer: Address,
+    pub enabled: bool,
+}
+
+#[contractevent]
+pub struct TokenAdminSet {
+    pub new_admin: Address,
+}
+
+#[contractevent]
+pub struct CaseOpened {
+    #[topic]
+    pub case_id: u64,
+    pub officer: Address,
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+}
+
+#[contractevent]
+pub struct CaseClosed {
+    #[topic]
+    pub case_id: u64,
+    pub officer: Address,
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+}
+
+#[contractevent]
+pub struct Frozen {
+    #[topic]
+    pub case_id: u64,
+    #[topic]
+    pub account: Address,
+    pub officer: Address,
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+    pub balance: i128,
+}
+
+#[contractevent]
+pub struct Unfrozen {
+    #[topic]
+    pub case_id: u64,
+    #[topic]
+    pub account: Address,
+    pub officer: Address,
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+}
+
+#[contractevent]
+pub struct ClawedBack {
+    #[topic]
+    pub case_id: u64,
+    #[topic]
+    pub account: Address,
+    pub officer: Address,
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+    pub amount: i128,
+}
+
+fn bump_instance(env: &Env) {
+    env.storage().instance().extend_ttl(BUMP_THRESHOLD, BUMP_TO);
+}
+
+fn admin(env: &Env) -> Address {
+    env.storage().instance().get(&DataKey::Admin).unwrap()
+}
+
+fn token(env: &Env) -> Address {
+    env.storage().instance().get(&DataKey::Token).unwrap()
+}
+
+fn authorities(env: &Env, key: &DataKey) -> Vec<Authority> {
+    env.storage().instance().get(key).unwrap()
+}
+
+fn require_officer(env: &Env, officer: &Address) -> Result<(), Error> {
+    officer.require_auth();
+    let key = DataKey::Officer(officer.clone());
+    if !env.storage().persistent().has(&key) {
+        return Err(Error::NotOfficer);
+    }
+    env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
+    bump_instance(env);
+    Ok(())
+}
+
+fn open_case_of(env: &Env, case_id: u64) -> Result<Case, Error> {
+    let key = DataKey::Case(case_id);
+    let case: Case = env.storage().persistent().get(&key).ok_or(Error::CaseNotFound)?;
+    if !case.open {
+        return Err(Error::CaseNotOpen);
+    }
+    env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
+    Ok(case)
+}
+
+fn permits(env: &Env, key: &DataKey, case: &Case) -> Result<(), Error> {
+    if authorities(env, key).contains(case.authority) {
+        Ok(())
+    } else {
+        Err(Error::AuthorityNotPermitted)
+    }
 }
 
 #[contract]
 pub struct CaseFreeze;
 
 #[contractimpl]
-#[allow(unused_variables)]
 impl CaseFreeze {
     /// `freeze_authorities` and `clawback_authorities` come from the jurisdiction's
     /// rule set and decide which authorities can order each action.
@@ -41,48 +185,146 @@ impl CaseFreeze {
         s.set(&DataKey::ClawbackAuthorities, &clawback_authorities);
     }
 
-    /// Admin only. Hands the token's admin role to another contract.
-    pub fn set_token_admin(new_admin: Address) {
-        unimplemented!()
+    /// Admin only. Adds or removes an officer.
+    pub fn set_officer(env: Env, officer: Address, enabled: bool) -> Result<(), Error> {
+        let admin = admin(&env);
+        admin.require_auth();
+        if officer == admin {
+            return Err(Error::AdminCannotBeOfficer);
+        }
+        let key = DataKey::Officer(officer.clone());
+        if enabled {
+            env.storage().persistent().set(&key, &());
+            env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
+        } else {
+            env.storage().persistent().remove(&key);
+        }
+        bump_instance(&env);
+        OfficerSet { officer, enabled }.publish(&env);
+        Ok(())
     }
 
-    pub fn open_case(officer: Address, case_id: u64, authority: Authority, reference_hash: BytesN<32>) {
-        unimplemented!()
+    /// Admin only. Hands the token's admin role to another address.
+    pub fn set_token_admin(env: Env, new_admin: Address) {
+        admin(&env).require_auth();
+        StellarAssetClient::new(&env, &token(&env)).set_admin(&new_admin);
+        bump_instance(&env);
+        TokenAdminSet { new_admin }.publish(&env);
     }
 
-    pub fn close_case(officer: Address, case_id: u64) {
-        unimplemented!()
+    pub fn open_case(
+        env: Env,
+        officer: Address,
+        case_id: u64,
+        authority: Authority,
+        reference_hash: BytesN<32>,
+    ) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        let key = DataKey::Case(case_id);
+        if env.storage().persistent().has(&key) {
+            return Err(Error::CaseExists);
+        }
+        let listed = authorities(&env, &DataKey::FreezeAuthorities).contains(authority)
+            || authorities(&env, &DataKey::ClawbackAuthorities).contains(authority);
+        if !listed {
+            return Err(Error::AuthorityNotPermitted);
+        }
+        let case = Case {
+            authority,
+            reference_hash: reference_hash.clone(),
+            opened_by: officer.clone(),
+            open: true,
+        };
+        env.storage().persistent().set(&key, &case);
+        env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
+        CaseOpened { case_id, officer, authority, reference_hash }.publish(&env);
+        Ok(())
+    }
+
+    /// Unfreeze accounts before closing; afterwards unfreezing needs a new case.
+    pub fn close_case(env: Env, officer: Address, case_id: u64) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        let mut case = open_case_of(&env, case_id)?;
+        case.open = false;
+        env.storage().persistent().set(&DataKey::Case(case_id), &case);
+        CaseClosed {
+            case_id,
+            officer,
+            authority: case.authority,
+            reference_hash: case.reference_hash,
+        }
+        .publish(&env);
+        Ok(())
     }
 
     /// Fails unless the case is open and its authority is in `freeze_authorities`.
-    pub fn freeze(officer: Address, case_id: u64, account: Address) {
-        unimplemented!()
+    pub fn freeze(env: Env, officer: Address, case_id: u64, account: Address) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        let case = open_case_of(&env, case_id)?;
+        permits(&env, &DataKey::FreezeAuthorities, &case)?;
+        let token = token(&env);
+        StellarAssetClient::new(&env, &token).set_authorized(&account, &false);
+        let balance = TokenClient::new(&env, &token).balance(&account);
+        Frozen {
+            case_id,
+            account,
+            officer,
+            authority: case.authority,
+            reference_hash: case.reference_hash,
+            balance,
+        }
+        .publish(&env);
+        Ok(())
     }
 
     /// Fails unless the case is open.
-    pub fn unfreeze(officer: Address, case_id: u64, account: Address) {
-        unimplemented!()
+    pub fn unfreeze(env: Env, officer: Address, case_id: u64, account: Address) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        let case = open_case_of(&env, case_id)?;
+        StellarAssetClient::new(&env, &token(&env)).set_authorized(&account, &true);
+        Unfrozen {
+            case_id,
+            account,
+            officer,
+            authority: case.authority,
+            reference_hash: case.reference_hash,
+        }
+        .publish(&env);
+        Ok(())
     }
 
     /// Fails unless the case is open and its authority is in `clawback_authorities`.
-    pub fn clawback(officer: Address, case_id: u64, account: Address, amount: i128) {
-        unimplemented!()
+    pub fn clawback(
+        env: Env,
+        officer: Address,
+        case_id: u64,
+        account: Address,
+        amount: i128,
+    ) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        if amount <= 0 {
+            return Err(Error::InvalidAmount);
+        }
+        let case = open_case_of(&env, case_id)?;
+        permits(&env, &DataKey::ClawbackAuthorities, &case)?;
+        StellarAssetClient::new(&env, &token(&env)).clawback(&account, &amount);
+        ClawedBack {
+            case_id,
+            account,
+            officer,
+            authority: case.authority,
+            reference_hash: case.reference_hash,
+            amount,
+        }
+        .publish(&env);
+        Ok(())
     }
-}
 
-#[cfg(test)]
-mod test {
-    use super::*;
-    use soroban_sdk::{testutils::Address as _, vec};
+    pub fn get_case(env: Env, case_id: u64) -> Option<Case> {
+        env.storage().persistent().get(&DataKey::Case(case_id))
+    }
 
-    #[test]
-    fn registers() {
-        let env = Env::default();
-        let freeze = vec![&env, Authority::CourtOrder, Authority::SanctionsDesignation];
-        let clawback = vec![&env, Authority::CourtOrder];
-        env.register(
-            CaseFreeze,
-            (Address::generate(&env), Address::generate(&env), freeze, clawback),
-        );
+    pub fn is_officer(env: Env, officer: Address) -> bool {
+        env.storage().persistent().has(&DataKey::Officer(officer))
     }
 }
