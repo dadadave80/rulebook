@@ -12,12 +12,12 @@
   },
   "case_authorities": {
     "value": {
-      "freeze": ["CourtOrder", "RegulatoryDirective", "FiuInstruction"],
+      "freeze": ["CourtOrder", "RegulatoryDirective", "FiuInstruction", "SanctionsDesignation"],
       "clawback": ["CourtOrder", "RegulatoryDirective"]
     },
     "source": "cbn-nsva",
-    "ref": "37.3(a)-(b)",
-    "note": "FiuInstruction is an NFIU instruction. Burning frozen tokens needs a court order or regulatory directive. Section 26.8.2 separately requires freezing without delay when assets of a sanctions-designated person are found."
+    "ref": "37.3(a)-(b), 26.8.2",
+    "note": "FiuInstruction is an NFIU instruction. Burning frozen tokens needs a court order or regulatory directive. SanctionsDesignation covers section 26.8.2, which requires freezing without delay when assets of a sanctions-designated person are found."
   },
   "freeze_notice": {
     "value": { "within_hours": 24, "to": ["CBN", "NFIU"] },

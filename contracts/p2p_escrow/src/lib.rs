@@ -1,5 +1,13 @@
 #![no_std]
-use soroban_sdk::{contract, contractimpl, Address, Bytes, BytesN};
+use soroban_sdk::{contract, contractimpl, contracttype, Address, Bytes, BytesN, Env};
+
+#[contracttype]
+#[derive(Clone)]
+pub enum DataKey {
+    Admin,
+    Token,
+    AttesterPublicKey,
+}
 
 #[contract]
 pub struct P2pEscrow;
@@ -7,8 +15,11 @@ pub struct P2pEscrow;
 #[contractimpl]
 #[allow(unused_variables)]
 impl P2pEscrow {
-    pub fn init(admin: Address, token: Address, attester_public_key: BytesN<32>) {
-        unimplemented!()
+    pub fn __constructor(env: Env, admin: Address, token: Address, attester_public_key: BytesN<32>) {
+        let s = env.storage().instance();
+        s.set(&DataKey::Admin, &admin);
+        s.set(&DataKey::Token, &token);
+        s.set(&DataKey::AttesterPublicKey, &attester_public_key);
     }
 
     pub fn open_trade(seller: Address, buyer: Address, amount: i128, expiry: u64) -> u64 {
@@ -29,11 +40,12 @@ impl P2pEscrow {
 #[cfg(test)]
 mod test {
     use super::*;
-    use soroban_sdk::Env;
+    use soroban_sdk::testutils::Address as _;
 
     #[test]
     fn registers() {
         let env = Env::default();
-        env.register(P2pEscrow, ());
+        let key = BytesN::from_array(&env, &[0; 32]);
+        env.register(P2pEscrow, (Address::generate(&env), Address::generate(&env), key));
     }
 }

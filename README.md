@@ -36,7 +36,7 @@ Ghana's rule set leaves its freeze-reporting, P2P identity and reserve values op
 
 | Module | What it enforces | Status |
 | --- | --- | --- |
-| `case_freeze` | Freezes, unfreezes or claws back a wallet only against an open case (court order, regulatory directive or financial intelligence unit instruction). The jurisdiction's rule set decides which authority can order which action. Every action emits an event for the regulator notice the jurisdiction requires (Nigeria: the CBN within 24 hours). | Build week |
+| `case_freeze` | Freezes, unfreezes or claws back a wallet only against an open case (court order, regulatory directive, financial intelligence unit instruction or sanctions designation). The jurisdiction's rule set decides which authority can order which action. Every action emits an event for the regulator notice the jurisdiction requires (Nigeria: the CBN within 24 hours). | Build week |
 | `p2p_escrow` | Releases escrowed tokens only after a KYC provider's signed identity-match attestation (Nigeria: name and BVN on the paying bank account) is verified onchain. Refunds the seller after a timeout. | Build week |
 | `reserve_guard` | Blocks minting unless the latest custodian attestation shows reserves at or above the jurisdiction's required ratio (Nigeria: 102% of supply). | Stretch goal |
 | `watcher` | Reads contract events from Stellar RPC and drafts the regulator notice each jurisdiction requires. | Build week |
@@ -62,13 +62,13 @@ Rule set (NG, GH, …) ── authorities, deadlines, identity checks, ratios �
 ## Why Stellar
 
 - **Rules live in the asset.** Soroban contracts enforce controls at the token level, so an app backend can't skip them.
-- **Issuer controls are built in.** The Stellar Asset Contract gives its admin authorization and clawback, and OpenZeppelin's Stellar token library adds pluggable compliance hooks.
+- **Issuer controls are built in.** The Stellar Asset Contract gives its admin authorization, clawback and minting, so Rulebook's contracts can hold that role and enforce the rules on every use.
 - **Every action is auditable.** Contract events give auditors and regulators a verifiable record of each freeze, release and mint.
 - **Checks are cheap.** Sub-cent fees and fast settlement make a compliance check on every trade affordable.
 
 ## Tech stack
 
-- Contracts: Rust, `soroban-sdk`, OpenZeppelin Stellar contracts
+- Contracts: Rust, `soroban-sdk`, Stellar Asset Contract
 - Watcher: TypeScript, `@stellar/stellar-sdk`
 - Dashboard: Next.js
 - Network: Stellar testnet only
