@@ -76,10 +76,11 @@ function Dashboard({ feed }: { feed: Feed }) {
               ) : (
                 <>
                   <p>
-                    To: {n.to.join(", ")}{" "}
+                    To: {n.to.join(", ")}
+                    {n.to_if_relevant?.length ? `; also ${n.to_if_relevant.join(", ")} where relevant` : ""}{" "}
                     {overdue && <span className="rounded bg-red-600 px-1.5 text-white">overdue</span>}
                   </p>
-                  <p>Deadline: {n.deadline && when(n.deadline)}</p>
+                  <p>Deadline: {n.without_delay ? "without delay" : n.deadline && when(n.deadline)}</p>
                   <p className="text-neutral-600 dark:text-neutral-400">{n.rule_note}</p>
                 </>
               )}

@@ -9,20 +9,38 @@ const rules: RuleSet[] = readdirSync(dir).map((f) => JSON.parse(readFileSync(new
 const withValue = rules.find((r) => r.freeze_notice.value !== null)!;
 const pending = rules.find((r) => r.freeze_notice.value === null)!;
 
-const action = (kind: string, rs: RuleSet): Action => ({
+type Recipients = { within_hours?: number; without_delay?: boolean; to: string[]; to_if_relevant?: string[]; ref?: string };
+type NoticeRule = Recipients & { within_hours: number; by_authority?: Record<string, Recipients> };
+const v = withValue.freeze_notice.value as NoticeRule;
+const AUTHORITIES = ["CourtOrder", "RegulatoryDirective", "FiuInstruction", "SanctionsDesignation"];
+const plain = AUTHORITIES.find((x) => !v.by_authority?.[x])!;
+
+const action = (kind: string, rs: RuleSet, authority = plain): Action => ({
   id: "1", jurisdiction: rs.jurisdiction, kind, case_id: "7", account: "GACCOUNT", amount: "100",
-  balance: "1000", authority: "CourtOrder", reference_hash: "ab", officer: "GOFFICER",
+  balance: "1000", authority, reference_hash: "ab", officer: "GOFFICER",
   ledger: 1, at: "2026-11-30T10:00:00.000Z", tx: "tx",
 });
 
-test("frozen action uses the rule set's deadline and recipients", () => {
+test("default authority uses the rule set's deadline and recipients", () => {
   const n = draft(action("frozen", withValue), withValue)!;
-  const v = withValue.freeze_notice.value as { within_hours: number; to: string[] };
   assert.equal(Date.parse(n.deadline!) - Date.parse(n.occurred_at), v.within_hours * 3_600_000);
   assert.deepEqual(n.to, v.to);
+  assert.deepEqual(n.to_if_relevant, v.to_if_relevant ?? []);
   assert.equal(n.rule_ref, withValue.freeze_notice.ref);
   assert.equal(n.status, "draft");
   assert.match(n.body, /balance 1000/);
+});
+
+test("per-authority entries replace the default recipients and timing", () => {
+  for (const [authority, o] of Object.entries(v.by_authority ?? {})) {
+    const n = draft(action("frozen", withValue, authority), withValue)!;
+    assert.deepEqual(n.to, o.to, authority);
+    assert.deepEqual(n.to_if_relevant, o.to_if_relevant ?? [], authority);
+    assert.equal(n.without_delay, !!o.without_delay, authority);
+    if (o.without_delay) assert.equal(n.deadline, n.occurred_at, authority);
+    else assert.equal(Date.parse(n.deadline!) - Date.parse(n.occurred_at), (o.within_hours ?? v.within_hours) * 3_600_000);
+    assert.equal(n.rule_ref, o.ref ?? withValue.freeze_notice.ref, authority);
+  }
 });
 
 test("clawback notice includes the amount", () => {

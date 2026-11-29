@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-29T22:06:21.115Z",
+  "generated_at": "2026-11-29T23:40:12.417Z",
   "network": "testnet",
-  "cursor": "0025740890056163327-4294967295",
-  "last_ledger": 5993267,
+  "cursor": "0025745726189338623-4294967295",
+  "last_ledger": 5994393,
   "rule_sets": [
     {
       "jurisdiction": "GH",
@@ -23,8 +23,8 @@
         },
         "freeze_notice": {
           "value": null,
-          "ref": "13(3)",
-          "note": "No freeze-reporting deadline found. Separately, SEC sandbox firms must report material incidents, including fraud events, to the SEC within 24 hours.",
+          "ref": null,
+          "note": "No freeze-reporting deadline found. For context only: SEC sandbox firms must report material incidents, including fraud events, to the SEC within 24 hours (SEC/GUI/001/03/2026, 13(3)); that is not a freeze-reporting rule.",
           "source": {
             "title": "Securities Industry (Regulatory Sandbox Licensing) Guidelines 2026 (SEC/GUI/001/03/2026)",
             "issuer": "Securities and Exchange Commission, Ghana",
@@ -81,24 +81,45 @@
             "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
             "issuer": "Central Bank of Nigeria",
             "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-            "in_force": "2026-11-05"
+            "in_force": "2026-11-05",
+            "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
           }
         },
         "freeze_notice": {
           "value": {
             "within_hours": 24,
             "to": [
-              "CBN",
+              "CBN"
+            ],
+            "to_if_relevant": [
               "NFIU"
-            ]
+            ],
+            "by_authority": {
+              "FiuInstruction": {
+                "to": [
+                  "CBN",
+                  "NFIU"
+                ]
+              },
+              "SanctionsDesignation": {
+                "without_delay": true,
+                "to": [
+                  "Nigeria Sanctions Committee",
+                  "NFIU",
+                  "CBN"
+                ],
+                "ref": "26.8.2(c), 26.18.4"
+              }
+            }
           },
-          "ref": "26.18.4",
-          "note": "Every use of freeze, block or burn functions is reported to the CBN, and also to the NFIU when the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions.",
+          "ref": "26.18.4; Schedule 7",
+          "note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
           "source": {
             "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
             "issuer": "Central Bank of Nigeria",
             "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-            "in_force": "2026-11-05"
+            "in_force": "2026-11-05",
+            "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
           }
         },
         "p2p_identity_check": {
@@ -112,18 +133,20 @@
             "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
             "issuer": "Central Bank of Nigeria",
             "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-            "in_force": "2026-11-05"
+            "in_force": "2026-11-05",
+            "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
           }
         },
         "min_reserve_bps": {
           "value": 10200,
-          "ref": "24.4, 24.52",
+          "ref": "24.2, 24.4, 24.52",
           "note": "Full 1:1 backing plus overcollateralisation of at least 2%.",
           "source": {
             "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
             "issuer": "Central Bank of Nigeria",
             "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-            "in_force": "2026-11-05"
+            "in_force": "2026-11-05",
+            "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
           }
         }
       }
@@ -239,20 +262,24 @@
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
       "occurred_at": "2026-11-29T22:03:05Z",
       "deadline": "2026-11-30T22:03:05.000Z",
+      "without_delay": false,
       "to": [
-        "CBN",
+        "CBN"
+      ],
+      "to_if_relevant": [
         "NFIU"
       ],
-      "rule_ref": "26.18.4",
-      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN, and also to the NFIU when the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions.",
+      "rule_ref": "26.18.4; Schedule 7",
+      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
       "rule_source": {
         "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
         "issuer": "Central Bank of Nigeria",
         "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-        "in_force": "2026-11-05"
+        "in_force": "2026-11-05",
+        "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
       },
       "status": "draft",
-      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989769 (CourtOrder; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), balance 10000000000 at 2026-11-29T22:03:05Z, tx 4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c. Rule: Nigeria 26.18.4.",
+      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989769 (CourtOrder; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), balance 10000000000 at 2026-11-29T22:03:05Z, tx 4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c. Rule: Nigeria 26.18.4; Schedule 7.",
       "tx": "4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c"
     },
     {
@@ -263,20 +290,24 @@
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
       "occurred_at": "2026-11-29T22:03:15Z",
       "deadline": "2026-11-30T22:03:15.000Z",
+      "without_delay": false,
       "to": [
-        "CBN",
+        "CBN"
+      ],
+      "to_if_relevant": [
         "NFIU"
       ],
-      "rule_ref": "26.18.4",
-      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN, and also to the NFIU when the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions.",
+      "rule_ref": "26.18.4; Schedule 7",
+      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
       "rule_source": {
         "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
         "issuer": "Central Bank of Nigeria",
         "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-        "in_force": "2026-11-05"
+        "in_force": "2026-11-05",
+        "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
       },
       "status": "draft",
-      "body": "clawed_back of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989769 (CourtOrder; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), amount 1000000000 at 2026-11-29T22:03:15Z, tx a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0. Rule: Nigeria 26.18.4.",
+      "body": "clawed_back of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989769 (CourtOrder; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), amount 1000000000 at 2026-11-29T22:03:15Z, tx a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0. Rule: Nigeria 26.18.4; Schedule 7.",
       "tx": "a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0"
     },
     {
@@ -287,20 +318,23 @@
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
       "occurred_at": "2026-11-29T22:03:55Z",
       "deadline": "2026-11-30T22:03:55.000Z",
+      "without_delay": false,
       "to": [
         "CBN",
         "NFIU"
       ],
-      "rule_ref": "26.18.4",
-      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN, and also to the NFIU when the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions.",
+      "to_if_relevant": [],
+      "rule_ref": "26.18.4; Schedule 7",
+      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
       "rule_source": {
         "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
         "issuer": "Central Bank of Nigeria",
         "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
-        "in_force": "2026-11-05"
+        "in_force": "2026-11-05",
+        "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
       },
       "status": "draft",
-      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989770 (FiuInstruction; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), balance 9000000000 at 2026-11-29T22:03:55Z, tx 93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9. Rule: Nigeria 26.18.4.",
+      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989770 (FiuInstruction; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), balance 9000000000 at 2026-11-29T22:03:55Z, tx 93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9. Rule: Nigeria 26.18.4; Schedule 7.",
       "tx": "93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9"
     }
   ],

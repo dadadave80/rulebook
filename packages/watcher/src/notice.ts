@@ -37,7 +37,9 @@ export type Notice = {
   account: string | null;
   occurred_at: string;
   deadline: string | null;
+  without_delay: boolean;
   to: string[];
+  to_if_relevant: string[];
   rule_ref: string | null;
   rule_note: string;
   rule_source: { title: string; url: string } | null;
@@ -49,11 +51,18 @@ export type Notice = {
 // Actions that get a notice. A neutral default, not a claim about any one jurisdiction.
 export const NOTICE_ACTIONS = ["frozen", "clawed_back"];
 
+type Recipients = { within_hours?: number; without_delay?: boolean; to: string[]; to_if_relevant?: string[]; ref?: string };
+type NoticeRule = Recipients & { within_hours: number; by_authority?: Record<string, Recipients> };
+
 export function draft(a: Action, rs: RuleSet): Notice | null {
   if (!NOTICE_ACTIONS.includes(a.kind)) return null;
   const rule = rs.freeze_notice;
-  const value = rule.value as { within_hours: number; to: string[] } | null;
-  const ref = rule.ref ?? null;
+  const base = rule.value as NoticeRule | null;
+  // A per-authority entry replaces the default recipients; it keeps the default deadline unless it sets its own.
+  const override = base && a.authority ? base.by_authority?.[a.authority] : undefined;
+  const value: Recipients | null = base && (override ?? base);
+  const ref = value?.ref ?? rule.ref ?? null;
+  const hours = value?.within_hours ?? base?.within_hours;
   const detail = a.kind === "clawed_back" ? `, amount ${a.amount}` : `, balance ${a.balance}`;
   return {
     id: a.id,
@@ -62,10 +71,14 @@ export function draft(a: Action, rs: RuleSet): Notice | null {
     case_id: a.case_id,
     account: a.account,
     occurred_at: a.at,
-    deadline: value
-      ? new Date(Date.parse(a.at) + value.within_hours * 3_600_000).toISOString()
-      : null,
+    deadline: !value
+      ? null
+      : value.without_delay
+        ? a.at
+        : new Date(Date.parse(a.at) + (hours ?? 0) * 3_600_000).toISOString(),
+    without_delay: !!value?.without_delay,
     to: value ? value.to : [],
+    to_if_relevant: value?.to_if_relevant ?? [],
     rule_ref: ref,
     rule_note: rule.note,
     rule_source: rs.sources[rule.source] ?? null,

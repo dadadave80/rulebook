@@ -61,7 +61,7 @@ Rule set (NG, GH, …) ── authorities, deadlines, identity checks, ratios �
 
 ## Why Stellar
 
-- **Rules live in the asset.** Soroban contracts enforce controls at the token level, so an app backend can't skip them.
+- **Rules live in the asset.** Soroban contracts enforce controls at the token level, so an app backend can't skip them for transfers (see the known limits below for what a freeze doesn't reach yet).
 - **Issuer controls are built in.** The Stellar Asset Contract gives its admin authorization, clawback and minting, so Rulebook's contracts can hold that role and enforce the rules on every use.
 - **Every action is auditable.** Contract events give auditors and regulators a verifiable record of each freeze, release and mint.
 - **Checks are cheap.** Sub-cent fees and fast settlement make a compliance check on every trade affordable.
@@ -126,7 +126,10 @@ The current testnet addresses are in [`deployments/testnet.json`](deployments/te
 
 - An admin allowlists officers. Officers open cases and act on them; the contract checks the case's authority against the rule set for each action. Officers are trusted to record the right authority and target, and a case is not bound to one account.
 - `case_freeze` holds the token's admin role, and deploy locks the issuer account, so freezes, clawbacks and minting go through the contracts. The `case_freeze` admin can still hand the role on with `set_token_admin`; the dashboard flags that in red.
-- A freeze deauthorises the holder's trustline. Existing DEX offers can still fill, and clawback cannot reach amounts locked in offers. An account without a trustline cannot be frozen.
+- A freeze deauthorises the holder's trustline, which blocks transfers, new offers and new claimable balances. It does not reach value the holder already parked elsewhere: existing DEX offers can still fill, liquidity-pool shares can still be withdrawn, and claimable balances created before the freeze can still be claimed. Clawback can't reach amounts locked in offers. Locking the issuer removes the classic operations that could recover these, so the next deployment needs a different issuer model (for example, keeping the issuer as a multisig account).
+- A freeze doesn't follow the holder to a new trustline: once a frozen balance is empty, the trustline can be removed and re-added, and it comes back authorized because the issuer doesn't require authorization. An address without a trustline can't be frozen in advance.
+- `freeze` takes one account per call, so freezing several linked wallets one after another gives the others time to move funds. A single call that opens the case and freezes all named accounts is planned.
+- Clawing back from the escrow contract's own address would take other sellers' funds; seizing one trade's escrow needs a dedicated function, which is planned.
 - The P2P attester is a mock: it signs after checking nothing. A real one would confirm the payment came from an account matching the rule set's identity fields, such as name and BVN in Nigeria. The signature covers a purpose tag, the network, the escrow contract, the trade, the buyer and the expiry, so it can't be replayed on another trade, contract or network.
 - Stellar RPC keeps events for about a week, so [`deployments/testnet-feed.json`](deployments/testnet-feed.json) keeps a copy of the last demo run.
 

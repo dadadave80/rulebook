@@ -70,6 +70,10 @@ The first topic is the event name. Other fields are a data map.
 
 Events carry no jurisdiction. The watcher maps contract addresses to jurisdictions through `deployments/testnet.json`.
 
+## Notice recipients
+
+`freeze_notice.value` holds the default deadline and recipients (`to`, plus `to_if_relevant` for recipients that apply only in some cases) and an optional `by_authority` map whose entries replace the default recipients for that authority. An entry with `without_delay: true` sets the deadline to the time of the action. The Nigeria rule set uses it for sanctions-designation freezes (26.8.2(c)).
+
 ## Watcher feed
 
 `packages/watcher` polls Stellar RPC `getEvents` for the deployed contracts and writes `data/feed.json`: `rule_sets` (every file in `rules/`), `cases`, `actions`, `notices`, `trades` and the raw `events`, plus the RPC cursor so it resumes where it stopped. Notices are drafted for `frozen` and `clawed_back`; that choice is a neutral default, not a claim about any jurisdiction. The dashboard reads the feed, or `deployments/testnet-feed.json` when there is no live one.
@@ -78,8 +82,12 @@ Events carry no jurisdiction. The watcher maps contract addresses to jurisdictio
 
 - Officers are trusted to record the right authority and target. A case is not bound to one account, and any open case can unfreeze any account.
 - The `case_freeze` admin can move the token admin role out of Rulebook with `set_token_admin`.
-- A freeze clears the trustline's authorized flag and sets "authorized to maintain liabilities", so existing DEX offers can still fill, and clawback cannot reach amounts locked in offers.
-- An account without a trustline can't be frozen. Freezing the escrow contract's own balance would block every trade, so officers must not target it.
+- A freeze clears the trustline's authorized flag and sets "authorized to maintain liabilities" (soroban-env-host `balance.rs`: "so offers don't need to get pulled and pool shares don't get redeemed"). Existing DEX offers can still fill, liquidity-pool shares can still be withdrawn, and claimable balances created before the freeze can still be claimed. Clawback can't reach offer liabilities. The classic operations that would recover these need the issuer, which deploy locks. Testnet experiments with a retained 2-of-2 issuer recovered all of them.
+- The issuer doesn't set `AUTH_REQUIRED`, so a trustline removed at zero balance and re-added comes back authorized, and an address with no trustline can't be frozen ahead of time. `AUTH_REQUIRED` can't be added after the issuer is locked.
+- `freeze` covers one account per call. A testnet red-team run moved 2,000 of 3,000 tokens out of linked wallets between sequential freezes; an atomic open-and-freeze call is planned.
+- Clawing back from the escrow contract's own balance leaves the trade open, and a later refund would pay out other sellers' funds. A per-trade `seize` is planned.
+- No pause exists; the Stellar Asset Contract has none, and a per-account freeze needs an open case.
+- Freezing the escrow contract's own balance would block every trade, so officers must not target it.
 - The attester is a mock. There is one attester key and no way to rotate it yet.
 - Records last about 30 days without activity before relying on Stellar's state restoration. RPC keeps events for about a week.
 - `reserve_guard` is a stub; minting under a reserve check needs a decision on how it shares the token admin role with `case_freeze`.

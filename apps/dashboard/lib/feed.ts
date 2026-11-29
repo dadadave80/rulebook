@@ -44,7 +44,9 @@ export type Notice = {
   account: string | null;
   occurred_at: string;
   deadline: string | null;
+  without_delay?: boolean;
   to: string[];
+  to_if_relevant?: string[];
   rule_ref: string | null;
   rule_note: string;
   rule_source: Source;

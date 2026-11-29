@@ -30,8 +30,7 @@
   "freeze_notice": {
     "value": null,
     "source": "sec-sandbox",
-    "ref": "13(3)",
-    "note": "No freeze-reporting deadline found. Separately, SEC sandbox firms must report material incidents, including fraud events, to the SEC within 24 hours."
+    "note": "No freeze-reporting deadline found. For context only: SEC sandbox firms must report material incidents, including fraud events, to the SEC within 24 hours (SEC/GUI/001/03/2026, 13(3)); that is not a freeze-reporting rule."
   },
   "p2p_identity_check": {
     "value": null,
