@@ -4,7 +4,7 @@
 
 Rulebook is an open-source toolkit that turns the compliance controls virtual-asset regulators require into onchain checks. Each jurisdiction's requirements live in its own rule set, starting with Nigeria and Ghana. Stellar-based fintechs, anchors and stablecoin issuers can plug them in instead of building them from scratch.
 
-> Built for the **Stellar Buildathon 2026** (Nigeria & Ghana). **Status: pre-build.** The build week runs Nov 25–30, 2026. Nothing here is production-ready yet.
+> Built for the **Stellar Buildathon 2026** (Nigeria & Ghana). **Status: testnet demo.** `case_freeze`, `p2p_escrow`, the watcher and the dashboard run end to end on Stellar testnet. Nothing here is production-ready.
 
 ## The problem
 
@@ -36,12 +36,12 @@ Ghana's rule set leaves its freeze-reporting, P2P identity and reserve values op
 
 | Module | What it enforces | Status |
 | --- | --- | --- |
-| `case_freeze` | Freezes, unfreezes or claws back a wallet only against an open case (court order, regulatory directive, financial intelligence unit instruction or sanctions designation). The jurisdiction's rule set decides which authority can order which action. Every action emits an event for the regulator notice the jurisdiction requires (Nigeria: the CBN within 24 hours). | Build week |
-| `p2p_escrow` | Releases escrowed tokens only after a KYC provider's signed identity-match attestation (Nigeria: name and BVN on the paying bank account) is verified onchain. Refunds the seller after a timeout. | Build week |
-| `reserve_guard` | Blocks minting unless the latest custodian attestation shows reserves at or above the jurisdiction's required ratio (Nigeria: 102% of supply). | Stretch goal |
-| `watcher` | Reads contract events from Stellar RPC and drafts the regulator notice each jurisdiction requires. | Build week |
-| `dashboard` | Case log, P2P releases, reserve ratio and report exports for compliance officers. | Build week |
-| `rules` | One rule set per jurisdiction, starting with Nigeria and Ghana: who can order each action, notice deadlines, identity checks and reserve ratios, each linked to its source. | Build week |
+| `case_freeze` | Freezes, unfreezes or claws back a wallet only against an open case (court order, regulatory directive, financial intelligence unit instruction or sanctions designation). The jurisdiction's rule set decides which authority can order which action. Every action emits an event for the regulator notice the jurisdiction requires (Nigeria: the CBN within 24 hours). | Testnet demo |
+| `p2p_escrow` | Releases escrowed tokens only after a KYC provider's signed identity-match attestation (Nigeria: name and BVN on the paying bank account) is verified onchain. Refunds the seller after a timeout. | Testnet demo |
+| `reserve_guard` | Blocks minting unless the latest custodian attestation shows reserves at or above the jurisdiction's required ratio (Nigeria: 102% of supply). | Stretch goal (stub) |
+| `watcher` | Reads contract events from Stellar RPC and drafts the regulator notice each jurisdiction requires. | Testnet demo |
+| `dashboard` | Rule sets, draft notices with deadlines, case log and P2P trades for compliance officers. Reserve ratio and report exports come later. | Testnet demo |
+| `rules` | One rule set per jurisdiction, starting with Nigeria and Ghana: who can order each action, notice deadlines, identity checks and reserve ratios, each linked to its source. | Nigeria filled; Ghana pending |
 
 Adding a jurisdiction for these controls is meant to take a new rule set, not new contracts.
 
@@ -68,7 +68,7 @@ Rule set (NG, GH, …) ── authorities, deadlines, identity checks, ratios �
 
 ## Tech stack
 
-- Contracts: Rust, `soroban-sdk`, Stellar Asset Contract
+- Contracts: Rust, `soroban-sdk` 29, Stellar Asset Contract
 - Watcher: TypeScript, `@stellar/stellar-sdk`
 - Dashboard: Next.js
 - Network: Stellar testnet only
@@ -93,12 +93,44 @@ apps/
 rules/
   ng.json
   gh.json
-docs/
+scripts/        deploy.sh, demo.sh
+deployments/    public testnet addresses and the last demo's feed
+docs/           design notes and the build plan
 ```
 
 ## Getting started
 
-Setup instructions land during build week. You'll need Rust, the Stellar CLI and Node.js.
+You need Rust, Stellar CLI 30, Node.js 22.12 or later, `jq`, `curl` and `shasum`. Everything runs on testnet.
+
+```sh
+cargo test                                  # contract unit tests
+stellar contract build                      # builds the contracts to wasm
+
+scripts/deploy.sh rules/ng.json             # issues a demo asset and deploys the contracts
+scripts/demo.sh rules/ng.json               # two cases, a released trade and a refunded trade
+
+npm --prefix packages/watcher install
+npm --prefix packages/watcher run once      # writes data/feed.json from contract events
+
+npm --prefix apps/dashboard install
+npm --prefix apps/dashboard run build && npm --prefix apps/dashboard start
+```
+
+`scripts/deploy.sh rules/gh.json` stops before any network call, because Ghana's case authorities are not published yet.
+
+The scripts create Stellar CLI identities prefixed `rb-` in your CLI config, and a new `rb-issuer-*` identity on every deploy. Remove old ones with `stellar keys rm`. Keys never go in this repository.
+
+The current testnet addresses are in [`deployments/testnet.json`](deployments/testnet.json). Testnet resets every few months; rerun the deploy afterwards.
+
+## Security model and known limits
+
+- An admin allowlists officers. Officers open cases and act on them; the contract checks the case's authority against the rule set for each action. Officers are trusted to record the right authority and target, and a case is not bound to one account.
+- `case_freeze` holds the token's admin role, and deploy locks the issuer account, so freezes, clawbacks and minting go through the contracts. The `case_freeze` admin can still hand the role on with `set_token_admin`; the dashboard flags that in red.
+- A freeze deauthorises the holder's trustline. Existing DEX offers can still fill, and clawback cannot reach amounts locked in offers. An account without a trustline cannot be frozen.
+- The P2P attester is a mock: it signs after checking nothing. A real one would confirm the payment came from an account matching the rule set's identity fields, such as name and BVN in Nigeria. The signature covers a purpose tag, the network, the escrow contract, the trade, the buyer and the expiry, so it can't be replayed on another trade, contract or network.
+- Stellar RPC keeps events for about a week, so [`deployments/testnet-feed.json`](deployments/testnet-feed.json) keeps a copy of the last demo run.
+
+More detail is in [`docs/design.md`](docs/design.md).
 
 ## Team
 
