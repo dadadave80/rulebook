@@ -32,11 +32,12 @@ balance() { call --id "$TOKEN" --source "$P-buyer" --send no -- balance --id "$1
 BASE=$(date +%s)   # case IDs BASE and BASE+1, so reruns don't collide
 REF=$(printf 'demo-order-%s' "$BASE" | shasum -a 256 | cut -c1-64)
 
-echo "Case A ($BASE, CourtOrder): freeze, claw back 100, unfreeze, close"
-officer open_case --officer "$OFFICER" --case_id "$BASE" --authority CourtOrder --reference_hash "$REF"
-officer freeze --officer "$OFFICER" --case_id "$BASE" --account "$TARGET"
+echo "Case A ($BASE, CourtOrder): open and freeze two accounts in one call, claw back 100, unfreeze, close"
+officer open_case_and_freeze --officer "$OFFICER" --case_id "$BASE" --authority CourtOrder --reference_hash "$REF" \
+  --accounts "[\"$TARGET\",\"$BUYER\"]"
 officer clawback --officer "$OFFICER" --case_id "$BASE" --account "$TARGET" --amount 1000000000
 officer unfreeze --officer "$OFFICER" --case_id "$BASE" --account "$TARGET"
+officer unfreeze --officer "$OFFICER" --case_id "$BASE" --account "$BUYER"
 officer close_case --officer "$OFFICER" --case_id "$BASE"
 echo "  target balance: $(balance "$TARGET")"
 
