@@ -32,9 +32,12 @@ balance() { call --id "$TOKEN" --source "$P-buyer" --send no -- balance --id "$1
 BASE=$(date +%s)   # case IDs BASE and BASE+1, so reruns don't collide
 REF=$(printf 'demo-order-%s' "$BASE" | shasum -a 256 | cut -c1-64)
 
-echo "Case A ($BASE, CourtOrder): open and freeze two accounts in one call, claw back 100, unfreeze, close"
+echo "Case A ($BASE, CourtOrder): open and freeze two accounts in one call, revoke both, claw back 100, unfreeze, close"
 officer open_case_and_freeze --officer "$OFFICER" --case_id "$BASE" --authority CourtOrder --reference_hash "$REF" \
   --accounts "[\"$TARGET\",\"$BUYER\"]"
+scripts/revoke.sh "$RULES" "$BASE" "$TARGET" "$BUYER"
+echo "  onboarding can't lift a case freeze:"
+expect_fail 9 --id "$CF" --source "$P-officer" -- authorize --officer "$OFFICER" --account "$TARGET"
 officer clawback --officer "$OFFICER" --case_id "$BASE" --account "$TARGET" --amount 1000000000
 officer unfreeze --officer "$OFFICER" --case_id "$BASE" --account "$TARGET"
 officer unfreeze --officer "$OFFICER" --case_id "$BASE" --account "$BUYER"
@@ -67,6 +70,15 @@ if [ "$ESCROW" != null ]; then
   sleep 75
   call --id "$ESCROW" --source "$P-buyer" -- refund --trade_id "$ID" >/dev/null
   echo "  trade $ID refunded; seller balance: $(balance "$SELLER")"
+
+  C=$((BASE + 2))
+  echo "Trade 3 and case C ($C, CourtOrder): seize one escrowed trade without touching others"
+  EXP=$(( $(date +%s) + 3600 ))
+  ID=$(call --id "$ESCROW" --source "$P-seller" -- open_trade --seller "$SELLER" --buyer "$BUYER" --amount 200000000 --expiry "$EXP" | tr -d '"')
+  officer open_case --officer "$OFFICER" --case_id "$C" --authority CourtOrder --reference_hash "$REF"
+  officer seize --officer "$OFFICER" --case_id "$C" --escrow "$ESCROW" --trade_id "$ID"
+  officer close_case --officer "$OFFICER" --case_id "$C"
+  echo "  trade $ID seized; escrow balance: $(balance "$ESCROW")"
 fi
 
 echo "Demo complete. Run: (cd packages/watcher && npm run once)"

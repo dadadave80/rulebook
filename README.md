@@ -36,7 +36,7 @@ Ghana's rule set leaves its freeze-reporting, P2P identity and reserve values op
 
 | Module | What it enforces | Status |
 | --- | --- | --- |
-| `case_freeze` | Freezes, unfreezes or claws back a wallet only against an open case (court order, regulatory directive, financial intelligence unit instruction or sanctions designation). The jurisdiction's rule set decides which authority can order which action. Every action emits an event for the regulator notice the jurisdiction requires (Nigeria: the CBN within 24 hours). | Testnet demo |
+| `case_freeze` | Freezes, unfreezes, claws back or seizes escrowed funds only against an open case (court order, regulatory directive, financial intelligence unit instruction or sanctions designation). The jurisdiction's rule set decides which authority can order which action. Every action emits an event for the regulator notice the jurisdiction requires (Nigeria: the CBN within 24 hours). | Testnet demo |
 | `p2p_escrow` | Releases escrowed tokens only after a KYC provider's signed identity-match attestation (Nigeria: name and BVN on the paying bank account) is verified onchain. Refunds the seller after a timeout. | Testnet demo |
 | `reserve_guard` | Blocks minting unless the latest custodian attestation shows reserves at or above the jurisdiction's required ratio (Nigeria: 102% of supply). | Stretch goal (stub) |
 | `watcher` | Reads contract events from Stellar RPC and drafts the regulator notice each jurisdiction requires. | Testnet demo |
@@ -51,8 +51,9 @@ Adding a jurisdiction for these controls is meant to take a new rule set, not ne
 KYC provider (mocked) ── signs identity-match attestation ──▶ P2P app
 P2P app ── release(trade, attestation) ──▶ p2p_escrow ── verifies attester signature ──▶ token transfer
 
-Compliance officer ── open_case, freeze(account) ──▶ case_freeze ──▶ token admin (authorization / clawback)
-                                                         └── events ──▶ watcher ──▶ draft regulator notice
+Compliance officer ── open_case_and_freeze(accounts) ──▶ case_freeze ──▶ token admin (authorization / clawback)
+                   │                                        └── events ──▶ watcher ──▶ draft regulator notice
+                   └── revoke.sh (two issuer revoke signers) ──▶ full trustline revoke: pulls offers, redeems pool shares
 
 Custodian (mocked) ── signs reserve attestation ──▶ reserve_guard ── mints only if reserves ≥ required ratio × supply
 
@@ -61,7 +62,7 @@ Rule set (NG, GH, …) ── authorities, deadlines, identity checks, ratios �
 
 ## Why Stellar
 
-- **Rules live in the asset.** Soroban contracts enforce controls at the token level, so an app backend can't skip them for transfers (see the known limits below for what a freeze doesn't reach yet).
+- **Rules live in the asset.** Soroban contracts enforce controls at the token level, so an app backend can't skip them. Stellar's own issuer flags do the rest: with authorization required, a new or re-added balance starts frozen until an officer onboards it (see the known limits below for the gaps that remain).
 - **Issuer controls are built in.** The Stellar Asset Contract gives its admin authorization, clawback and minting, so Rulebook's contracts can hold that role and enforce the rules on every use.
 - **Every action is auditable.** Contract events give auditors and regulators a verifiable record of each freeze, release and mint.
 - **Checks are cheap.** Sub-cent fees and fast settlement make a compliance check on every trade affordable.
@@ -107,7 +108,7 @@ cargo test                                  # contract unit tests
 stellar contract build                      # builds the contracts to wasm
 
 scripts/deploy.sh rules/ng.json             # issues a demo asset and deploys the contracts
-scripts/demo.sh rules/ng.json               # two cases, a released trade and a refunded trade
+scripts/demo.sh rules/ng.json               # three cases: freeze and revoke, a refused clawback, an escrow seizure
 
 npm --prefix packages/watcher install
 npm --prefix packages/watcher run once      # writes data/feed.json from contract events
@@ -118,20 +119,33 @@ npm --prefix apps/dashboard run build && npm --prefix apps/dashboard start
 
 `scripts/deploy.sh rules/gh.json` stops before any network call, because Ghana's case authorities are not published yet.
 
-The scripts create Stellar CLI identities prefixed `rb-` in your CLI config, and a new `rb-issuer-*` identity on every deploy. Remove old ones with `stellar keys rm`. Keys never go in this repository.
+The scripts create Stellar CLI identities prefixed `rb-` in your CLI config, and new `rb-issuer-*` and `rb-admin-*` identities on every deploy, because both end up multisig. Remove old ones with `stellar keys rm`. Keys never go in this repository.
 
 The current testnet addresses are in [`deployments/testnet.json`](deployments/testnet.json). Testnet resets every few months; rerun the deploy afterwards.
 
 ## Security model and known limits
 
-- An admin allowlists officers. Officers open cases and act on them; the contract checks the case's authority against the rule set for each action. Officers are trusted to record the right authority and target, and a case is not bound to one account.
-- `case_freeze` holds the token's admin role, and deploy locks the issuer account, so freezes, clawbacks and minting go through the contracts. The `case_freeze` admin can still hand the role on with `set_token_admin`; the dashboard flags that in red.
-- A freeze deauthorises the holder's trustline, which blocks transfers, new offers and new claimable balances. It does not reach value the holder already parked elsewhere: existing DEX offers can still fill, liquidity-pool shares can still be withdrawn, and claimable balances created before the freeze can still be claimed. Clawback can't reach amounts locked in offers. Locking the issuer removes the classic operations that could recover these, so the next deployment needs a different issuer model (for example, keeping the issuer as a multisig account).
-- A freeze doesn't follow the holder to a new trustline: once a frozen balance is empty, the trustline can be removed and re-added, and it comes back authorized because the issuer doesn't require authorization. An address without a trustline can't be frozen in advance.
-- `freeze` takes one account per call, so freezing linked wallets one after another gives the others time to move funds. Use `open_case_and_freeze`, which opens the case and freezes up to 20 accounts in one transaction. It isn't in the current testnet deployment yet.
-- Clawing back from the escrow contract's own address would take other sellers' funds; seizing one trade's escrow needs a dedicated function, which is planned.
-- The P2P attester is a mock: it signs after checking nothing. A real one would confirm the payment came from an account matching the rule set's identity fields, such as name and BVN in Nigeria. The signature covers a purpose tag, the network, the escrow contract, the trade, the buyer and the expiry, so it can't be replayed on another trade, contract or network.
-- Stellar RPC keeps events for about a week, so [`deployments/testnet-feed.json`](deployments/testnet-feed.json) keeps a copy of the last demo run.
+- **Admin.** The `case_freeze` admin is a 2-of-3 multisig account, so allowlisting officers and `set_token_admin` each need two signatures. On testnet, one signature was refused with `TxBadAuth`.
+- **Officers.** Officers open cases and act on them. The contract checks the case's authority against the rule set for each action. Officers are trusted to record the right authority and target, and a case is not bound to one account.
+- **Issuer.** Deploy sets "authorization required", revocable and clawback before any trustline exists. It hands the token's admin role to `case_freeze`, then sets the issuer's master key to 0.
+  - Two revoke signers remain, with weight 1 each and thresholds 2/3/3. Together they can change trustline flags, but they can't mint, claw back or change the account.
+  - Every holder, and the escrow contract, starts unauthorized until an officer calls `authorize`. `authorize` refuses an account a case has frozen.
+- **A freeze has two layers.**
+  1. `open_case_and_freeze` opens the case and freezes up to 20 accounts in one transaction. That blocks transfers, new offers and new claimable balances. It leaves "authorized to maintain liabilities", so existing DEX offers could still fill.
+  2. `scripts/revoke.sh` then fully revokes the same trustlines in one transaction signed by the two revoke signers. That pulls the holders' offers and turns their liquidity-pool shares into claimable balances they can't claim.
+- **What the second layer closed.** A testnet red-team run against this deployment (case 1796027795) checked:
+  - After the revoke, the holder had no offers left and clawback took the whole balance.
+  - A pool share's claimable balance was refused with `NotAuthorized`.
+  - A trustline deleted and re-added came back unauthorized, and `authorize` refused it with error 9.
+  - Accounts that weren't onboarded couldn't receive (`NoTrust`, `NotAuthorized`).
+- **Gaps that remain:**
+  - **The gap between the two layers.** Offers can still fill until the revoke lands. In the red-team run the revoke followed 30 seconds later, and an accomplice took 10 of 50 RBK in between. `demo.sh` sends the revoke straight after the freeze.
+  - **Claimable balances the holder created before the freeze** can still be claimed by an authorized claimant. `revoke.sh` lists them, so the officer can freeze those claimants under the same case. In the red-team run, a claim was refused after its claimant was frozen. Taking these balances back needs a medium-threshold operation, which the revoke signers deliberately can't do.
+  - **The revoke signers act outside `case_freeze`.** `revoke.sh` only revokes accounts the case froze (`frozen_by`), but the watcher doesn't index token events yet, so a revoke made some other way isn't flagged.
+  - **The admin can hand the token's admin role out of Rulebook** with `set_token_admin`, now with two signatures. The dashboard flags this in red.
+- **Escrow.** `seize` burns one escrowed trade's amount under a case whose authority permits clawback, and leaves other trades whole. Officers must not freeze the escrow contract itself, because that would block every trade.
+- **P2P attester.** The attester is a mock: it signs after checking nothing. A real one would confirm the payment came from an account matching the rule set's identity fields, such as name and BVN in Nigeria. The signature covers a purpose tag, the network, the escrow contract, the trade, the buyer and the expiry, so it can't be replayed on another trade, contract or network.
+- **Watcher.** The watcher keeps its own state in `data/watcher-state.json`. A notice's deadline and recipients are fixed when it is first drafted. Stellar RPC keeps events for about a week, so [`deployments/testnet-feed.json`](deployments/testnet-feed.json) keeps a copy of the last run.
 
 More detail is in [`docs/design.md`](docs/design.md).
 
