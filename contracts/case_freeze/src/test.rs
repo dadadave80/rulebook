@@ -173,3 +173,84 @@ fn revoked_officer_rejected() {
     let r = reference(&s.env);
     assert_eq!(s.cf.try_open_case(&s.officer, &1, &Authority::CourtOrder, &r), Err(Ok(Error::NotOfficer)));
 }
+
+fn accounts(s: &Setup, n: u32) -> soroban_sdk::Vec<Address> {
+    let asset = StellarAssetClient::new(&s.env, &s.token.address);
+    let mut v = soroban_sdk::Vec::new(&s.env);
+    for _ in 0..n {
+        let a = Address::generate(&s.env);
+        asset.mint(&a, &5);
+        v.push_back(a);
+    }
+    v
+}
+
+#[test]
+fn open_case_and_freeze_freezes_every_account_in_one_call() {
+    let s = setup();
+    let list = accounts(&s, MAX_FREEZE_BATCH);
+    // The test harness's after-call auth recording exceeds its default budget at this size;
+    // the network limit was checked on testnet instead (20 accounts: about 6.5M instructions).
+    s.env.cost_estimate().budget().reset_unlimited();
+    s.cf.open_case_and_freeze(&s.officer, &1, &Authority::SanctionsDesignation, &reference(&s.env), &list);
+    // One case_opened plus one frozen event per account, all from this one invocation.
+    assert_eq!(s.env.events().all().filter_by_contract(&s.cf.address).events().len() as u32, 1 + MAX_FREEZE_BATCH);
+    let asset = StellarAssetClient::new(&s.env, &s.token.address);
+    for a in list.iter() {
+        assert!(!asset.authorized(&a));
+        assert!(s.token.try_transfer(&a, &s.other, &1).is_err());
+    }
+    assert!(s.cf.get_case(&1).unwrap().open);
+}
+
+#[test]
+fn open_case_and_freeze_rejects_bad_account_counts() {
+    let s = setup();
+    let r = reference(&s.env);
+    for n in [0, MAX_FREEZE_BATCH + 1] {
+        let res = s.cf.try_open_case_and_freeze(&s.officer, &1, &Authority::CourtOrder, &r, &accounts(&s, n));
+        assert_eq!(res, Err(Ok(Error::InvalidAccountCount)));
+    }
+    assert_eq!(s.cf.get_case(&1), None);
+}
+
+#[test]
+fn open_case_and_freeze_fails_as_a_whole() {
+    let s = setup();
+    let r = reference(&s.env);
+    let list = soroban_sdk::vec![&s.env, s.holder.clone()];
+    open(&s, 1, Authority::CourtOrder);
+    assert_eq!(
+        s.cf.try_open_case_and_freeze(&s.officer, &1, &Authority::CourtOrder, &r, &list),
+        Err(Ok(Error::CaseExists))
+    );
+    let stranger = Address::generate(&s.env);
+    assert_eq!(
+        s.cf.try_open_case_and_freeze(&stranger, &2, &Authority::CourtOrder, &r, &list),
+        Err(Ok(Error::NotOfficer))
+    );
+    assert!(StellarAssetClient::new(&s.env, &s.token.address).authorized(&s.holder));
+}
+
+#[test]
+fn open_case_and_freeze_needs_a_freeze_authority() {
+    // Clawback-only authority: the case can't be opened through the freeze path.
+    let env = Env::default();
+    env.mock_all_auths();
+    let sac = env.register_stellar_asset_contract_v2(Address::generate(&env));
+    let admin = Address::generate(&env);
+    let cf_id = env.register(
+        CaseFreeze,
+        (admin, sac.address(), vec![&env, Authority::FiuInstruction], vec![&env, Authority::CourtOrder]),
+    );
+    let cf = CaseFreezeClient::new(&env, &cf_id);
+    let officer = Address::generate(&env);
+    cf.set_officer(&officer, &true);
+    let list = vec![&env, Address::generate(&env)];
+    assert_eq!(
+        cf.try_open_case_and_freeze(&officer, &1, &Authority::CourtOrder, &BytesN::from_array(&env, &[7; 32]), &list),
+        Err(Ok(Error::AuthorityNotPermitted))
+    );
+    assert_eq!(cf.get_case(&1), None);
+}
+

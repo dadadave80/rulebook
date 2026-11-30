@@ -7,7 +7,7 @@ Testnet demo, built for the Stellar Buildathon 2026. Nothing here is production-
 | Role | Who | Can do |
 | --- | --- | --- |
 | `case_freeze` admin | one account set at deploy | `set_officer`, `set_token_admin` |
-| Officer | the operator's compliance staff, allowlisted by the admin (the admin can't be one) | `open_case`, `close_case`, `freeze`, `unfreeze`, `clawback` |
+| Officer | the operator's compliance staff, allowlisted by the admin (the admin can't be one) | `open_case`, `open_case_and_freeze`, `close_case`, `freeze`, `unfreeze`, `clawback` |
 | Token admin | the `case_freeze` contract, after deploy hands it the Stellar Asset Contract's admin role | freeze, unfreeze, clawback on the token |
 | Attester | an ed25519 key, never funded | signs P2P release messages off chain |
 | Seller | any account | `open_trade` |
@@ -30,9 +30,10 @@ Each `rules/<iso-alpha-2>.json` gives, per rule, a `value`, its `source`, the se
 
 - A case has an `Authority` (`CourtOrder`, `RegulatoryDirective`, `FiuInstruction`, `SanctionsDesignation`), a `reference_hash` (sha256 of the off-chain order; no document text or personal data goes on chain) and an open flag. Case IDs are never reused.
 - `open_case` refuses an authority that neither list contains. `freeze` and `clawback` check the case's authority against their own list; `unfreeze` only needs an open case.
+- `open_case_and_freeze` opens a case and freezes 1 to 20 accounts in one transaction, so none of them can move funds between the case opening and its freeze. The case's authority must be in `freeze_authorities`. If anything fails, nothing is opened or frozen. It emits the same `case_opened` and `frozen` events as the separate calls. On testnet, 20 accounts used about 6.5M instructions and 21 written ledger entries.
 - Unfreeze accounts before closing a case; afterwards unfreezing needs a new case.
 
-Errors: `NotOfficer` 1, `CaseExists` 2, `CaseNotFound` 3, `CaseNotOpen` 4, `AuthorityNotPermitted` 5, `InvalidAmount` 6, `AdminCannotBeOfficer` 7.
+Errors: `NotOfficer` 1, `CaseExists` 2, `CaseNotFound` 3, `CaseNotOpen` 4, `AuthorityNotPermitted` 5, `InvalidAmount` 6, `AdminCannotBeOfficer` 7, `InvalidAccountCount` 8.
 
 ## p2p_escrow
 
@@ -84,7 +85,7 @@ Events carry no jurisdiction. The watcher maps contract addresses to jurisdictio
 - The `case_freeze` admin can move the token admin role out of Rulebook with `set_token_admin`.
 - A freeze clears the trustline's authorized flag and sets "authorized to maintain liabilities" (soroban-env-host `balance.rs`: "so offers don't need to get pulled and pool shares don't get redeemed"). Existing DEX offers can still fill, liquidity-pool shares can still be withdrawn, and claimable balances created before the freeze can still be claimed. Clawback can't reach offer liabilities. The classic operations that would recover these need the issuer, which deploy locks. Testnet experiments with a retained 2-of-2 issuer recovered all of them.
 - The issuer doesn't set `AUTH_REQUIRED`, so a trustline removed at zero balance and re-added comes back authorized, and an address with no trustline can't be frozen ahead of time. `AUTH_REQUIRED` can't be added after the issuer is locked.
-- `freeze` covers one account per call. A testnet red-team run moved 2,000 of 3,000 tokens out of linked wallets between sequential freezes; an atomic open-and-freeze call is planned.
+- Sequential `freeze` calls leak: a testnet red-team run moved 2,000 of 3,000 tokens out of linked wallets between them. `open_case_and_freeze` closes that gap for up to 20 known accounts, but wallets the officer doesn't know about yet can still move.
 - Clawing back from the escrow contract's own balance leaves the trade open, and a later refund would pay out other sellers' funds. A per-trade `seize` is planned.
 - No pause exists; the Stellar Asset Contract has none, and a per-account freeze needs an open case.
 - Freezing the escrow contract's own balance would block every trade, so officers must not target it.

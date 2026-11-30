@@ -11,6 +11,8 @@ mod test;
 const DAY: u32 = 17_280;
 const BUMP_THRESHOLD: u32 = 7 * DAY;
 const BUMP_TO: u32 = 30 * DAY;
+/// Keeps one `open_case_and_freeze` call well inside per-transaction ledger-entry and event-size limits.
+const MAX_FREEZE_BATCH: u32 = 20;
 
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -52,6 +54,7 @@ pub enum Error {
     AuthorityNotPermitted = 5,
     InvalidAmount = 6,
     AdminCannotBeOfficer = 7,
+    InvalidAccountCount = 8,
 }
 
 #[contractevent]
@@ -164,6 +167,44 @@ fn permits(env: &Env, key: &DataKey, case: &Case) -> Result<(), Error> {
     }
 }
 
+fn create_case(
+    env: &Env,
+    officer: &Address,
+    case_id: u64,
+    authority: Authority,
+    reference_hash: BytesN<32>,
+) -> Result<Case, Error> {
+    let key = DataKey::Case(case_id);
+    if env.storage().persistent().has(&key) {
+        return Err(Error::CaseExists);
+    }
+    let listed = authorities(env, &DataKey::FreezeAuthorities).contains(authority)
+        || authorities(env, &DataKey::ClawbackAuthorities).contains(authority);
+    if !listed {
+        return Err(Error::AuthorityNotPermitted);
+    }
+    let case = Case { authority, reference_hash: reference_hash.clone(), opened_by: officer.clone(), open: true };
+    env.storage().persistent().set(&key, &case);
+    env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
+    CaseOpened { case_id, officer: officer.clone(), authority, reference_hash }.publish(env);
+    Ok(case)
+}
+
+fn freeze_account(env: &Env, officer: &Address, case_id: u64, case: &Case, account: Address) {
+    let token = token(env);
+    StellarAssetClient::new(env, &token).set_authorized(&account, &false);
+    let balance = TokenClient::new(env, &token).balance(&account);
+    Frozen {
+        case_id,
+        account,
+        officer: officer.clone(),
+        authority: case.authority,
+        reference_hash: case.reference_hash.clone(),
+        balance,
+    }
+    .publish(env);
+}
+
 #[contract]
 pub struct CaseFreeze;
 
@@ -220,24 +261,30 @@ impl CaseFreeze {
         reference_hash: BytesN<32>,
     ) -> Result<(), Error> {
         require_officer(&env, &officer)?;
-        let key = DataKey::Case(case_id);
-        if env.storage().persistent().has(&key) {
-            return Err(Error::CaseExists);
+        create_case(&env, &officer, case_id, authority, reference_hash)?;
+        Ok(())
+    }
+
+    /// Opens a case and freezes every listed account in one transaction, so the
+    /// accounts can't move funds between the case opening and their freeze.
+    /// Takes 1 to 20 accounts; the case's authority must be in `freeze_authorities`.
+    pub fn open_case_and_freeze(
+        env: Env,
+        officer: Address,
+        case_id: u64,
+        authority: Authority,
+        reference_hash: BytesN<32>,
+        accounts: Vec<Address>,
+    ) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        if accounts.is_empty() || accounts.len() > MAX_FREEZE_BATCH {
+            return Err(Error::InvalidAccountCount);
         }
-        let listed = authorities(&env, &DataKey::FreezeAuthorities).contains(authority)
-            || authorities(&env, &DataKey::ClawbackAuthorities).contains(authority);
-        if !listed {
-            return Err(Error::AuthorityNotPermitted);
+        let case = create_case(&env, &officer, case_id, authority, reference_hash)?;
+        permits(&env, &DataKey::FreezeAuthorities, &case)?;
+        for account in accounts.iter() {
+            freeze_account(&env, &officer, case_id, &case, account);
         }
-        let case = Case {
-            authority,
-            reference_hash: reference_hash.clone(),
-            opened_by: officer.clone(),
-            open: true,
-        };
-        env.storage().persistent().set(&key, &case);
-        env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
-        CaseOpened { case_id, officer, authority, reference_hash }.publish(&env);
         Ok(())
     }
 
@@ -262,18 +309,7 @@ impl CaseFreeze {
         require_officer(&env, &officer)?;
         let case = open_case_of(&env, case_id)?;
         permits(&env, &DataKey::FreezeAuthorities, &case)?;
-        let token = token(&env);
-        StellarAssetClient::new(&env, &token).set_authorized(&account, &false);
-        let balance = TokenClient::new(&env, &token).balance(&account);
-        Frozen {
-            case_id,
-            account,
-            officer,
-            authority: case.authority,
-            reference_hash: case.reference_hash,
-            balance,
-        }
-        .publish(&env);
+        freeze_account(&env, &officer, case_id, &case, account);
         Ok(())
     }
 
