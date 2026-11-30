@@ -326,3 +326,14 @@ fn seize_needs_a_clawback_authority_and_records_the_seller() {
     data.set(Symbol::new(env, "trade_id"), 3u64.into_val(env));
     assert_eq!(events, vec![env, (s.cf.address.clone(), topics, data.into_val(env))]);
 }
+
+#[test]
+fn freezing_an_account_without_a_trustline_records_it() {
+    let s = setup();
+    let g = Address::from_str(&s.env, "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF");
+    let list = vec![&s.env, g.clone(), s.holder.clone()];
+    s.cf.open_case_and_freeze(&s.officer, &1, &Authority::CourtOrder, &reference(&s.env), &list);
+    assert_eq!(s.cf.frozen_by(&g), Some(1));
+    assert!(!StellarAssetClient::new(&s.env, &s.token.address).authorized(&s.holder));
+    assert_eq!(s.cf.try_authorize(&s.officer, &g), Err(Ok(Error::AccountFrozen)));
+}

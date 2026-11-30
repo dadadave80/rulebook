@@ -28,6 +28,20 @@ for a in "$@"; do
   [ "$BY" = "\"$CASE\"" ] || [ "$BY" = "$CASE" ] || { echo "$a is not frozen by case $CASE (frozen_by: $BY)" >&2; exit 1; }
 done
 
+# Only classic accounts with a trustline have one to revoke. A contract balance has no offers or
+# pool shares, and an account without a trustline gets an unauthorized one when it adds it.
+HAS=()
+for a in "$@"; do
+  if [[ $a == G* ]] && curl -s "$HORIZON/accounts/$a" | jq -e --arg c "${ASSET%%:*}" --arg i "$ISSUER" \
+      'any(.balances[]?; .asset_code == $c and .asset_issuer == $i)' >/dev/null; then
+    HAS+=("$a")
+  else
+    echo "skipping $a: no trustline to revoke" >&2
+  fi
+done
+[ ${#HAS[@]} -gt 0 ] || exit 0
+set -- "${HAS[@]}"
+
 # One transaction for every account, so none is revoked later than the others.
 TX=$(stellar tx new set-trustline-flags --source "$ISSUER" --trustor "$1" --asset "$ASSET" \
   --clear-authorize --clear-authorize-to-maintain-liabilities --build-only)

@@ -13,6 +13,8 @@ const BUMP_THRESHOLD: u32 = 7 * DAY;
 const BUMP_TO: u32 = 30 * DAY;
 /// Keeps one `open_case_and_freeze` call well inside per-transaction ledger-entry and event-size limits.
 const MAX_FREEZE_BATCH: u32 = 20;
+/// The Stellar Asset Contract's error for an account without a trustline.
+const TRUSTLINE_MISSING: u32 = 13;
 
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -216,11 +218,20 @@ fn create_case(
 
 fn freeze_account(env: &Env, officer: &Address, case_id: u64, case: &Case, account: Address) {
     let token = token(env);
-    StellarAssetClient::new(env, &token).set_authorized(&account, &false);
+    let sac = StellarAssetClient::new(env, &token);
+    // An account with no trustline has nothing to deauthorize. The record below still makes
+    // `authorize` refuse it later; with "authorization required" its new trustline starts frozen.
+    let balance = match sac.try_set_authorized(&account, &false) {
+        Ok(_) => TokenClient::new(env, &token).balance(&account),
+        Err(Ok(e)) if e == soroban_sdk::Error::from_contract_error(TRUSTLINE_MISSING) => 0,
+        Err(_) => {
+            sac.set_authorized(&account, &false);
+            unreachable!()
+        }
+    };
     let key = DataKey::Frozen(account.clone());
     env.storage().persistent().set(&key, &case_id);
     env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
-    let balance = TokenClient::new(env, &token).balance(&account);
     Frozen {
         case_id,
         account,

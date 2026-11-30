@@ -38,7 +38,7 @@ Each `rules/<iso-alpha-2>.json` gives, per rule, a `value`, its `source`, the se
 - A case has an `Authority` (`CourtOrder`, `RegulatoryDirective`, `FiuInstruction`, `SanctionsDesignation`), a `reference_hash` (sha256 of the off-chain order; no document text or personal data goes on chain) and an open flag. Case IDs are never reused.
 - `open_case` refuses an authority that neither list contains. `freeze` and `clawback` check the case's authority against their own list; `unfreeze` only needs an open case.
 - `open_case_and_freeze` opens a case and freezes 1 to 20 accounts in one transaction, so none of them can move funds between the case opening and its freeze. The case's authority must be in `freeze_authorities`. If anything fails, nothing is opened or frozen. It emits the same `case_opened` and `frozen` events as the separate calls. On testnet, 20 accounts used about 6.5M instructions and 21 written ledger entries.
-- Every freeze records the freezing case under `Frozen(account)`, which `frozen_by` returns, and `unfreeze` removes it. The record is keyed by address, so it outlives a deleted trustline.
+- Every freeze records the freezing case under `Frozen(account)`, which `frozen_by` returns, and `unfreeze` removes it. The record is keyed by address, so it outlives a deleted trustline. Freezing an account that has no trustline yet records it with balance 0 instead of failing the batch (the Stellar Asset Contract's error 13 is caught); with "authorization required", the trustline it adds later starts unauthorized and `authorize` refuses it.
 - `authorize` is onboarding: with "authorization required" set on the issuer, a new trustline or contract balance starts unauthorized until an officer authorizes it. It refuses an account with a `Frozen` record (`AccountFrozen`), so only `unfreeze` under an open case lifts a freeze.
 - `seize(case_id, escrow, trade_id)` needs a clawback authority. It calls the escrow's `seize`, which closes that trade as `Seized` and burns exactly its amount, then emits `seized` with the seller as the account. The watcher counts it only if the escrow belongs to the same deployment.
 - Unfreeze accounts before closing a case; afterwards unfreezing needs a new case.
@@ -99,19 +99,22 @@ The watcher's durable state lives in `data/watcher-state.json`: events, cursor, 
 ## Freeze layers
 
 1. **Contract:** `open_case_and_freeze` (or `freeze`) calls the Stellar Asset Contract's `set_authorized(false)`. That leaves the trustline "authorized to maintain liabilities" (soroban-env-host `balance.rs`: "so offers don't need to get pulled and pool shares don't get redeemed"). It blocks transfers, new offers and new claimable balances, but existing offers can still fill.
-2. **Issuer:** `scripts/revoke.sh <rules> <case_id> <accounts…>` checks `frozen_by` for each account. It then sends one transaction, with memo `case <id>`, that clears both authorization flags on every listed trustline. The two revoke signers sign it. Core then pulls the holders' offers and redeems their pool shares into claimable balances, which they can't claim while unauthorized. The script also lists claimable balances the accounts created, with their claimants.
+2. **Issuer:** `scripts/revoke.sh <rules> <case_id> <accounts…>` checks `frozen_by` for each account and skips any without a trustline. It then sends one transaction, with memo `case <id>`, that clears both authorization flags on every listed trustline. The two revoke signers sign it. Core then pulls the holders' offers and redeems their pool shares into claimable balances, which they can't claim while unauthorized. The script also lists claimable balances the accounts created, with their claimants.
 
 `unfreeze` sets the trustline back to fully authorized, whichever layer ran last.
 
-Red-team run on testnet (case 1796027795, accounts `rb-x-r2-*`):
+Red-team run on testnet, 2026-11-30 (case 1796029055, accounts `rb-x-r3-*`; transaction hashes abbreviated):
 
 | Scenario | Result |
 | --- | --- |
-| Sell offer, then freeze | an accomplice filled 10 of 50 RBK before the revoke, 30 s later; after it, 0 offers, no fill, clawback took the remaining 40 |
-| Pool deposit, then freeze and revoke | pool share trustline gone; the RBK claimable balance's claim was refused with `NotAuthorized` |
-| Claimable balance for an accomplice | listed by `revoke.sh`; claim refused with `NotAuthorized` once the claimant was frozen under the case |
-| Trustline deleted and re-added at zero balance | came back unauthorized; `authorize` refused it with error 9 |
-| Payment to an address not onboarded | `NoTrust` without a trustline, `NotAuthorized` with one |
+| Sell offer, then `open_case_and_freeze` of five accounts (`9bc09aeb…`) | an accomplice filled 10 of 50 RBK (`e4a5e1b4…`) before the revoke (`a033f017…`), which landed 40 s after the freeze; after it, 0 offers, a second buy didn't fill (`4ca9a59d…`), and clawback took the remaining 40 (`bd2c1767…`) |
+| Pool deposit, then freeze and revoke | pool share trustline gone; claiming the RBK claimable balance it became was refused with `NotAuthorized` (`ca114bf9…`) |
+| Claimable balance created for an accomplice | listed by `revoke.sh`; once the claimant was frozen under the case, its claim was refused with `NotAuthorized` (`af32f5cf…`) |
+| Trustline deleted and re-added at zero balance (`14139856…`, `5df64277…`) | came back unauthorized; `authorize` refused with error 9 |
+| Address frozen in the batch before it had a trustline, which it added later (`53b7fd29…`) | trustline unauthorized; `authorize` refused with error 9 |
+| Revoke signers set authorization on a frozen trustline (`0e8a29c7…`) | succeeded (a limit, below); `revoke.sh` revoked it again (`6f7e6d15…`) |
+| Revoke signers try payment, clawback, set-options | each `OpBadAuth` |
+| Payment to an address not onboarded | `NoTrust` without a trustline (`76990ba2…`), `NotAuthorized` with one (`6b4024f3…`) |
 
 ## Known limits
 
@@ -119,7 +122,7 @@ Red-team run on testnet (case 1796027795, accounts `rb-x-r2-*`):
 - The admin, with two of its three signatures, can move the token admin role out of Rulebook with `set_token_admin`.
 - Offers can fill between the two freeze layers. A Stellar transaction can't hold both a contract call and classic operations, so they are always two transactions.
 - Claimable balances a holder created before the freeze stay claimable by any authorized claimant the officer doesn't also freeze. Clawing them back needs a medium-threshold operation, which the revoke signers deliberately can't reach.
-- The revoke signers act outside `case_freeze`. The case check is in `revoke.sh`, and the watcher doesn't index token events, so a revoke made by other means isn't flagged.
+- The revoke signers act outside `case_freeze`, and since setting and clearing trustline authorization need the same threshold, together they can also lift a freeze or onboard an account. The case check is in `revoke.sh`, and the watcher doesn't index token events, so neither kind of change made by other means is flagged.
 - No pause exists; the Stellar Asset Contract has none, and a per-account freeze needs an open case.
 - Freezing the escrow contract's own balance would block every trade, so officers must not target it; `seize` handles escrowed funds.
 - The attester is a mock. There is one attester key and no way to rotate it yet.

@@ -65,8 +65,8 @@ function Dashboard({ feed }: { feed: Feed }) {
       <Section title="Regulator notices (drafts)">
         {feed.notices.length === 0 && <p className="text-sm">No notices yet.</p>}
         {feed.notices.map((n) => {
-          // A submitted notice clears the badge; older feeds have no stage.
-          const overdue = n.stage ? n.stage === "overdue" : n.deadline !== null && Date.parse(n.deadline) < feed.read_at;
+          // Checked at read time, since the feed's stage may be stale; a submitted notice clears it.
+          const overdue = !n.stage?.startsWith("submitted") && n.deadline !== null && Date.parse(n.deadline) < feed.read_at;
           return (
             <div key={n.id} className="rounded border border-neutral-300 p-4 text-sm dark:border-neutral-700">
               <p className="font-medium">

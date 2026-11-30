@@ -129,19 +129,20 @@ The current testnet addresses are in [`deployments/testnet.json`](deployments/te
 - **Officers.** Officers open cases and act on them. The contract checks the case's authority against the rule set for each action. Officers are trusted to record the right authority and target, and a case is not bound to one account.
 - **Issuer.** Deploy sets "authorization required", revocable and clawback before any trustline exists. It hands the token's admin role to `case_freeze`, then sets the issuer's master key to 0.
   - Two revoke signers remain, with weight 1 each and thresholds 2/3/3. Together they can change trustline flags, but they can't mint, claw back or change the account.
-  - Every holder, and the escrow contract, starts unauthorized until an officer calls `authorize`. `authorize` refuses an account a case has frozen.
+  - Every holder, and the escrow contract, starts unauthorized until an officer calls `authorize`. `authorize` refuses an account a case has frozen, including one frozen before it had a trustline, so a case can deny-list an address in advance.
 - **A freeze has two layers.**
   1. `open_case_and_freeze` opens the case and freezes up to 20 accounts in one transaction. That blocks transfers, new offers and new claimable balances. It leaves "authorized to maintain liabilities", so existing DEX offers could still fill.
   2. `scripts/revoke.sh` then fully revokes the same trustlines in one transaction signed by the two revoke signers. That pulls the holders' offers and turns their liquidity-pool shares into claimable balances they can't claim.
-- **What the second layer closed.** A testnet red-team run against this deployment (case 1796027795) checked:
+- **What the second layer closed.** A testnet red-team run against this deployment (case 1796029055; transactions in [`docs/design.md`](docs/design.md#freeze-layers)) checked:
   - After the revoke, the holder had no offers left and clawback took the whole balance.
   - A pool share's claimable balance was refused with `NotAuthorized`.
-  - A trustline deleted and re-added came back unauthorized, and `authorize` refused it with error 9.
+  - A trustline deleted and re-added came back unauthorized, and so did one first added after the case froze the address. `authorize` refused both with error 9.
   - Accounts that weren't onboarded couldn't receive (`NoTrust`, `NotAuthorized`).
+  - The revoke signers' payment, clawback and set-options were each refused with `OpBadAuth`.
 - **Gaps that remain:**
-  - **The gap between the two layers.** Offers can still fill until the revoke lands. In the red-team run the revoke followed 30 seconds later, and an accomplice took 10 of 50 RBK in between. `demo.sh` sends the revoke straight after the freeze.
+  - **The gap between the two layers.** Offers can still fill until the revoke lands. In the red-team run the revoke followed 40 seconds later, and an accomplice took 10 of 50 RBK in between. `demo.sh` sends the revoke straight after the freeze.
   - **Claimable balances the holder created before the freeze** can still be claimed by an authorized claimant. `revoke.sh` lists them, so the officer can freeze those claimants under the same case. In the red-team run, a claim was refused after its claimant was frozen. Taking these balances back needs a medium-threshold operation, which the revoke signers deliberately can't do.
-  - **The revoke signers act outside `case_freeze`.** `revoke.sh` only revokes accounts the case froze (`frozen_by`), but the watcher doesn't index token events yet, so a revoke made some other way isn't flagged.
+  - **The revoke signers act outside `case_freeze`.** Setting a trustline's authorization takes the same issuer threshold as clearing it, so the two revoke signers together can also re-authorize a frozen account. The red-team run did this and then revoked the account again. `revoke.sh` only clears flags, and only on accounts the case froze (`frozen_by`). The watcher doesn't index token events yet, so neither kind of change made outside the script is flagged.
   - **The admin can hand the token's admin role out of Rulebook** with `set_token_admin`, now with two signatures. The dashboard flags this in red.
 - **Escrow.** `seize` burns one escrowed trade's amount under a case whose authority permits clawback, and leaves other trades whole. Officers must not freeze the escrow contract itself, because that would block every trade.
 - **P2P attester.** The attester is a mock: it signs after checking nothing. A real one would confirm the payment came from an account matching the rule set's identity fields, such as name and BVN in Nigeria. The signature covers a purpose tag, the network, the escrow contract, the trade, the buyer and the expiry, so it can't be replayed on another trade, contract or network.
