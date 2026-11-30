@@ -65,7 +65,8 @@ function Dashboard({ feed }: { feed: Feed }) {
       <Section title="Regulator notices (drafts)">
         {feed.notices.length === 0 && <p className="text-sm">No notices yet.</p>}
         {feed.notices.map((n) => {
-          const overdue = n.deadline !== null && Date.parse(n.deadline) < feed.read_at;
+          // A submitted notice clears the badge; older feeds have no stage.
+          const overdue = n.stage ? n.stage === "overdue" : n.deadline !== null && Date.parse(n.deadline) < feed.read_at;
           return (
             <div key={n.id} className="rounded border border-neutral-300 p-4 text-sm dark:border-neutral-700">
               <p className="font-medium">
@@ -110,7 +111,7 @@ function Dashboard({ feed }: { feed: Feed }) {
               · {a.kind} · {a.case_id ? `case ${a.case_id} · ` : ""}
               {short(a.account)}
               {a.kind === "frozen" && ` · balance ${units(a.balance)}`}
-              {a.kind === "clawed_back" && ` · amount ${units(a.amount)}`}
+              {(a.kind === "clawed_back" || a.kind === "seized") && ` · amount ${units(a.amount)}`}
             </li>
           ))}
         </ul>

@@ -51,6 +51,7 @@ export type Notice = {
   rule_note: string;
   rule_source: Source;
   status: "draft" | "rule_pending";
+  stage?: string; // from the watcher: open, T-12h, T-2h, overdue, submitted, submitted_late, rule_pending
   body: string;
   tx: string;
 };
@@ -62,7 +63,7 @@ export type Trade = {
   buyer: string;
   amount: string;
   expiry: string;
-  status: "open" | "released" | "refunded";
+  status: "open" | "released" | "refunded" | "seized";
   updated_at: string;
   tx: string;
 };

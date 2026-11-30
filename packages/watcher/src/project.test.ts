@@ -55,3 +55,16 @@ test("every rule set is listed and undeployed ones are marked", () => {
   assert.equal(f.rule_sets.length, rules.length);
   for (const r of f.rule_sets) assert.equal(r.deployed, r.jurisdiction === dep.jurisdiction);
 });
+
+test("a seizure counts only when its escrow belongs to the same deployment", () => {
+  const events = [
+    ev("CESC", "trade_opened", ["3"], { amount: "5" }),
+    ev("CCF", "seized", ["1", "GSELLER"], { escrow: "CESC", trade_id: "3", amount: "5", authority: "CourtOrder" }),
+    ev("CESC", "trade_seized", ["3"]),
+    ev("CCF", "seized", ["1", "GSELLER"], { escrow: "COTHER", trade_id: "9", amount: "5", authority: "CourtOrder" }),
+  ];
+  const f = project(events, [dep], rules);
+  assert.deepEqual(f.actions.map((a) => [a.kind, a.trade_id]), [["seized", "3"]]);
+  assert.equal(f.notices.length, 1);
+  assert.equal(f.trades[0].status, "seized");
+});
