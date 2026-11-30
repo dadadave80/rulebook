@@ -19,6 +19,7 @@ pub() { stellar keys public-key "$P-$1"; }
 OFFICER=$(pub officer); TARGET=$(pub target); SELLER=$(pub seller); BUYER=$(pub buyer)
 
 ERR=$(mktemp)
+trap 'rm -f "$ERR"' EXIT
 call() { stellar contract invoke "$@" 2>"$ERR" || { cat "$ERR" >&2; exit 1; }; }
 expect_fail() {
   local code=$1; shift
@@ -29,7 +30,8 @@ expect_fail() {
 officer() { call --id "$CF" --source "$P-officer" -- "$@" >/dev/null; }
 balance() { call --id "$TOKEN" --source "$P-buyer" --send no -- balance --id "$1" | tr -d '"'; }
 
-BASE=$(date +%s)   # case IDs BASE and BASE+1, so reruns don't collide
+HOLD=
+BASE=$(date +%s)
 REF=$(printf 'demo-order-%s' "$BASE" | shasum -a 256 | cut -c1-64)
 
 echo "Case A ($BASE, CourtOrder): open and freeze two accounts in one call, revoke both, claw back 100, unfreeze, close"
@@ -39,7 +41,18 @@ scripts/revoke.sh "$RULES" "$BASE" "$TARGET" "$BUYER"
 echo "  onboarding can't lift a case freeze:"
 expect_fail 9 --id "$CF" --source "$P-officer" -- authorize --officer "$OFFICER" --account "$TARGET"
 officer clawback --officer "$OFFICER" --case_id "$BASE" --account "$TARGET" --amount 1000000000
+if [ "$(jq -r '.case_hold_version // 1' <<<"$DEP")" = 2 ]; then
+  HOLD=$((BASE + 3))
+  echo "  second case $HOLD places an independent hold on the target"
+  officer open_case_and_freeze --officer "$OFFICER" --case_id "$HOLD" --authority RegulatoryDirective --reference_hash "$REF" --accounts "[\"$TARGET\"]"
+fi
 officer unfreeze --officer "$OFFICER" --case_id "$BASE" --account "$TARGET"
+if [ -n "${HOLD:-}" ]; then
+  [ "$(call --id "$TOKEN" --source "$P-officer" --send no -- authorized --id "$TARGET")" = false ] || { echo "expected the second hold to remain" >&2; exit 1; }
+  echo "  first order lifted; second hold still blocks transfers"
+  officer unfreeze --officer "$OFFICER" --case_id "$HOLD" --account "$TARGET"
+  officer close_case --officer "$OFFICER" --case_id "$HOLD"
+fi
 officer unfreeze --officer "$OFFICER" --case_id "$BASE" --account "$BUYER"
 officer close_case --officer "$OFFICER" --case_id "$BASE"
 echo "  target balance: $(balance "$TARGET")"
@@ -48,6 +61,7 @@ B=$((BASE + 1))
 echo "Case B ($B, FiuInstruction): freeze allowed, clawback refused"
 officer open_case --officer "$OFFICER" --case_id "$B" --authority FiuInstruction --reference_hash "$REF"
 officer freeze --officer "$OFFICER" --case_id "$B" --account "$TARGET"
+scripts/revoke.sh "$RULES" "$B" "$TARGET"
 expect_fail 5 --id "$CF" --source "$P-officer" -- clawback --officer "$OFFICER" --case_id "$B" --account "$TARGET" --amount 1
 officer unfreeze --officer "$OFFICER" --case_id "$B" --account "$TARGET"
 officer close_case --officer "$OFFICER" --case_id "$B"

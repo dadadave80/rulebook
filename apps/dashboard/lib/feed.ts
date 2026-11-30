@@ -31,6 +31,7 @@ export type Action = {
   account: string | null;
   amount: string | null;
   balance: string | null;
+  remaining_holds?: number;
   authority: string | null;
   at: string;
   tx: string;
@@ -70,6 +71,8 @@ export type Trade = {
 
 export type Feed = {
   read_at: number; // when this request read the feed, for overdue checks
+  source: "snapshot" | "watcher" | "empty";
+  watcher?: { consecutive_failures: number; lag_ledgers: number; gaps: unknown[] };
   generated_at: string | null;
   last_ledger: number | null;
   rule_sets: RuleSet[];
@@ -79,18 +82,20 @@ export type Feed = {
   trades: Trade[];
 };
 
-const EMPTY: Omit<Feed, "read_at"> = { generated_at: null, last_ledger: null, rule_sets: [], cases: [], actions: [], notices: [], trades: [] };
+const EMPTY: Omit<Feed, "read_at"> = { source: "empty", generated_at: null, last_ledger: null, rule_sets: [], cases: [], actions: [], notices: [], trades: [] };
 
 // Watcher output, falling back to the committed snapshot of the last demo run.
 export async function getFeed(): Promise<Feed> {
+  const snapshot = path.resolve("../../deployments/testnet-feed.json");
   const candidates = [
     process.env.RULEBOOK_FEED,
     path.join(process.cwd(), "../../data/feed.json"),
-    path.join(process.cwd(), "../../deployments/testnet-feed.json"),
+    snapshot,
   ].filter((p): p is string => !!p);
   for (const p of candidates) {
     try {
-      return { ...EMPTY, ...JSON.parse(await readFile(/*turbopackIgnore: true*/ p, "utf8")), read_at: Date.now() };
+      const data = JSON.parse(await readFile(/*turbopackIgnore: true*/ p, "utf8"));
+      return { ...EMPTY, ...data, source: path.resolve(p) === snapshot ? "snapshot" : "watcher", read_at: Date.now() };
     } catch (err) {
       if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
     }

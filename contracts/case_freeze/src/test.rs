@@ -149,6 +149,35 @@ fn unfreeze_restores_transfer() {
 }
 
 #[test]
+fn each_case_releases_only_its_own_holds() {
+    let s = setup();
+    for id in 1..=3 {
+        open(&s, id, Authority::CourtOrder);
+    }
+    let asset = StellarAssetClient::new(&s.env, &s.token.address);
+    s.cf.freeze(&s.officer, &1, &s.holder);
+    s.cf.freeze(&s.officer, &1, &s.holder);
+    s.cf.freeze(&s.officer, &1, &s.other);
+    s.cf.freeze(&s.officer, &2, &s.holder);
+    assert!(s.cf.has_hold(&1, &s.holder));
+    assert!(s.cf.has_hold(&2, &s.holder));
+    assert_eq!(s.cf.try_unfreeze(&s.officer, &3, &s.holder), Err(Ok(Error::HoldNotFound)));
+    s.cf.unfreeze(&s.officer, &2, &s.holder);
+    let events = s.env.events().all().filter_by_contract(&s.cf.address);
+    let [event] = events.events() else { panic!("expected exactly one hold release") };
+    let soroban_sdk::xdr::ContractEventBody::V0(body) = &event.body;
+    assert_eq!(body.topics[0], soroban_sdk::xdr::ScVal::Symbol("hold_released".try_into().unwrap()));
+    s.cf.close_case(&s.officer, &2);
+    assert_eq!(s.cf.frozen_by(&s.holder), Some(1));
+    assert!(!asset.authorized(&s.holder));
+    s.cf.unfreeze(&s.officer, &1, &s.holder);
+    assert!(asset.authorized(&s.holder));
+    assert_eq!(s.cf.try_close_case(&s.officer, &1), Err(Ok(Error::OutstandingHolds)));
+    s.cf.unfreeze(&s.officer, &1, &s.other);
+    s.cf.close_case(&s.officer, &1);
+}
+
+#[test]
 fn case_id_not_reusable_and_closed_case_blocks_actions() {
     let s = setup();
     open(&s, 1, Authority::CourtOrder);
@@ -234,24 +263,35 @@ fn open_case_and_freeze_fails_as_a_whole() {
 
 #[test]
 fn open_case_and_freeze_needs_a_freeze_authority() {
-    // Clawback-only authority: the case can't be opened through the freeze path.
+    // A court order may authorize a burn of funds already held under an FIU instruction.
     let env = Env::default();
     env.mock_all_auths();
     let sac = env.register_stellar_asset_contract_v2(Address::generate(&env));
+    sac.issuer().set_flag(IssuerFlags::RevocableFlag);
+    sac.issuer().set_flag(IssuerFlags::ClawbackEnabledFlag);
+    let holder = Address::generate(&env);
+    let asset = StellarAssetClient::new(&env, &sac.address());
+    asset.mint(&holder, &10);
     let admin = Address::generate(&env);
     let cf_id = env.register(
         CaseFreeze,
         (admin, sac.address(), vec![&env, Authority::FiuInstruction], vec![&env, Authority::CourtOrder]),
     );
     let cf = CaseFreezeClient::new(&env, &cf_id);
+    asset.set_admin(&cf_id);
     let officer = Address::generate(&env);
     cf.set_officer(&officer, &true);
-    let list = vec![&env, Address::generate(&env)];
+    let list = vec![&env, holder.clone()];
     assert_eq!(
         cf.try_open_case_and_freeze(&officer, &1, &Authority::CourtOrder, &BytesN::from_array(&env, &[7; 32]), &list),
         Err(Ok(Error::AuthorityNotPermitted))
     );
     assert_eq!(cf.get_case(&1), None);
+    cf.open_case(&officer, &1, &Authority::CourtOrder, &reference(&env));
+    assert_eq!(cf.try_clawback(&officer, &1, &holder, &1), Err(Ok(Error::HoldNotFound)));
+    cf.open_case_and_freeze(&officer, &2, &Authority::FiuInstruction, &reference(&env), &list);
+    cf.clawback(&officer, &1, &holder, &4);
+    assert_eq!(TokenClient::new(&env, &sac.address()).balance(&holder), 6);
 }
 
 #[test]
@@ -286,6 +326,10 @@ fn auth_required_holder_needs_authorize_before_receiving() {
     let holder = Address::generate(&env);
     assert!(!asset.authorized(&holder));
     assert!(asset.try_mint(&holder, &10).is_err());
+    cf.open_case(&officer, &1, &Authority::CourtOrder, &reference(&env));
+    cf.freeze(&officer, &1, &holder);
+    cf.unfreeze(&officer, &1, &holder);
+    assert!(!asset.authorized(&holder));
     cf.authorize(&officer, &holder);
     asset.mint(&holder, &10);
     assert_eq!(TokenClient::new(&env, &sac.address()).balance(&holder), 10);
@@ -310,9 +354,14 @@ mod fake_escrow {
 fn seize_needs_a_clawback_authority_and_records_the_seller() {
     let s = setup();
     let esc = s.env.register(fake_escrow::FakeEscrow, (s.holder.clone(),));
+    s.cf.register_escrow(&esc);
     open(&s, 1, Authority::FiuInstruction);
     assert_eq!(s.cf.try_seize(&s.officer, &1, &esc, &3), Err(Ok(Error::AuthorityNotPermitted)));
     open(&s, 2, Authority::CourtOrder);
+    assert_eq!(s.cf.try_freeze(&s.officer, &2, &esc), Err(Ok(Error::ProtectedEscrow)));
+    assert_eq!(s.cf.try_clawback(&s.officer, &2, &esc, &1), Err(Ok(Error::ProtectedEscrow)));
+    assert_eq!(s.cf.try_register_escrow(&s.other), Err(Ok(Error::EscrowAlreadySet)));
+    assert_eq!(s.cf.try_seize(&s.officer, &2, &s.other, &3), Err(Ok(Error::UnknownEscrow)));
     s.cf.seize(&s.officer, &2, &esc, &3);
     let env = &s.env;
     let events = env.events().all().filter_by_contract(&s.cf.address);
@@ -336,4 +385,6 @@ fn freezing_an_account_without_a_trustline_records_it() {
     assert_eq!(s.cf.frozen_by(&g), Some(1));
     assert!(!StellarAssetClient::new(&s.env, &s.token.address).authorized(&s.holder));
     assert_eq!(s.cf.try_authorize(&s.officer, &g), Err(Ok(Error::AccountFrozen)));
+    s.cf.unfreeze(&s.officer, &1, &g);
+    assert_eq!(s.cf.frozen_by(&g), None);
 }

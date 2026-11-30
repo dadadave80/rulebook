@@ -75,6 +75,7 @@ if [ "$P2P" != null ]; then
   P2P_ESCROW=$(stellar contract deploy --wasm target/wasm32v1-none/release/p2p_escrow.wasm \
     --source "$ADMIN_NAME" --alias "$P-p2p_escrow" -- \
     --case_freeze "$CASE_FREEZE" --token "$TOKEN" --attester_public_key "$ATTESTER_HEX")
+  stellar contract invoke --id "$CASE_FREEZE" --source "$ADMIN_NAME" -- register_escrow --escrow "$P2P_ESCROW"
 fi
 
 # 12. Hand the token's admin role to case_freeze and confirm it.
@@ -122,7 +123,7 @@ OUT=deployments/testnet.json
 [ -f "$OUT" ] || echo '[]' >"$OUT"
 jq --arg j "$J" --arg rules "$RULES" --argjson ledger "$LEDGER" --arg asset "$ASSET" \
    --arg issuer "$ISSUER" --arg admin "$ADMIN" --arg token "$TOKEN" --arg cf "$CASE_FREEZE" --arg esc "$P2P_ESCROW" \
-  'map(select(.jurisdiction != $j)) + [{jurisdiction: $j, rules: $rules, ledger: $ledger, asset: $asset,
+  'map(select(.jurisdiction != $j)) + [{jurisdiction: $j, rules: $rules, ledger: $ledger, asset: $asset, case_hold_version: 2,
     issuer: $issuer, admin: $admin, token: $token,
     contracts: {case_freeze: $cf, p2p_escrow: (if $esc == "null" then null else $esc end)}}]' \
   "$OUT" >"$OUT.tmp" && mv "$OUT.tmp" "$OUT"

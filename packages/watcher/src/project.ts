@@ -70,10 +70,11 @@ export function project(events: Ev[], deps: Deployment[], rules: RuleSet[]): Fee
       }
       case "seized":
         // Only an escrow listed in the same deployment counts; any other contract could report anything.
-        if (byContract.get(str(d.escrow) ?? "") !== byContract.get(e.contract)) break;
+        if (!d.escrow || d.escrow !== byContract.get(e.contract)!.contracts.p2p_escrow) break;
       // falls through
       case "frozen":
       case "unfrozen":
+      case "hold_released":
       case "clawed_back":
       case "authorized":
       case "token_admin_set": {
@@ -86,6 +87,7 @@ export function project(events: Ev[], deps: Deployment[], rules: RuleSet[]): Fee
           reference_hash: str(d.reference_hash), officer: str(d.officer),
           ledger: e.ledger, at: e.at, tx: e.tx,
         };
+        if (e.name === "hold_released" && typeof d.remaining === "number") a.remaining_holds = d.remaining;
         actions.push(a);
         const rs = rulesFor.get(j);
         const n = rs && draft(a, rs);

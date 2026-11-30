@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Review a recorded Nigerian stablecoin freeze, the contract's burn authority check, and the draft regulator notice.">
+  <title>Rulebook · Nigeria case replay</title>
+  <style>
+    :root { color-scheme: light; --ink:#152e27; --green:#14523e; --muted:#4d625a; --rule:#b9c8bc; --paper:#f7f7ef; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:17px/1.55 Geist,system-ui,sans-serif; }
+    main { max-width:1100px; padding:0 5vw 2rem; margin:auto; }
+    header,footer,nav { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    header { border-bottom:2px solid var(--ink); padding:1.2rem 0; }
+    header b { font:650 1.55rem Georgia,serif; letter-spacing:-.05em; }
+    .micro,dt,footer { font: .76rem/1.5 'Courier Prime',ui-monospace,monospace; }
+    .micro,dt { letter-spacing:.075em; text-transform:uppercase; }
+    .kicker { color:var(--green); margin:2.5rem 0 .5rem; }
+    h1,h2,p { margin:0; }
+    h1,h2 { font:normal clamp(2.4rem,5.3vw,4.4rem)/1.04 'Instrument Serif',Georgia,serif; letter-spacing:-.055em; }
+    .intro { max-width:48rem; color:var(--muted); margin:.8rem 0 1.7rem; }
+    nav { justify-content:flex-start; border-bottom:1px solid var(--rule); gap:.3rem; }
+    a { color:var(--green); text-underline-offset:.2em; }
+    nav a { padding:.6rem 1.1rem; text-decoration:none; font-weight:620; border-bottom:3px solid transparent; }
+    nav a[aria-current] { border-color:var(--green); color:var(--ink); }
+    a:hover { text-decoration:underline; }
+    a:focus-visible { outline:3px solid #a14b16; outline-offset:3px; }
+    article { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:3rem; margin:1.7rem 0; }
+    [hidden] { display:none; }
+    h2 { font-size:clamp(2.15rem,3.8vw,3.1rem); margin:.35rem 0 .9rem; }
+    .card { color:#fff; background:var(--green); padding:1.4rem 1.7rem; border-radius:.25rem; }
+    .card .micro,.card dt { color:#d2e3cf; }
+    .card strong { display:block; font:normal 2.7rem/1.1 'Instrument Serif',Georgia,serif; margin:.35rem 0 1rem; letter-spacing:-.045em; }
+    .card dl { margin:0; } .card dl div { border-top:1px solid #ffffff50; padding:.55rem 0; }
+    .card dd { margin:0; overflow-wrap:anywhere; font-size:1rem; }
+    .denial { background:#603c27; } .denial .micro,.denial dt { color:#f1ddc9; }
+    .links { margin-top:1rem; } summary { cursor:pointer; color:var(--green); text-decoration:underline; } pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.78rem; } article > div { min-width:0; }
+    footer { flex-wrap:wrap; border-top:1px solid var(--rule); color:var(--muted); padding:1rem 0; }
+    @media(max-width:690px) { article {grid-template-columns:1fr;gap:1rem;} header {align-items:baseline;} .kicker {margin-top:1.5rem;} nav {justify-content:space-between;} nav a {padding:.55rem .25rem;} }
+    @media print { nav {display:none;} article[hidden] {display:grid;} article {break-inside:avoid;} }
+  </style>
+</head>
+<body><main>
+  <header><b>Rulebook</b><span class="micro">Stellar testnet · Recorded case</span></header>
+  <p class="micro kicker">Nigeria / Case 1796033914</p>
+  <h1>One order. Two decisions.</h1>
+  <p class="intro">A Nigerian issuer receives a financial intelligence instruction. Follow the officer’s freeze, the contract’s limit on burning funds and the notice prepared for review.</p>
+  <nav aria-label="Case evidence"><a href="#freeze">Freeze receipt</a><a href="#burn">Burn check</a><a href="#notice">Draft notice</a></nav>
+  <article id="freeze" aria-labelledby="freeze-title">
+    <div><p class="micro">Ledger evidence</p><h2 id="freeze-title">The freeze went through.</h2>
+      <p>The officer recorded an NFIU instruction and froze the holder’s RBK balance. The contract event binds the action to the case and a hash of the order. The order itself stays off-chain.</p>
+      <p class="links"><a href="https://stellar.expert/explorer/testnet/tx/85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225">Inspect the freeze ↗</a> · <a href="https://stellar.expert/explorer/testnet/tx/3b4695d73ee84a4bb45c2051bb0dcff1d2b009e21ea14f1e889c7ffea84ee031">Full trustline revoke ↗</a></p></div>
+    <div class="card"><span class="micro">Balance at freeze</span><strong>900 RBK</strong><dl><div><dt>Recorded</dt><dd>30 Nov 2026 · 10:20:30 UTC</dd></div><div><dt>Ledger</dt><dd>6,002,077</dd></div><div><dt>Authority</dt><dd>Nigerian Financial Intelligence Unit</dd></div></dl></div>
+  </article>
+  <article id="burn" aria-labelledby="burn-title">
+    <div><p class="micro">Testnet simulation</p><h2 id="burn-title">The burn was refused.</h2>
+      <p>Under the same authority, the officer also requests a clawback. The contract checks the rule for burning tokens, returns error 5 and leaves the balance intact. The Stellar CLI recorded the refusal before submission.</p>
+      <p class="links"><a href="https://github.com/dadadave80/rulebook/blob/138176375104eff0c5273deeb7e87fb98f91c433/contracts/case_freeze/src/test.rs#L77-L87">Read the balance assertion ↗</a></p><details class="links"><summary>Inspect the demo output</summary><pre>Case B (1796033914, FiuInstruction): freeze allowed, clawback refused
+revoked 1 trustline(s) under case 1796033914
+rejected as expected: Error(Contract, #5)</pre></details></div>
+    <div class="card denial"><span class="micro">Contract decision</span><strong>Refused</strong><dl><div><dt>Reason</dt><dd>AuthorityNotPermitted · error 5</dd></div><div><dt>Burn authority in the Nigeria rule set</dt><dd>Court order or regulatory directive</dd></div><div><dt>Evidence</dt><dd>Testnet CLI simulation · no submitted burn</dd></div></dl></div>
+  </article>
+  <article id="notice" aria-labelledby="notice-title">
+    <div><p class="micro">Watcher output</p><h2 id="notice-title">The reporting clock starts.</h2>
+      <p>The watcher reads the freeze event and prepares a draft for the Central Bank of Nigeria and the NFIU. It sets the deadline from the ledger timestamp. A reporting officer reviews and submits the notice.</p>
+      <details class="links"><summary>Inspect the original draft</summary><pre>{
+  &quot;id&quot;: &quot;0025778724423135232-0000000001&quot;,
+  &quot;jurisdiction&quot;: &quot;NG&quot;,
+  &quot;action&quot;: &quot;frozen&quot;,
+  &quot;case_id&quot;: &quot;1796033914&quot;,
+  &quot;account&quot;: &quot;GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG&quot;,
+  &quot;occurred_at&quot;: &quot;2026-11-30T10:20:30Z&quot;,
+  &quot;deadline&quot;: &quot;2026-12-01T10:20:30.000Z&quot;,
+  &quot;without_delay&quot;: false,
+  &quot;to&quot;: [
+    &quot;CBN&quot;,
+    &quot;NFIU&quot;
+  ],
+  &quot;to_if_relevant&quot;: [],
+  &quot;rule_ref&quot;: &quot;26.18.4; Schedule 7&quot;,
+  &quot;rule_note&quot;: &quot;Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \&quot;Bank; NFIU where relevant\&quot;). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.&quot;,
+  &quot;rule_source&quot;: {
+    &quot;title&quot;: &quot;Regulations for the Operations of Non-Security Virtual Assets in Nigeria&quot;,
+    &quot;issuer&quot;: &quot;Central Bank of Nigeria&quot;,
+    &quot;url&quot;: &quot;https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf&quot;,
+    &quot;in_force&quot;: &quot;2026-11-05&quot;,
+    &quot;note&quot;: &quot;Commencement is set by the issuing circular, not the regulation text (s. 56.1).&quot;
+  },
+  &quot;status&quot;: &quot;draft&quot;,
+  &quot;body&quot;: &quot;frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1796033914 (FiuInstruction; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), balance 900 at 2026-11-30T10:20:30Z, tx 85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225. Rule: Nigeria 26.18.4; Schedule 7.&quot;,
+  &quot;tx&quot;: &quot;85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225&quot;,
+  &quot;detected_at&quot;: &quot;2026-11-30T10:20:51.549Z&quot;,
+  &quot;submission&quot;: null,
+  &quot;stage&quot;: &quot;open&quot;
+}</pre></details></div>
+    <div class="card"><span class="micro">Reporting window</span><strong>24 hours</strong><dl><div><dt>Deadline</dt><dd>1 Dec 2026 · 10:20:30 UTC</dd></div><div><dt>Recipients</dt><dd>CBN and NFIU</dd></div><div><dt>Record status</dt><dd>Draft · submission requires officer review</dd></div></dl></div>
+  </article>
+  <footer><span>Recorded 30 November 2026 · Demonstration asset</span><a href="https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf#page=123">Read CBN §37.3 ↗</a></footer>
+</main>
+<script>
+  const stages = [...document.querySelectorAll('article')];
+  const links = [...document.querySelectorAll('nav a')];
+  function selectStage() {
+    const stage = stages.find(item => '#' + item.id === location.hash) || stages[0];
+    for (const item of stages) item.hidden = item !== stage;
+    for (const link of links) {
+      if (link.hash === '#' + stage.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('hashchange', selectStage);
+  selectStage();
+</script>
+</body></html>

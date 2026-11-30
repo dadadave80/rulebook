@@ -25,6 +25,7 @@ export type Action = {
   reference_hash: string | null;
   officer: string | null;
   trade_id?: string | null;
+  remaining_holds?: number;
   ledger: number;
   at: string;
   tx: string;
