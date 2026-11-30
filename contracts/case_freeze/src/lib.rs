@@ -2,7 +2,7 @@
 use soroban_sdk::{
     contract, contracterror, contractevent, contractimpl, contracttype,
     token::{StellarAssetClient, TokenClient},
-    Address, BytesN, Env, Vec,
+    Address, BytesN, Env, IntoVal, Symbol, Vec,
 };
 
 #[cfg(test)]
@@ -32,6 +32,8 @@ pub enum DataKey {
     ClawbackAuthorities,
     Officer(Address),
     Case(u64),
+    /// The case that froze an account, kept until it is unfrozen.
+    Frozen(Address),
 }
 
 #[contracttype]
@@ -55,6 +57,7 @@ pub enum Error {
     InvalidAmount = 6,
     AdminCannotBeOfficer = 7,
     InvalidAccountCount = 8,
+    AccountFrozen = 9,
 }
 
 #[contractevent]
@@ -116,6 +119,27 @@ pub struct ClawedBack {
     pub case_id: u64,
     #[topic]
     pub account: Address,
+    pub officer: Address,
+    pub authority: Authority,
+    pub reference_hash: BytesN<32>,
+    pub amount: i128,
+}
+
+#[contractevent]
+pub struct Authorized {
+    #[topic]
+    pub account: Address,
+    pub officer: Address,
+}
+
+#[contractevent]
+pub struct Seized {
+    #[topic]
+    pub case_id: u64,
+    #[topic]
+    pub account: Address,
+    pub escrow: Address,
+    pub trade_id: u64,
     pub officer: Address,
     pub authority: Authority,
     pub reference_hash: BytesN<32>,
@@ -193,6 +217,9 @@ fn create_case(
 fn freeze_account(env: &Env, officer: &Address, case_id: u64, case: &Case, account: Address) {
     let token = token(env);
     StellarAssetClient::new(env, &token).set_authorized(&account, &false);
+    let key = DataKey::Frozen(account.clone());
+    env.storage().persistent().set(&key, &case_id);
+    env.storage().persistent().extend_ttl(&key, BUMP_THRESHOLD, BUMP_TO);
     let balance = TokenClient::new(env, &token).balance(&account);
     Frozen {
         case_id,
@@ -251,6 +278,18 @@ impl CaseFreeze {
         StellarAssetClient::new(&env, &token(&env)).set_admin(&new_admin);
         bump_instance(&env);
         TokenAdminSet { new_admin }.publish(&env);
+    }
+
+    /// Authorizes a holder's balance, for onboarding when the issuer requires authorization.
+    /// Refused for an account that a case has frozen; that needs `unfreeze`.
+    pub fn authorize(env: Env, officer: Address, account: Address) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        if env.storage().persistent().has(&DataKey::Frozen(account.clone())) {
+            return Err(Error::AccountFrozen);
+        }
+        StellarAssetClient::new(&env, &token(&env)).set_authorized(&account, &true);
+        Authorized { account, officer }.publish(&env);
+        Ok(())
     }
 
     pub fn open_case(
@@ -318,6 +357,7 @@ impl CaseFreeze {
         require_officer(&env, &officer)?;
         let case = open_case_of(&env, case_id)?;
         StellarAssetClient::new(&env, &token(&env)).set_authorized(&account, &true);
+        env.storage().persistent().remove(&DataKey::Frozen(account.clone()));
         Unfrozen {
             case_id,
             account,
@@ -354,6 +394,33 @@ impl CaseFreeze {
         }
         .publish(&env);
         Ok(())
+    }
+
+    /// Fails unless the case is open and its authority is in `clawback_authorities`.
+    /// Burns one open escrow trade's amount through the escrow's own `seize`, leaving other trades whole.
+    pub fn seize(env: Env, officer: Address, case_id: u64, escrow: Address, trade_id: u64) -> Result<(), Error> {
+        require_officer(&env, &officer)?;
+        let case = open_case_of(&env, case_id)?;
+        permits(&env, &DataKey::ClawbackAuthorities, &case)?;
+        let (account, amount): (Address, i128) =
+            env.invoke_contract(&escrow, &Symbol::new(&env, "seize"), (trade_id,).into_val(&env));
+        Seized {
+            case_id,
+            account,
+            escrow,
+            trade_id,
+            officer,
+            authority: case.authority,
+            reference_hash: case.reference_hash,
+            amount,
+        }
+        .publish(&env);
+        Ok(())
+    }
+
+    /// The case that froze `account`, if it is still frozen.
+    pub fn frozen_by(env: Env, account: Address) -> Option<u64> {
+        env.storage().persistent().get(&DataKey::Frozen(account))
     }
 
     pub fn get_case(env: Env, case_id: u64) -> Option<Case> {

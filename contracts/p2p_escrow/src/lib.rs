@@ -18,7 +18,7 @@ const RELEASE_TAG: Symbol = symbol_short!("RBREL1");
 #[contracttype]
 #[derive(Clone)]
 pub enum DataKey {
-    Admin,
+    CaseFreeze,
     Token,
     AttesterPublicKey,
     NextTradeId,
@@ -31,6 +31,7 @@ pub enum TradeStatus {
     Open,
     Released,
     Refunded,
+    Seized,
 }
 
 #[contracttype]
@@ -83,6 +84,14 @@ pub struct TradeRefunded {
     pub amount: i128,
 }
 
+#[contractevent]
+pub struct TradeSeized {
+    #[topic]
+    pub trade_id: u64,
+    pub seller: Address,
+    pub amount: i128,
+}
+
 fn token(env: &Env) -> Address {
     env.storage().instance().get(&DataKey::Token).unwrap()
 }
@@ -121,9 +130,10 @@ pub struct P2pEscrow;
 
 #[contractimpl]
 impl P2pEscrow {
-    pub fn __constructor(env: Env, admin: Address, token: Address, attester_public_key: BytesN<32>) {
+    /// `case_freeze` is the only address allowed to call `seize`.
+    pub fn __constructor(env: Env, case_freeze: Address, token: Address, attester_public_key: BytesN<32>) {
         let s = env.storage().instance();
-        s.set(&DataKey::Admin, &admin);
+        s.set(&DataKey::CaseFreeze, &case_freeze);
         s.set(&DataKey::Token, &token);
         s.set(&DataKey::AttesterPublicKey, &attester_public_key);
     }
@@ -143,7 +153,7 @@ impl P2pEscrow {
         s.set(&DataKey::NextTradeId, &(trade_id + 1));
         s.extend_ttl(BUMP_THRESHOLD, BUMP_TO);
 
-        TokenClient::new(&env, &token(&env)).transfer(&seller, &env.current_contract_address(), &amount);
+        TokenClient::new(&env, &token(&env)).transfer(&seller, env.current_contract_address(), &amount);
 
         let trade = Trade { seller: seller.clone(), buyer: buyer.clone(), amount, expiry, status: TradeStatus::Open };
         let key = DataKey::Trade(trade_id);
@@ -189,6 +199,19 @@ impl P2pEscrow {
         TokenClient::new(&env, &token(&env)).transfer(&env.current_contract_address(), &seller, &amount);
         TradeRefunded { trade_id, seller, amount }.publish(&env);
         Ok(())
+    }
+
+    /// `case_freeze` only, under a case it has checked. Burns the trade's escrowed amount and
+    /// closes the trade, so other trades' funds are untouched. Returns the seller and amount.
+    pub fn seize(env: Env, trade_id: u64) -> Result<(Address, i128), Error> {
+        let cf: Address = env.storage().instance().get(&DataKey::CaseFreeze).unwrap();
+        cf.require_auth();
+        let trade = open_trade_of(&env, trade_id)?;
+        let (seller, amount) = (trade.seller.clone(), trade.amount);
+        settle(&env, trade_id, trade, TradeStatus::Seized);
+        TokenClient::new(&env, &token(&env)).burn(&env.current_contract_address(), &amount);
+        TradeSeized { trade_id, seller: seller.clone(), amount }.publish(&env);
+        Ok((seller, amount))
     }
 
     pub fn get_trade(env: Env, trade_id: u64) -> Option<Trade> {

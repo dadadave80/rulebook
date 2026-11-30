@@ -254,3 +254,75 @@ fn open_case_and_freeze_needs_a_freeze_authority() {
     assert_eq!(cf.get_case(&1), None);
 }
 
+#[test]
+fn authorize_refuses_a_frozen_account_until_unfreeze() {
+    let s = setup();
+    open(&s, 1, Authority::CourtOrder);
+    s.cf.freeze(&s.officer, &1, &s.holder);
+    assert_eq!(s.cf.frozen_by(&s.holder), Some(1));
+    assert_eq!(s.cf.try_authorize(&s.officer, &s.holder), Err(Ok(Error::AccountFrozen)));
+    s.cf.unfreeze(&s.officer, &1, &s.holder);
+    assert_eq!(s.cf.frozen_by(&s.holder), None);
+    s.cf.authorize(&s.officer, &s.holder);
+    let stranger = Address::generate(&s.env);
+    assert_eq!(s.cf.try_authorize(&stranger, &s.other), Err(Ok(Error::NotOfficer)));
+}
+
+#[test]
+fn auth_required_holder_needs_authorize_before_receiving() {
+    let env = Env::default();
+    env.mock_all_auths();
+    let sac = env.register_stellar_asset_contract_v2(Address::generate(&env));
+    sac.issuer().set_flag(IssuerFlags::RevocableFlag);
+    sac.issuer().set_flag(IssuerFlags::RequiredFlag);
+    let all = vec![&env, Authority::CourtOrder];
+    let cf_id = env.register(CaseFreeze, (Address::generate(&env), sac.address(), all.clone(), all));
+    let asset = StellarAssetClient::new(&env, &sac.address());
+    asset.set_admin(&cf_id);
+    let cf = CaseFreezeClient::new(&env, &cf_id);
+    let officer = Address::generate(&env);
+    cf.set_officer(&officer, &true);
+
+    let holder = Address::generate(&env);
+    assert!(!asset.authorized(&holder));
+    assert!(asset.try_mint(&holder, &10).is_err());
+    cf.authorize(&officer, &holder);
+    asset.mint(&holder, &10);
+    assert_eq!(TokenClient::new(&env, &sac.address()).balance(&holder), 10);
+}
+
+mod fake_escrow {
+    use soroban_sdk::{contract, contractimpl, Address, Env};
+    #[contract]
+    pub struct FakeEscrow;
+    #[contractimpl]
+    impl FakeEscrow {
+        pub fn __constructor(env: Env, seller: Address) {
+            env.storage().instance().set(&0u32, &seller);
+        }
+        pub fn seize(env: Env, _trade_id: u64) -> (Address, i128) {
+            (env.storage().instance().get(&0u32).unwrap(), 40)
+        }
+    }
+}
+
+#[test]
+fn seize_needs_a_clawback_authority_and_records_the_seller() {
+    let s = setup();
+    let esc = s.env.register(fake_escrow::FakeEscrow, (s.holder.clone(),));
+    open(&s, 1, Authority::FiuInstruction);
+    assert_eq!(s.cf.try_seize(&s.officer, &1, &esc, &3), Err(Ok(Error::AuthorityNotPermitted)));
+    open(&s, 2, Authority::CourtOrder);
+    s.cf.seize(&s.officer, &2, &esc, &3);
+    let env = &s.env;
+    let events = env.events().all().filter_by_contract(&s.cf.address);
+    let topics: soroban_sdk::Vec<Val> = (Symbol::new(env, "seized"), 2u64, s.holder.clone()).into_val(env);
+    let mut data: Map<Symbol, Val> = Map::new(env);
+    data.set(Symbol::new(env, "amount"), 40i128.into_val(env));
+    data.set(Symbol::new(env, "authority"), Authority::CourtOrder.into_val(env));
+    data.set(Symbol::new(env, "escrow"), esc.into_val(env));
+    data.set(Symbol::new(env, "officer"), s.officer.into_val(env));
+    data.set(Symbol::new(env, "reference_hash"), reference(env).into_val(env));
+    data.set(Symbol::new(env, "trade_id"), 3u64.into_val(env));
+    assert_eq!(events, vec![env, (s.cf.address.clone(), topics, data.into_val(env))]);
+}
