@@ -53,6 +53,7 @@ jobs:
         with:
           node-version: 24.15.0
       - run: npm ci
+      - run: npm test
       - run: npm run lint
       - run: npm run build
       - name: Render the recorded feed

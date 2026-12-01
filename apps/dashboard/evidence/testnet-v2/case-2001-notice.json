@@ -1,0 +1,34 @@
+{
+  "id": "0025884865949941760-0000000002",
+  "network_epoch": "83f63344ce135c461c8561c75401e2806e8b5299c98b38825c237d67012301be",
+  "contract": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO",
+  "jurisdiction": "NG",
+  "action": "frozen",
+  "case_id": "2001",
+  "account": "GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB",
+  "occurred_at": "2026-12-01T20:39:56.000Z",
+  "deadline": "2026-12-02T20:39:56.000Z",
+  "without_delay": false,
+  "to": [
+    "CBN"
+  ],
+  "to_if_relevant": [
+    "NFIU"
+  ],
+  "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+  "rule_ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+  "rule_note": "File with the CBN within 24 hours. Include the NFIU when the action relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. For a designation freeze, report the assets, actions and attempted transactions to the Nigeria Sanctions Committee and NFIU without delay and without prior notice. The combined draft lists the CBN at the earlier operational deadline. Its statutory limit remains 24 hours. Section 26.18.4 refers to the minting provision 26.18.1. Schedule 7 expressly lists freeze, block and burn.",
+  "rule_source": {
+    "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+    "issuer": "Central Bank of Nigeria",
+    "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+    "in_force": "2026-11-05",
+    "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+  },
+  "body": "Account freeze under case 2001 (CourtOrder). Account GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB, balance 1005. Ledger close 2026-12-01T20:39:56.000Z. Transaction e359fb01b5466651567c5192f2a52515ed3b96dca0c96e8b7dfb00932a475c0e. Draft for human review. Recipients are CBN. Deadline 2026-12-02T20:39:56.000Z. File with the CBN within 24 hours. Include the NFIU when the action relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. For a designation freeze, report the assets, actions and attempted transactions to the Nigeria Sanctions Committee and NFIU without delay and without prior notice. The combined draft lists the CBN at the earlier operational deadline. Its statutory limit remains 24 hours. Section 26.18.4 refers to the minting provision 26.18.1. Schedule 7 expressly lists freeze, block and burn.",
+  "status": "draft",
+  "tx": "e359fb01b5466651567c5192f2a52515ed3b96dca0c96e8b7dfb00932a475c0e",
+  "detected_at": "2026-12-01T20:40:24.123Z",
+  "submission": null,
+  "stage": "open"
+}
