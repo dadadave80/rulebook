@@ -29,6 +29,17 @@ The two derived values should match the manifest. After a testnet reset, use a f
 | Your freeze obligations cover new transfers and onboarding. | Existing classic offers may maintain liabilities, and pre-existing claimable balances retain their own claimant rights. Document that scope with your officer. |
 | Your token is a custom SEP-41 contract, native XLM or a third party’s stablecoin. | This case contract calls SAC-specific authorization and clawback methods. Use an eligible credit asset that you administer for this rehearsal. |
 
+You can inspect the recorded testnet issuer and one trustline with Horizon. The issuer has a positive low threshold and only a zero-weight signer. The buyer’s trustline reports `is_clawback_enabled: true`. Its current authorization can change when a case action lands.
+
+```sh
+issuer=$(jq -er '.[0].issuer' "$manifest")
+buyer=$(jq -er '.buyer' contracts/p2p_escrow/evidence/testnet-v2/receipts.json)
+curl -fsS "https://horizon-testnet.stellar.org/accounts/$issuer" |
+  jq '{flags, thresholds, signer_weights: [.signers[].weight]}'
+curl -fsS "https://horizon-testnet.stellar.org/accounts/$buyer" |
+  jq --arg issuer "$issuer" '.balances[] | select(.asset_issuer == $issuer) | {asset_code, is_authorized, is_clawback_enabled}'
+```
+
 See the [token-model decision](SPEC.md#adr-1--asset-issuance-and-authority) and [Stellar’s custom SAC admin guide](https://developers.stellar.org/docs/build/guides/tokens/custom-sac-admin).
 
 ## 2. Configure a deployment for the pilot
