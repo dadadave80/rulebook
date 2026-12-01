@@ -23,7 +23,7 @@ Evidence recorded 1 December 2026. The links below identify the transactions use
 
 ### Repeatable demo deployments
 
-Both countries below use the same corrected case and escrow Wasm. The Nigerian installation also deployed the disconnected reserve scaffold with a published policy floor. Ghana has no verified numeric floor. Neither case instance gives mint authority to a guard. [Demo manifest](deployments/testnet.json)
+Both countries below use the same corrected case and escrow Wasm. The Nigerian installation also deployed the disconnected reserve scaffold with a published policy floor. Ghana has no verified numeric floor. Neither case instance gives mint authority to a guard. [Demo manifest](deployments/testnet.json) · [Two public run transcripts and local CI](deployments/demo-runs/README.md)
 
 | Jurisdiction | Contract | Stellar testnet address |
 | --- | --- | --- |
