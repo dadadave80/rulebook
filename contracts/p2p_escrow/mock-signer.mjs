@@ -29,11 +29,22 @@ export function verifyDeployment(deployments, contract, token, policyDigest) {
   const d = matches[0];
   const initial = d?.constructors?.p2p_escrow;
   requireMatch(matches.length === 1 && d.abi_version === 2 && d.network_passphrase === Networks.TESTNET
+    && typeof d.admin === "string" && StrKey.isValidEd25519PublicKey(d.admin)
     && d.token === token && d.policy_hash === policyDigest.toString("hex")
     && initial?.policy_hash === d.policy_hash && initial.token === token && initial.admin === d.admin
     && initial.identity_enabled === true && /^[0-9a-f]{64}$/.test(d.wasm_hashes?.p2p_escrow),
   "Manifest does not match the selected v2 escrow, token and verified policy.");
   return d;
+}
+
+export function verifyGovernor(account) {
+  const [master, ...thresholds] = account.thresholds.value;
+  const active = account.signers.filter((signer) => signer.weight > 0);
+  const weights = [master, ...active.map((signer) => signer.weight)].filter(Boolean).sort((a, b) => a - b);
+  // No single key meets any threshold, and any two keys meet every threshold.
+  requireMatch(active.every((signer) => signer.key.type === "signerKeyTypeEd25519") && weights.length === 3
+    && weights[2] < Math.min(...thresholds) && weights[0] + weights[1] >= Math.max(...thresholds),
+  "Mock signer requires a 2-of-3 Ed25519 governor.");
 }
 
 export function releaseBytes(networkId, contract, tradeId, buyer, amount, token, expiry, epoch) {
@@ -87,10 +98,11 @@ async function run() {
       "Testnet contract read failed or requires archival restoration.");
     return scValToNative(sim.result.retval);
   }
-  const [contractDigest, trade, attester, expectedMessage, health, instance] = await Promise.all([
+  const [contractDigest, trade, attester, expectedMessage, health, instance, governor] = await Promise.all([
     read("policy_hash"), read("get_trade", id), read("get_attester"), read("release_message", id), server.getHealth(),
-    server.getContractInstance(a.contract),
+    server.getContractInstance(a.contract), server.getAccountEntry(deployment.admin),
   ]);
+  verifyGovernor(governor);
   const initial = deployment.constructors.p2p_escrow;
   const storage = new Map((instance.storage ?? []).map(({ key, val }) => [String(scValToNative(key)), scValToNative(val)]));
   requireMatch(instance.executable.type === "contractExecutableWasm"

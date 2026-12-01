@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
@@ -17,8 +17,9 @@ test("mutable publication can advance while an existing deployment resolves its 
   const archive = join(dir, "rules/archive", hash + ".json");
   writeFileSync(archive, raw);
   const id = StrKey.encodeContract(new Uint8Array(32));
+  const governor = StrKey.encodeEd25519PublicKey(new Uint8Array(32));
   const args = {
-    admin: "admin",
+    admin: governor,
     token: dep.token,
     escrow: null,
     guard: null,
@@ -37,6 +38,7 @@ test("mutable publication can advance while an existing deployment resolves its 
     JSON.stringify([
       {
         ...dep,
+        admin: governor,
         rules: "rules/AA.json",
         contracts: { case_freeze: id },
         constructors: { case_freeze: args },
@@ -48,6 +50,14 @@ test("mutable publication can advance while an existing deployment resolves its 
   const c = loadConfig(manifest, dir);
   assert.equal(c.policies.get(hash)?.raw, raw);
   assert.equal(c.deployments[0].policy_hash, hash);
+  const [publishedDeployment] = JSON.parse(readFileSync(manifest, "utf8"));
+  writeFileSync(manifest, JSON.stringify([{ ...publishedDeployment, admin: id }]));
+  assert.throws(() => loadConfig(manifest, dir), /governor/);
+  writeFileSync(manifest, JSON.stringify([{ ...publishedDeployment, constructors: {
+    case_freeze: { ...args, admin: StrKey.encodeEd25519PublicKey(new Uint8Array(32).fill(1)) },
+  } }]));
+  assert.throws(() => loadConfig(manifest, dir), /governor/);
+  writeFileSync(manifest, JSON.stringify([publishedDeployment]));
   writeFileSync(archive, raw + "\n");
   assert.throws(() => loadConfig(manifest, dir), /filename mismatch/);
   const malformed = {
