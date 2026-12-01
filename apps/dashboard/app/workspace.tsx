@@ -296,7 +296,7 @@ function History({
       </section>
       <section id="reserves" className="paper-card lower">
         <div className="section-title">
-          <h2>Reserve coverage</h2>
+          <h2>Reserve coverage of cumulative issuance</h2>
           <span className="micro">Mock custodian · latest observation</span>
         </div>
         {!f.reserves.length ? (
@@ -328,7 +328,7 @@ function History({
                 ),
               )}
               {row("Reported reserve", r.amount)}
-              {row("Issued upper bound", r.issued_upper)}
+              {row("Cumulative issuance (base units)", r.issued_upper)}
               {row("Evidence", <Tx hash={r.tx} />)}
             </dl>
           ))

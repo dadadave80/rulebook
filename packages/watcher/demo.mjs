@@ -10,6 +10,7 @@ import { ROOT, loadConfig, policyFile } from "./src/config.ts";
 import { Stellar } from "./src/stellar.ts";
 import { Store } from "./src/store.ts";
 import { tick } from "./src/index.ts";
+import { verifyOpening, exerciseReserves } from "./reserve-demo.mjs";
 import { releaseBytes } from "../../contracts/p2p_escrow/mock-signer.mjs";
 
 import {
@@ -30,7 +31,8 @@ import {
   xdr,
 } from "@stellar/stellar-sdk";
 const local = process.argv[2] === "demo-local";
-assert(["demo", "demo-local"].includes(process.argv[2]), "Run make demo or make demo-local.");
+const guarded = process.argv[2] === "demo-reserves";
+assert(guarded || ["demo", "demo-local"].includes(process.argv[2]), "Unknown demo target.");
 const endpoint = local ? new URL(process.env.DEMO_LOCAL_URL ?? "http://127.0.0.1:8000") : null;
 if (local)
   assert(
@@ -44,7 +46,7 @@ const serverUrl = local ? new URL("/rpc", endpoint).href : "https://soroban-test
 const chain = new Stellar(serverUrl),
   server = chain.server;
 const network = local ? Networks.STANDALONE : Networks.TESTNET;
-const output = join(ROOT, "data", local ? "demo-local" : "demo");
+const output = join(ROOT, "data", process.argv[2]);
 const run = randomBytes(10).toString("hex");
 const runDir = join(output, "runs", run);
 mkdirSync(runDir, { recursive: true });
@@ -60,7 +62,7 @@ const transactions = {};
 let step = "starting demo";
 const deploymentFile = join(runDir, "deployments.json");
 const feedPath = join(runDir, "feed.json");
-const fixtures = ["ng", "gh"].map((code) => policyFile(join(ROOT, "rules", code + ".json")).rule);
+const fixtures = (guarded ? ["ng"] : ["ng", "gh"]).map((code) => policyFile(join(ROOT, "rules", code + ".json")).rule);
 const metadata = JSON.parse(
   execFileSync("cargo", ["metadata", "--no-deps", "--format-version=1"], {
     cwd: ROOT,
@@ -93,6 +95,7 @@ const keys = Object.fromEntries(
     "buyer",
     "mockAttester",
     "mockCustodian",
+    "minter",
     ...fixtures.map((p) => p.jurisdiction),
   ].map((role) => [role, Keypair.random()]),
 );
@@ -114,7 +117,7 @@ async function prepare(role, ops, smart) {
   const tx = builder.setTimeout(180).build();
   return smart ? server.prepareTransaction(tx) : tx;
 }
-async function send(label, role, ops, { smart = false, signers = [], expected = "SUCCESS", substitute } = {}) {
+async function send(label, role, ops, { smart = false, signers = [], expected = "SUCCESS", substitute, beforeSubmit } = {}) {
   step = label;
   let tx = await prepare(role, ops, smart);
   if (substitute) {
@@ -123,6 +126,8 @@ async function send(label, role, ops, { smart = false, signers = [], expected = 
     tx = TransactionBuilder.cloneFrom(tx).setSorobanData(resources).clearOperations().addOperation(substitute).build();
   }
   tx.sign(keys[role], ...signers.map((name) => keys[name]));
+  if (beforeSubmit) await beforeSubmit();
+  step = label;
   const hash = Buffer.from(tx.hash()).toString("hex"),
     link = receiptUrl(hash);
   // RPC retries use the same envelope, sequence and hash.
@@ -216,7 +221,7 @@ async function bootstrap() {
       " · run " +
       run,
   );
-  console.log("All orders, KYC attestations and custodian keys are mocks. Only fixed test assets are issued.");
+  console.log(guarded ? "Fresh guarded test asset with a MOCK custodian." : "Fixed-stock test assets with mock KYC.");
   const faucet = local ? new URL("/friendbot", endpoint) : new URL("https://friendbot.stellar.org");
   const deadline = Date.now() + 100_000;
   for (;;) {
@@ -236,7 +241,7 @@ async function bootstrap() {
   await send(
     "Create isolated accounts",
     "relay",
-    ["governor", "officer", "seller", "buyer", ...fixtures.map((p) => p.jurisdiction)].map((r) =>
+    ["governor", "officer", "seller", "buyer", ...(guarded ? ["minter"] : []), ...fixtures.map((p) => p.jurisdiction)].map((r) =>
       classic(pub[r], pub.relay),
     ),
   );
@@ -275,16 +280,22 @@ async function deploy(p, anchor) {
   const j = p.jurisdiction,
     archive = "rules/archive/" + p.policy_hash + ".json";
   assert.equal(policyFile(join(ROOT, archive)).rule.policy_hash, p.policy_hash);
-  const asset = new Asset("RBDEMO", pub[j]),
+  const asset = new Asset(guarded ? "RBRSV" : "RBDEMO", pub[j]),
     token = asset.contractId(network);
   const cf = plannedContract(),
     escrow = plannedContract(),
+    guard = (guarded || p.min_reserve_bps.value !== null) ? plannedContract() : null,
     policy = p.case_authorities.value;
+  const guardArgs = {
+    admin: pub.governor, minter: pub.minter, case_freeze: cf.id, token,
+    policy_hash: p.policy_hash, min_reserve_bps: p.min_reserve_bps.value,
+    max_age_secs: "90", custodian_key: Buffer.from(keys.mockCustodian.rawPublicKey()).toString("hex"),
+  };
   const caseArgs = {
     admin: pub.governor,
     token,
     escrow: escrow.id,
-    guard: null,
+    guard: guarded ? guard.id : null,
     policy_hash: p.policy_hash,
     policy,
   };
@@ -317,6 +328,11 @@ async function deploy(p, anchor) {
     policy_hash: policyHash,
     attester_key: keys.mockAttester.rawPublicKey(),
   });
+  const guardReceipt = guard && await create(
+    j + (guarded ? " Deploy active reserve guard" : " Deploy disconnected reserve guard"),
+    "reserve_guard", guard, { ...guardArgs, policy_hash: policyHash, custodian_key: keys.mockCustodian.rawPublicKey(),
+      max_age_secs: BigInt(guardArgs.max_age_secs) },
+  );
   const sac = new Contract(token);
   await send(j + " Hand SAC administration to case controls", j, [sac.call("set_admin", scAddress(cf.id))], {
     smart: true,
@@ -355,7 +371,10 @@ async function deploy(p, anchor) {
   assert.equal(before.signers.length, 0);
   const flags = AuthRequiredFlag | AuthRevocableFlag | AuthClawbackEnabledFlag;
   assert.equal(before.flags & flags, flags);
-  const issued = ["buyer", "seller"].map((r) =>
+  const history = {};
+  if (guarded)
+    history.before_lock = await verifyOpening(asset, transactions, j, false);
+  const issued = (guarded ? [] : ["buyer", "seller"]).map((r) =>
     Operation.payment({ asset, destination: pub[r], amount: "100" }),
   );
   issued.push(
@@ -366,18 +385,23 @@ async function deploy(p, anchor) {
       highThreshold: 1,
     }),
   );
-  await send(j + " Issue fixed stock and lock fresh issuer", j, issued);
+  await send(j + (guarded ? " Lock zero-supply issuer" : " Issue fixed stock and lock fresh issuer"), j, issued);
   const locked = await classicAccount(pub[j]);
   assert.deepEqual([...locked.thresholds.value], [0, 1, 1, 1]);
   assert.equal(locked.signers.length, 0);
+  if (guarded) {
+    history.at_lock = await verifyOpening(asset, transactions, j, true);
+    assert.equal(await read(call("reserve_guard", guard.id, "issued_upper", {})), 0n);
+    assert.equal(await read(sac.call("admin")), cf.id);
+  }
   const ledger = caseReceipt.ledger;
   const block = (await server.getLedgers({ startLedger: ledger, pagination: { limit: 1 } })).ledgers[0];
   assert.equal(block.sequence, ledger);
   const manifest = {
     jurisdiction: j,
-    asset: "RBDEMO:" + pub[j],
+    asset: asset.toString(),
     issuer: pub[j],
-    asset_profile: "fixed_stock",
+    asset_profile: guarded ? "guarded_zero_supply" : "fixed_stock",
     token,
     admin: pub.governor,
     network_passphrase: network,
@@ -403,20 +427,16 @@ async function deploy(p, anchor) {
     },
     constructors: { case_freeze: caseArgs, p2p_escrow: escArgs },
   };
-  if (p.min_reserve_bps.value !== null) {
-    const scaffold = plannedContract();
-    await create(j + " Deploy disconnected reserve scaffold (no mint authority)", "reserve_guard", scaffold, {
-      admin: pub.governor,
-      token,
-      custodian_public_key: keys.mockCustodian.rawPublicKey(),
-      min_reserve_bps: p.min_reserve_bps.value,
-    });
-    manifest.reserve_scaffold = {
-      contract: scaffold.id,
-      wasm_hash: wasms.reserve_guard.hash,
-      tx: transactions[j + " Deploy disconnected reserve scaffold (no mint authority)"].tx,
-      enforcement: false,
-    };
+  if (guarded) {
+    manifest.contracts.reserve_guard = guard.id;
+    manifest.wasm_hashes.reserve_guard = wasms.reserve_guard.hash;
+    manifest.deployment_txs.reserve_guard = guardReceipt.txHash;
+    manifest.constructors.reserve_guard = guardArgs;
+    manifest.opening_supply = { ...history, issued_upper: "0", sac_admin: cf.id,
+      issuer_thresholds: [...locked.thresholds.value], issuer_signer_count: locked.signers.length };
+  } else if (guard) {
+    manifest.disconnected_guard = { contract: guard.id, wasm_hash: wasms.reserve_guard.hash,
+      tx: guardReceipt.txHash, enforcement: false };
   }
   console.log(j + " case " + cf.id + " · escrow " + escrow.id + " · policy " + p.policy_hash);
   return manifest;
@@ -617,6 +637,18 @@ async function main() {
   };
   const tickNow = () => tick(store, chain, config, paths, local);
   try {
+    if (guarded) {
+      const d = deployments[0];
+      const results = await exerciseReserves({
+        d, deploymentFile, root: ROOT, custodian: keys.mockCustodian, pub, read, send, time,
+        operation: (method, args) => call("reserve_guard", d.contracts.reserve_guard, method, args),
+        simulate: async (op) => server.simulateTransaction(await prepare("minter", [op], false)),
+        tickNow,
+      });
+      atomic(join(runDir, "receipts.json"), json({ run, network: "testnet", transactions, results }));
+      console.log("PASS · " + runDir + "/{deployments,feed,receipts}.json");
+      return;
+    }
     for (const d of deployments) await exerciseCases(d, tickNow);
     const payable = deployments.find((d) => d.constructors.p2p_escrow.identity_enabled);
     assert(payable, "No jurisdiction with a verified identity rule");
@@ -667,8 +699,7 @@ try {
   );
   console.error(
     "The prior completed deployment is preserved. Retry make " +
-      (local ? "demo-local" : "demo") +
-      " for a fresh run.",
+      process.argv[2] + " for a fresh run.",
   );
   process.exitCode = 1;
 } finally {

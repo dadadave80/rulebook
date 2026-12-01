@@ -9,7 +9,11 @@ crate-type = ["lib", "cdylib"]
 doctest = false
 
 [dependencies]
-soroban-sdk = { workspace = true }
+soroban-sdk = { workspace = true, features = ["hazmat-address"] }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
+case-freeze = { path = "../case_freeze" }
+ed25519-dalek = "2.2.0"
+serde_json = "1"
+rand = "0.8"

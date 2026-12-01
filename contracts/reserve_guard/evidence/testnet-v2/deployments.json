@@ -1,0 +1,130 @@
+[
+  {
+    "jurisdiction": "NG",
+    "asset": "RBRSV:GAJJEFXCVVXRV4AR262KAWBQT53V5RUFG3X6STJQPWJDPYNBNBAUCKIA",
+    "issuer": "GAJJEFXCVVXRV4AR262KAWBQT53V5RUFG3X6STJQPWJDPYNBNBAUCKIA",
+    "asset_profile": "guarded_zero_supply",
+    "token": "CAUFIDQO65LUQGS3T2XVXLDCKE6M542KB3PL7CAHA2GCXT2X5ZBUVYYY",
+    "admin": "GBDDVOOOTRKWBKMJOVXO2RGPTIPSSTDLTB7OEBNZPQKCLPL7ZKTUXIYU",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "abi_version": 2,
+    "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+    "epoch_ledger": 6027504,
+    "ledger": 6027507,
+    "ledger_hash": "5d167228d11a94362d1ae623a3de69a4c082d6c0bfe949573839a80fd42113dc",
+    "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+    "rules": "rules/archive/17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218.json",
+    "contracts": {
+      "case_freeze": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "p2p_escrow": "CAAT7OKWH7B3AZWWTIXKHAKHQV7PIQ7MXHZ267DQSKLZPGES77YJWE6E",
+      "reserve_guard": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5"
+    },
+    "wasm_hashes": {
+      "case_freeze": "2d802c0be4e2c9142666ecd36890d77c80ae3b3ed90892f4c73d4b5b51123582",
+      "p2p_escrow": "d0a3f44791b5b5fe22ba3d578df4c7803e6a783971103eb0e478dc1828fa280a",
+      "reserve_guard": "e45189368cf7941b0fd7d7fbc5921df5901b6fb3e48a980627267e907d0d8696"
+    },
+    "deployment_txs": {
+      "case_freeze": "fbcc3791b4cf65cd4033a40a6963cef29204679160fad4bf82b20f5ed9567ebb",
+      "p2p_escrow": "1750cc1061a25a65e5647ceb3ed6ec9d05a5c273b7593a555e9db3892263b3ab",
+      "reserve_guard": "aadaa29ee4a49538b369f9b1cf597522284570595ff3dbb64be6300a268a2a91"
+    },
+    "constructors": {
+      "case_freeze": {
+        "admin": "GBDDVOOOTRKWBKMJOVXO2RGPTIPSSTDLTB7OEBNZPQKCLPL7ZKTUXIYU",
+        "token": "CAUFIDQO65LUQGS3T2XVXLDCKE6M542KB3PL7CAHA2GCXT2X5ZBUVYYY",
+        "escrow": "CAAT7OKWH7B3AZWWTIXKHAKHQV7PIQ7MXHZ267DQSKLZPGES77YJWE6E",
+        "guard": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "policy": {
+          "freeze": [
+            "CourtOrder",
+            "RegulatoryDirective",
+            "FiuInstruction",
+            "SanctionsDesignation"
+          ],
+          "unfreeze": [
+            "SanctionsDelisting",
+            "NonDesignationInstruction"
+          ],
+          "clawback": [
+            "CourtOrder",
+            "RegulatoryDirective"
+          ],
+          "unfreeze_hold_authorities": {
+            "SanctionsDelisting": [
+              "SanctionsDesignation"
+            ],
+            "NonDesignationInstruction": [
+              "SanctionsDesignation"
+            ]
+          },
+          "clawback_requires_hold": true
+        }
+      },
+      "p2p_escrow": {
+        "admin": "GBDDVOOOTRKWBKMJOVXO2RGPTIPSSTDLTB7OEBNZPQKCLPL7ZKTUXIYU",
+        "token": "CAUFIDQO65LUQGS3T2XVXLDCKE6M542KB3PL7CAHA2GCXT2X5ZBUVYYY",
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "identity_enabled": true,
+        "attester_key": "a363ab808c5d45274dede7bfa8963c139b7dcbcf101d040051a68d9ad6029837"
+      },
+      "reserve_guard": {
+        "admin": "GBDDVOOOTRKWBKMJOVXO2RGPTIPSSTDLTB7OEBNZPQKCLPL7ZKTUXIYU",
+        "minter": "GCBZTUKJYSPPJOCRKUMOPHRLWGBFZKURFHTUDDZTJVGNKPUYAADPYGQ7",
+        "case_freeze": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+        "token": "CAUFIDQO65LUQGS3T2XVXLDCKE6M542KB3PL7CAHA2GCXT2X5ZBUVYYY",
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "min_reserve_bps": 10200,
+        "max_age_secs": "90",
+        "custodian_key": "12d9e401709360d95b7291e612acf257c03ca571615ad366e7ee1815106bd3cf"
+      }
+    },
+    "opening_supply": {
+      "before_lock": {
+        "checkpoint_ledger": 6027514,
+        "horizon_through_at_least": 6027514,
+        "issuer_transactions": [
+          "28b04b3be473b155fcdef1e525b413069190b154082d20723f65834735504c02",
+          "d6da0ed9eabfeaf1a135c8b9f6c1172fb4cd5229e90f7d8f625280f29861041e",
+          "7d9f9c613a54230da5ad4d0bc873c3f8e5f8bb92d546915179e32b0e36ed5964"
+        ],
+        "balances": {
+          "authorized": "0.0000000",
+          "unauthorized": "0.0000000",
+          "maintain_liabilities": "0.0000000",
+          "claimable": "0.0000000",
+          "pools": "0.0000000",
+          "contracts": "0.0000000"
+        }
+      },
+      "at_lock": {
+        "checkpoint_ledger": 6027516,
+        "horizon_through_at_least": 6027516,
+        "issuer_transactions": [
+          "28b04b3be473b155fcdef1e525b413069190b154082d20723f65834735504c02",
+          "d6da0ed9eabfeaf1a135c8b9f6c1172fb4cd5229e90f7d8f625280f29861041e",
+          "7d9f9c613a54230da5ad4d0bc873c3f8e5f8bb92d546915179e32b0e36ed5964",
+          "f3fc943e734d34ff1c9744c7a0e908dedf88e1b81dbf4b0c904e1dbe3ebe6ed4"
+        ],
+        "balances": {
+          "authorized": "0.0000000",
+          "unauthorized": "0.0000000",
+          "maintain_liabilities": "0.0000000",
+          "claimable": "0.0000000",
+          "pools": "0.0000000",
+          "contracts": "0.0000000"
+        }
+      },
+      "issued_upper": "0",
+      "sac_admin": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "issuer_thresholds": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "issuer_signer_count": 0
+    }
+  }
+]
