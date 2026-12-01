@@ -1,0 +1,91 @@
+{
+  "network": "testnet",
+  "network_passphrase": "Test SDF Network ; September 2015",
+  "protocol": 30,
+  "contract": "CBQJXJ4Y24K4ED3Y5KOIANYZWVNB52SKYGO3MYHEJQE6GSDQ4ATS3R23",
+  "wasm_sha256": "d0a3f44791b5b5fe22ba3d578df4c7803e6a783971103eb0e478dc1828fa280a",
+  "previous_contract": "CCBFX62X4ON6BZSQJX22RPNJKEKHSSBATM7FRUNASLFOFQX5CLFN34QO",
+  "policy_sha256": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+  "asset": "RBFIX12:GBSPOWLROAIPIFYFDO4TZOYSV7IKXSY6KU4AAZIVHNWDFEPAKHGQF5IS",
+  "token": "CBTVYCKGC5WIQBEAO553PH6DUWSRJYMW4GBH3E6Q4VG55SHQSKH4XNXI",
+  "seller": "GBXWQPNLRA6W6NQ6LGSMXSYC6ZMAWZWR3HMAFUMN2ZOHE7U35PJ3RMPS",
+  "control_buyer": "GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB",
+  "governor": "GBQDA4LNBBKWCTCF7OBQRFSGAVDZDD7LGFFSG5EMOV45JRCF6VHEE5MG",
+  "amount_in_base_units": "1",
+  "error": {
+    "code": 12,
+    "name": "SameParty"
+  },
+  "first_trade_id_after_rejection": "1",
+  "balances_in_base_units": {
+    "before": {
+      "seller": "10000000",
+      "escrow": "0"
+    },
+    "after_rejection": {
+      "seller": "10000000",
+      "escrow": "0"
+    },
+    "after_open": {
+      "seller": "9999999",
+      "escrow": "1"
+    },
+    "after_refund": {
+      "seller": "10000000",
+      "escrow": "0"
+    }
+  },
+  "transactions": {
+    "seller_trustline": {
+      "hash": "b7eee0a189ce0bd6a5b6120d62aef37e9530ecda044ebe4242cb66ecd1e6690f",
+      "ledger": 6027021,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T20:59:11.000Z"
+    },
+    "issue_test_stock": {
+      "hash": "b4edc6ef016a7df48cd232b025d4921d6bb6cab1f7db3d4dd189925915cf8e97",
+      "ledger": 6027022,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T20:59:16.000Z"
+    },
+    "deploy_test_asset": {
+      "hash": "1fa23d385d0a9d0342e8a9fb40a81c6a44244ea76ffafdd9aff89e7c589df27b",
+      "ledger": 6027023,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T20:59:21.000Z",
+      "result": "CBTVYCKGC5WIQBEAO553PH6DUWSRJYMW4GBH3E6Q4VG55SHQSKH4XNXI"
+    },
+    "upload_corrected_wasm": {
+      "hash": "48002cc7fab6240d864f6ff92204143d09e24d07f89c498827ab72ca6379a662",
+      "ledger": 6027026,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T20:59:36.000Z"
+    },
+    "deploy_corrected_escrow": {
+      "hash": "977ebb52c656f3463989931e110e5748afcb80c34e1a93a46dc4d02f01ee6124",
+      "ledger": 6027027,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T20:59:41.000Z",
+      "result": "CBQJXJ4Y24K4ED3Y5KOIANYZWVNB52SKYGO3MYHEJQE6GSDQ4ATS3R23"
+    },
+    "self_buyer_rejected": {
+      "hash": "e946693fa497055762f2a7461d36c45078d43b39d274493659c79bfea0282bfa",
+      "ledger": 6027029,
+      "status": "FAILED",
+      "closed_at": "2026-12-01T20:59:51.000Z"
+    },
+    "ordinary_buyer_opened": {
+      "hash": "f26c2b18d609e50bdeff8c2fb64c06866f92771446a88b6b3d3f8631b92b1e8c",
+      "ledger": 6027030,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T20:59:56.000Z",
+      "result": "1"
+    },
+    "return_test_funds": {
+      "hash": "67c7604e23ad1f38d823c63bd16ceb86d1b79c15de9471542b34b643655b15cd",
+      "ledger": 6027036,
+      "status": "SUCCESS",
+      "closed_at": "2026-12-01T21:00:26.000Z"
+    }
+  }
+}
