@@ -1,0 +1,74 @@
+name: Rulebook
+on: pull_request
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Install the verified Stellar build tool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component clippy --target wasm32v1-none
+          rustup override set 1.100.0
+          pkg=stellar-cli_30.0.1_amd64.deb
+          gh release download v30.0.1 --repo stellar/stellar-cli --pattern "$pkg"
+          echo "3f3a42f3e645f44edc38393e28550fee971a4045bbf5b42b650fe76f02a391e9  $pkg" | sha256sum --check
+          sudo apt-get install -y "./$pkg"
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: stellar contract build --locked
+
+  watcher:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/watcher
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.15.0
+      - run: npm ci
+      - run: for file in src/*.ts; do node --check "$file"; done
+      - run: npm test
+
+  dashboard:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: apps/dashboard
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.15.0
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Render the recorded feed
+        run: |
+          npm start -- --hostname 127.0.0.1 --port 3100 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 15 --retry-connrefused http://127.0.0.1:3100/ -o "$RUNNER_TEMP/dashboard.html"
+          hash=$(jq -er '.trades[0].tx' ../../deployments/testnet-feed.json)
+          grep -Fq "https://stellar.expert/explorer/testnet/tx/$hash" "$RUNNER_TEMP/dashboard.html"
+
+  rules-and-scripts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Validate the rules and their citation references
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rulebook-venv"
+          "$RUNNER_TEMP/rulebook-venv/bin/pip" install 'jsonschema[format]==4.25.1'
+          "$RUNNER_TEMP/rulebook-venv/bin/python" .github/ci/test_rules.py
+      - name: Check deployment artifacts and shell syntax
+        run: |
+          jq -e 'type == "array" and length > 0' deployments/testnet.json
+          jq -e '.network == "testnet" and (.events | type == "array")' deployments/testnet-feed.json
+          for file in scripts/*.sh; do bash -n "$file"; done

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rulebook jurisdiction rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["jurisdiction", "name", "checked", "sources", "case_authorities", "freeze_notice", "p2p_identity_check", "min_reserve_bps"],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "jurisdiction": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "name": { "$ref": "#/$defs/text" },
+    "checked": { "$ref": "#/$defs/date" },
+    "sources": {
+      "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/text" },
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["title", "issuer", "url"],
+        "properties": {
+          "title": { "$ref": "#/$defs/text" }, "issuer": { "$ref": "#/$defs/text" },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "date": { "$ref": "#/$defs/text" }, "in_force": { "$ref": "#/$defs/date" }, "note": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "case_authorities": {
+      "$ref": "#/$defs/rule",
+      "properties": { "value": {
+        "type": ["object", "null"], "additionalProperties": false, "required": ["freeze", "clawback"],
+        "properties": {
+          "freeze": { "$ref": "#/$defs/authorities" }, "unfreeze": { "$ref": "#/$defs/authorities" },
+          "clawback": { "$ref": "#/$defs/authorities" }
+        }
+      } }
+    },
+    "freeze_notice": { "$ref": "#/$defs/noticeRule" },
+    "unfreeze_notice": { "$ref": "#/$defs/noticeRule" },
+    "clawback_notice": { "$ref": "#/$defs/noticeRule" },
+    "p2p_identity_check": {
+      "$ref": "#/$defs/rule",
+      "properties": { "value": { "type": ["array", "null"], "minItems": 1, "uniqueItems": true,
+        "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" } } }
+    },
+    "min_reserve_bps": {
+      "$ref": "#/$defs/rule",
+      "properties": { "value": { "type": ["integer", "null"], "minimum": 1, "maximum": 4294967295 } }
+    }
+  },
+  "if": { "required": ["schema_version"] },
+  "then": {
+    "required": ["unfreeze_notice", "clawback_notice"],
+    "patternProperties": {
+      "^(case_authorities|freeze_notice|unfreeze_notice|clawback_notice|p2p_identity_check|min_reserve_bps)$": { "required": ["checked", "ref"] }
+    },
+    "properties": { "case_authorities": { "properties": { "value": { "required": ["unfreeze"] } } } }
+  },
+  "$defs": {
+    "text": { "type": "string", "pattern": "\\S" },
+    "date": { "type": "string", "format": "date" },
+    "authority": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$" },
+    "authorities": { "type": ["array", "null"], "uniqueItems": true, "items": { "$ref": "#/$defs/authority" } },
+    "rule": {
+      "type": "object", "additionalProperties": false, "required": ["value", "source", "note"],
+      "properties": {
+        "value": {}, "source": { "$ref": "#/$defs/text" }, "ref": { "$ref": "#/$defs/text" },
+        "note": { "$ref": "#/$defs/text" }, "checked": { "$ref": "#/$defs/date" },
+        "citations": {
+          "type": "object", "propertyNames": { "pattern": "^/" },
+          "additionalProperties": {
+            "type": "object", "additionalProperties": false, "required": ["source", "ref", "checked"],
+            "properties": { "source": { "$ref": "#/$defs/text" }, "ref": { "$ref": "#/$defs/text" }, "checked": { "$ref": "#/$defs/date" } }
+          }
+        }
+      },
+      "if": { "properties": { "value": { "type": "null" } } },
+      "else": { "required": ["ref"] }
+    },
+    "recipients": {
+      "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/text" }
+    },
+    "timing": {
+      "type": "object", "required": ["to"],
+      "properties": {
+        "to": { "$ref": "#/$defs/recipients", "minItems": 1 }, "to_if_relevant": { "$ref": "#/$defs/recipients" },
+        "within_hours": { "type": "integer", "minimum": 1 },
+        "without_delay": { "const": true }, "ref": { "$ref": "#/$defs/text" }
+      },
+      "not": { "required": ["without_delay", "within_hours"] }
+    },
+    "noticeRule": {
+      "$ref": "#/$defs/rule",
+      "properties": { "value": { "oneOf": [
+        { "type": "null" }, { "const": false },
+        { "$ref": "#/$defs/timing", "unevaluatedProperties": false,
+          "anyOf": [{ "required": ["within_hours"] }, { "required": ["without_delay"] }],
+          "properties": { "by_authority": {
+            "type": "object", "propertyNames": { "$ref": "#/$defs/authority" },
+            "additionalProperties": { "$ref": "#/$defs/timing", "unevaluatedProperties": false }
+          } }
+        }
+      ] } }
+    }
+  }
+}
