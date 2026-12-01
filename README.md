@@ -24,7 +24,8 @@ Stellar supplies issuer authorization and clawback. Rulebook puts a Soroban cont
 | --- | --- |
 | Case controls | Nigeria rule set on Stellar testnet. Batch freeze, independent holds, denial before a wallet opens a trustline, and case-authorized clawback. |
 | P2P escrow | Release after a signed attestation, refund at expiry, and seizure of an individual trade. The demo signer simulates the identity match. A real bank or KYC provider must perform it. |
-| Watcher and compliance desk | Case log, trades, draft notices and deadlines linked to source transactions. The desk labels a saved snapshot and displays reported gaps in watcher coverage. |
+| Wallet app | At `/app`, a Freighter wallet on testnet signs each action: open a case and freeze accounts, release a hold, request a clawback, close a case, authorize a holder, and open, release, refund or seize an escrow trade. A refused action shows as a Refused row with the contract's reason. A demo route gives the connected wallet the officer role and 20 test RBK from a finite faucet. |
+| Watcher and compliance desk | Cases, an account activity timeline, escrow trades and draft notices with deadline countdowns, each linked to its source transaction. Addresses and hashes copy or open in Stellar Expert. The desk labels a saved snapshot, shows how fresh the feed is and displays reported gaps in watcher coverage. |
 | Ghana | Sourced rule file with unresolved operating parameters. Deployment waits for published authorities. [Ghana sources](rules/gh.json) |
 | Reserve guard | Contract stub. Reserve attestations and mint enforcement are future work. |
 
@@ -40,7 +41,9 @@ npm --prefix apps/dashboard run build
 npm --prefix apps/dashboard start
 ```
 
-Open [localhost:3000](http://localhost:3000). A fresh clone uses the recorded snapshot. With a watcher running, the desk reads its feed on reload. The interactive replay is also served at [localhost:3000/replay.html](http://localhost:3000/replay.html).
+Open [localhost:3000](http://localhost:3000) for the overview and [localhost:3000/app](http://localhost:3000/app) for the wallet app. A fresh clone uses the recorded snapshot. With a watcher running, the desk reads its feed on reload. The interactive replay is also served at [localhost:3000/replay.html](http://localhost:3000/replay.html).
+
+The app's demo routes sign with testnet keys from `apps/dashboard/.env.local`, which is gitignored: `RULEBOOK_ADMIN_SECRET` and `RULEBOOK_ADMIN_COSIGNER_SECRET` (the 2-of-3 case admin), `RULEBOOK_OFFICER_SECRET` (authorizes holders), `RULEBOOK_FAUCET_SECRET` (holds the test RBK) and `RULEBOOK_ATTESTER_SECRET` (signs escrow releases). Use testnet keys only.
 
 ### Reproduce the testnet run
 

@@ -18,6 +18,7 @@ export type Case = {
   authority: string;
   reference_hash: string;
   officer: string;
+  contract?: string;
   status: "open" | "closed";
   opened_at: string;
   tx: string;
@@ -31,8 +32,11 @@ export type Action = {
   account: string | null;
   amount: string | null;
   balance: string | null;
-  remaining_holds?: number;
+  remaining_holds?: number | null;
+  trade_id?: string | null;
   authority: string | null;
+  officer?: string | null;
+  ledger?: number;
   at: string;
   tx: string;
 };
@@ -69,10 +73,21 @@ export type Trade = {
   tx: string;
 };
 
+export type Deployment = {
+  jurisdiction: string;
+  asset: string; // CODE:ISSUER
+  issuer: string;
+  admin?: string;
+  token: string;
+  contracts: Record<string, string>;
+};
+
 export type Feed = {
   read_at: number; // when this request read the feed, for overdue checks
   source: "snapshot" | "watcher" | "empty";
-  watcher?: { consecutive_failures: number; lag_ledgers: number; gaps: unknown[] };
+  network?: string;
+  deployments: Deployment[];
+  watcher?: { consecutive_failures: number; lag_ledgers: number; gaps: unknown[]; last_error?: string | null };
   generated_at: string | null;
   last_ledger: number | null;
   rule_sets: RuleSet[];
@@ -82,10 +97,19 @@ export type Feed = {
   trades: Trade[];
 };
 
-const EMPTY: Omit<Feed, "read_at"> = { source: "empty", generated_at: null, last_ledger: null, rule_sets: [], cases: [], actions: [], notices: [], trades: [] };
+const EMPTY: Omit<Feed, "read_at" | "deployments"> = { source: "empty", generated_at: null, last_ledger: null, rule_sets: [], cases: [], actions: [], notices: [], trades: [] };
+
+export async function getDeployments(): Promise<Deployment[]> {
+  try {
+    return JSON.parse(await readFile(/*turbopackIgnore: true*/ path.resolve("../../deployments/testnet.json"), "utf8"));
+  } catch {
+    return [];
+  }
+}
 
 // Watcher output, falling back to the committed snapshot of the last demo run.
 export async function getFeed(): Promise<Feed> {
+  const deployments = await getDeployments();
   const snapshot = path.resolve("../../deployments/testnet-feed.json");
   const candidates = [
     process.env.RULEBOOK_FEED,
@@ -95,10 +119,10 @@ export async function getFeed(): Promise<Feed> {
   for (const p of candidates) {
     try {
       const data = JSON.parse(await readFile(/*turbopackIgnore: true*/ p, "utf8"));
-      return { ...EMPTY, ...data, source: path.resolve(p) === snapshot ? "snapshot" : "watcher", read_at: Date.now() };
+      return { ...EMPTY, ...data, deployments, source: path.resolve(p) === snapshot ? "snapshot" : "watcher", read_at: Date.now() };
     } catch (err) {
       if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
     }
   }
-  return { ...EMPTY, read_at: Date.now() };
+  return { ...EMPTY, deployments, read_at: Date.now() };
 }

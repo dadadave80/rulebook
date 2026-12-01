@@ -146,7 +146,9 @@ async function tick(server: rpc.Server, state: State) {
     else if (old.status === "rule_pending" && n.status !== "rule_pending") state.notices[n.id] = { ...n, detected_at: old.detected_at };
   }
   const subs: Record<string, Submission> = existsSync(SUBMISSIONS) ? readJson(SUBMISSIONS) : {};
-  const notices = Object.values(state.notices).map((n) => ({
+  // Drafts stay in state, but only the listed deployments' notices are published.
+  const current = new Set(feed.notices.map((n) => n.id));
+  const notices = Object.values(state.notices).filter((n) => current.has(n.id)).map((n) => ({
     ...n,
     submission: subs[n.id] ?? null,
     stage: stage(n, subs[n.id], now.getTime()),
