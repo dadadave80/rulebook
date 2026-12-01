@@ -1,0 +1,139 @@
+[
+  {
+    "jurisdiction": "NG",
+    "asset": "RBDEMO:GAMVKTRULY32XSYBFQMDJJDKA3MTBPRWQ4TLVVIXCQHXO7FTZGZILLAN",
+    "issuer": "GAMVKTRULY32XSYBFQMDJJDKA3MTBPRWQ4TLVVIXCQHXO7FTZGZILLAN",
+    "asset_profile": "fixed_stock",
+    "token": "CDS53KM4SUCO6ZGI4NWWGJ4IQFDTUYRAUUYTJXF22JXB6H2KTX56KTTB",
+    "admin": "GBEGF324MWNPJ6KUYI4RP5B62R5XUTDTZBRVMXFQ64PKBNPDZNRIPM66",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "abi_version": 2,
+    "network_epoch": "1ebbf66bd7a8083f77420ef41b12cacc52b78a09223dbb9dcccc42fc39937c82",
+    "epoch_ledger": 6027176,
+    "ledger": 6027179,
+    "ledger_hash": "6bbe4dcff1dc9feb8006cdb9d47072cfb68ba7f6039e7d82d5a5b6d39a412794",
+    "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+    "rules": "rules/archive/17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218.json",
+    "contracts": {
+      "case_freeze": "CAPNH6N4HSEHVHVU4DGV3UNEH4QFKSEX5EBS3K3UCT7JNY2GDRVW6BLD",
+      "p2p_escrow": "CBDL34U4EOVYAUA5IRKWHEUOHLFXTRJAUTOEF6HB6JIPS4H5MZXURQ66",
+      "reserve_guard": null
+    },
+    "wasm_hashes": {
+      "case_freeze": "2d802c0be4e2c9142666ecd36890d77c80ae3b3ed90892f4c73d4b5b51123582",
+      "p2p_escrow": "d0a3f44791b5b5fe22ba3d578df4c7803e6a783971103eb0e478dc1828fa280a"
+    },
+    "deployment_txs": {
+      "case_freeze": "f7a8aac2eb08db513c05ec673b1cd5b0ffd121ab3a055baf8c970931ee23839f",
+      "p2p_escrow": "5484aebe57b08f8d34b0e20f5ac3177fdbd541504fce951ce0b4f670a6b3bc2f"
+    },
+    "constructors": {
+      "case_freeze": {
+        "admin": "GBEGF324MWNPJ6KUYI4RP5B62R5XUTDTZBRVMXFQ64PKBNPDZNRIPM66",
+        "token": "CDS53KM4SUCO6ZGI4NWWGJ4IQFDTUYRAUUYTJXF22JXB6H2KTX56KTTB",
+        "escrow": "CBDL34U4EOVYAUA5IRKWHEUOHLFXTRJAUTOEF6HB6JIPS4H5MZXURQ66",
+        "guard": null,
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "policy": {
+          "freeze": [
+            "CourtOrder",
+            "RegulatoryDirective",
+            "FiuInstruction",
+            "SanctionsDesignation"
+          ],
+          "unfreeze": [
+            "SanctionsDelisting",
+            "NonDesignationInstruction"
+          ],
+          "clawback": [
+            "CourtOrder",
+            "RegulatoryDirective"
+          ],
+          "unfreeze_hold_authorities": {
+            "SanctionsDelisting": [
+              "SanctionsDesignation"
+            ],
+            "NonDesignationInstruction": [
+              "SanctionsDesignation"
+            ]
+          },
+          "clawback_requires_hold": true
+        }
+      },
+      "p2p_escrow": {
+        "admin": "GBEGF324MWNPJ6KUYI4RP5B62R5XUTDTZBRVMXFQ64PKBNPDZNRIPM66",
+        "token": "CDS53KM4SUCO6ZGI4NWWGJ4IQFDTUYRAUUYTJXF22JXB6H2KTX56KTTB",
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "identity_enabled": true,
+        "attester_key": "a5ca8f6b193cf65cb879a5809cee9dd56ba28d55429ed6694ad60814dc9eea42"
+      }
+    },
+    "reserve_scaffold": {
+      "contract": "CCWEVEJI5N2PRFHDQ7JP3K2FEV6UHVCWIE7YKLJRCTJUSOIR4MZSEOZ3",
+      "wasm_hash": "5e3e6dd5a48db9031c83830715f9267610ad533134d9bd8cc7991b4d302606d8",
+      "tx": "ebfa3d4f237b4166040a81f340faebacd639ac07479ac8b76bd73ee53c910e1a",
+      "enforcement": false
+    }
+  },
+  {
+    "jurisdiction": "GH",
+    "asset": "RBDEMO:GA3WF7SIYFP35TXT7G5NZ2OMW2FMWIPDDMYY5EKFUFOQOZMPJ2U6UKZC",
+    "issuer": "GA3WF7SIYFP35TXT7G5NZ2OMW2FMWIPDDMYY5EKFUFOQOZMPJ2U6UKZC",
+    "asset_profile": "fixed_stock",
+    "token": "CBBSJKUZSSXVSN2NCRWAEXY7HRNFYK27GWCGPGFD3X4DQLSXBOW3GXTE",
+    "admin": "GBEGF324MWNPJ6KUYI4RP5B62R5XUTDTZBRVMXFQ64PKBNPDZNRIPM66",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "abi_version": 2,
+    "network_epoch": "1ebbf66bd7a8083f77420ef41b12cacc52b78a09223dbb9dcccc42fc39937c82",
+    "epoch_ledger": 6027176,
+    "ledger": 6027190,
+    "ledger_hash": "e60c9557767b8daadd49a78e2c200bfb9e0bab2c8fe0d262c6579ea1a755bafe",
+    "policy_hash": "deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555",
+    "rules": "rules/archive/deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555.json",
+    "contracts": {
+      "case_freeze": "CDR5KC6QQXQKD55VAEJ4AMJJESTAG64O3SJFLJDSCVK76J2INTHJXDMV",
+      "p2p_escrow": "CDK3KJWCPMIII7OO44GINXRO3VXVYARWYJ2NR5KXLAR4SG44USB3MR3X",
+      "reserve_guard": null
+    },
+    "wasm_hashes": {
+      "case_freeze": "2d802c0be4e2c9142666ecd36890d77c80ae3b3ed90892f4c73d4b5b51123582",
+      "p2p_escrow": "d0a3f44791b5b5fe22ba3d578df4c7803e6a783971103eb0e478dc1828fa280a"
+    },
+    "deployment_txs": {
+      "case_freeze": "9698275cc24e30e656acad6d4219570bfb651bc9d5f067dfe3b7f78730b340fe",
+      "p2p_escrow": "a0c3ef2a8c43283d1050240a81da1115980c5315504a54ecb29e9c78170962c7"
+    },
+    "constructors": {
+      "case_freeze": {
+        "admin": "GBEGF324MWNPJ6KUYI4RP5B62R5XUTDTZBRVMXFQ64PKBNPDZNRIPM66",
+        "token": "CBBSJKUZSSXVSN2NCRWAEXY7HRNFYK27GWCGPGFD3X4DQLSXBOW3GXTE",
+        "escrow": "CDK3KJWCPMIII7OO44GINXRO3VXVYARWYJ2NR5KXLAR4SG44USB3MR3X",
+        "guard": null,
+        "policy_hash": "deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555",
+        "policy": {
+          "freeze": [
+            "RegulatorFreezeDirection",
+            "FicCeoFreezeDirection"
+          ],
+          "unfreeze": [
+            "HighCourtDefreeze"
+          ],
+          "clawback": null,
+          "unfreeze_hold_authorities": {
+            "HighCourtDefreeze": [
+              "FicCeoFreezeDirection"
+            ]
+          },
+          "clawback_requires_hold": null
+        }
+      },
+      "p2p_escrow": {
+        "admin": "GBEGF324MWNPJ6KUYI4RP5B62R5XUTDTZBRVMXFQ64PKBNPDZNRIPM66",
+        "token": "CBBSJKUZSSXVSN2NCRWAEXY7HRNFYK27GWCGPGFD3X4DQLSXBOW3GXTE",
+        "policy_hash": "deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555",
+        "identity_enabled": false,
+        "attester_key": "a5ca8f6b193cf65cb879a5809cee9dd56ba28d55429ed6694ad60814dc9eea42"
+      }
+    }
+  }
+]

@@ -1,0 +1,14 @@
+# Demo acceptance records
+
+On 1 December 2026, `make demo` completed twice in succession in the same checkout. It started clean at `6bf7191`. Each run used new accounts, assets and contract instances on public Stellar testnet. Both instances used the same compiled case and escrow code for Nigeria and Ghana. The second run archived the first manifest before replacing it.
+
+| Complete stdout | Deployments | Freeze | Unfreeze | Valid release | Invalid signature | Timeout |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Run 1 transcript](testnet-run-1.txt) | [Manifest](../archive/5fb8a0966fa8c9dd705b4f529bf436fee53e95bd29a360ffb86149b3b5437d74.json) | [Freeze](https://stellar.expert/explorer/testnet/tx/9fd24191b2a9cbe0ef8508c0219f0e8af400c0cc7335f25f942e7a9d4d9e6914) | [Release hold](https://stellar.expert/explorer/testnet/tx/007052e4ab6d9e4a1fc7696d8e1991b2b4cd0ed3257738b2aec099bdca1c890d) | [Matched payment](https://stellar.expert/explorer/testnet/tx/e224bf92d00dfa2958ece75d1f14c6e658dd51d8e38a71499db6cb8b878184ef) | [Refusal](https://stellar.expert/explorer/testnet/tx/557b987288893647b6a3eb8388d36243b753ef5efd1cb014ee40bd34ac3b32a3) | [Refund](https://stellar.expert/explorer/testnet/tx/f054740fa12dd267b0ca417c6abe2689158355aff233d0698a3cd582cc9bd2a5) |
+| [Run 2 transcript](testnet-run-2.txt) | [Manifest](../testnet.json) | [Freeze](https://stellar.expert/explorer/testnet/tx/0e7d204df406fca9b9c50482673c82fbadd65d88019348266ad159807f9d0a01) | [Release hold](https://stellar.expert/explorer/testnet/tx/f8daf632ac71eccea893101bd178ec497dc583b5d59cb90792821aa3083bf9a8) | [Matched payment](https://stellar.expert/explorer/testnet/tx/bf3789ff6bb645c26d41746422efa48af3f3f53e0dbe06c0d43b8d1b1d93fcd8) | [Refusal](https://stellar.expert/explorer/testnet/tx/12f5ab20c69060ec3d5cc10141baa2b2c47758cd1b0c6db6db5c8c16ca9781a4) | [Refund](https://stellar.expert/explorer/testnet/tx/44ccce245406d4dc49872f7867285cbb046e7a2304631bcc9a7877e4a79eaf67) |
+
+Each run verified 41 ledger receipts and 20 indexed contract events. The three expected failures were two transfers to frozen buyers and one escrow release signed by an untrusted mock key. The invalid-signature transaction was included before expiry. The seller recovered the outstanding trade at timeout. The watcher recorded four notice decisions with full coverage.
+
+The same command flow passed on an isolated protocol 30 Quickstart network. Local transaction URLs resolve only while that ledger is running. Build output in the transcripts uses placeholders for machine-specific checkout and cache locations. Transaction hashes, ledger numbers, account IDs and application output are preserved. [Local CI transcript](local-ci.txt)
+
+The linked reserve scaffold has no mint authority. Orders, KYC attestations and the custodian key belong to the demonstration. A draft carries no evidence of actual regulatory submission.
