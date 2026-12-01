@@ -12,7 +12,7 @@ export const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const digest = (v: unknown) => typeof v === "string" && /^[a-f0-9]{64}$/.test(v);
 export type Config = { deployments: Deployment[]; policies: Map<string, Policy> };
 
-export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, "rules")): Config {
+export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, "rules"), local = false): Config {
   const deployments: Deployment[] = JSON.parse(readFileSync(manifest, "utf8"));
   requireFact(Array.isArray(deployments), "invalid deployment list");
   const policies = new Map<string, Policy>();
@@ -89,7 +89,7 @@ export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, 
         p.policy_hash === d.policy_hash &&
           digest(d.network_epoch) &&
           digest(d.ledger_hash) &&
-          d.network_passphrase === Networks.TESTNET &&
+          d.network_passphrase === (local ? Networks.STANDALONE : Networks.TESTNET) &&
           Number.isSafeInteger(d.epoch_ledger) &&
           d.epoch_ledger! <= d.ledger,
         "deployment anchor mismatch",

@@ -261,7 +261,7 @@ export class Store {
       this.put("meta", "migration", "legacy");
     });
   }
-  feed(path: string, submissionPath: string, mode: "normal" | "healthy" | "failure" = "normal") {
+  feed(path: string, submissionPath: string, mode: "normal" | "healthy" | "failure" = "normal", network: "testnet" | "local" = "testnet") {
     const status = this.status();
     if (mode === "healthy")
       Object.assign(status, { last_ok_at: now(), last_error: null, consecutive_failures: 0 });
@@ -344,7 +344,7 @@ export class Store {
     };
     const result = {
       schema_version: 2,
-      network: "testnet",
+      network,
       network_epoch: epochs.size === 1 ? [...epochs][0] : null,
       generated_at: now(),
       last_ledger: through,
