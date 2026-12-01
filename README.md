@@ -39,6 +39,8 @@ Use the manifest for **your run** when configuring a client. The November build-
 - An operator restoring a watcher can recover the SQLite archive and inspect the last complete ledger. A retention gap suspends that stream. [Watcher operations](packages/watcher/README.md)
 - For build, lint and test commands, use the contributor guide and PR workflow. [Working on Rulebook](CLAUDE.md) · [CI](.github/workflows/ci.yml)
 
+The [original design notes](docs/design.md) describe the build-week prototype. Use the v2 specification and integration guide above for current behavior.
+
 ## Team and license
 
 David Dada built Rulebook across smart contracts, backend, frontend and design. [GitHub](https://github.com/dadadave80) · [X](https://x.com/dadadave80) · [Apache 2.0 license](LICENSE)
