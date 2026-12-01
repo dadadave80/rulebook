@@ -1,11 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { legacyRules } from "../test/legacy.ts";
 import { draft } from "./notice.ts";
 import type { Action, RuleSet } from "./notice.ts";
 
-const dir = new URL("../../../rules/", import.meta.url);
-const rules: RuleSet[] = readdirSync(dir).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+const rules = legacyRules;
 const withValue = rules.find((r) => r.freeze_notice.value !== null)!;
 const pending = rules.find((r) => r.freeze_notice.value === null)!;
 

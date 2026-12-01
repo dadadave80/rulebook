@@ -1,12 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { legacyRules } from "../test/legacy.ts";
 import { project } from "./project.ts";
 import type { Deployment, Ev } from "./project.ts";
 import type { RuleSet } from "./notice.ts";
 
-const dir = new URL("../../../rules/", import.meta.url);
-const rules: RuleSet[] = readdirSync(dir).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+const rules = legacyRules;
 const rs = rules.find((r) => r.case_authorities.value !== null)!;
 
 const dep: Deployment = {

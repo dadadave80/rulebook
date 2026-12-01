@@ -1,0 +1,67 @@
+{
+  "network": "testnet",
+  "captured_at": "2026-12-01T20:33:32.742Z",
+  "ledger": 6026648,
+  "event": {
+    "id": "0025884256064622592-0000000002",
+    "network_epoch": "83f63344ce135c461c8561c75401e2806e8b5299c98b38825c237d67012301be",
+    "contract": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO",
+    "name": "frozen",
+    "topics": [
+      "1001",
+      "GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB"
+    ],
+    "data": {
+      "authority": "SanctionsDesignation",
+      "balance": "10050000000",
+      "officer": "GCOFRMLH4KRBU57YZRVC32JRZT57RJHYNM2C6TBIOXYDSOEJSX3KSXYD",
+      "reference_hash": "4aecf331a44192f0979449c865d459f523a5d5e0d7b87ed8e1fe2867544e8d69"
+    },
+    "ledger": 6026648,
+    "at": "2026-12-01T20:28:06.000Z",
+    "tx": "e6abba129dd36df3ab5769f26704d298eedb2930729e2e0f0a678541874007e0"
+  },
+  "notice": {
+    "id": "0025884256064622592-0000000002",
+    "network_epoch": "83f63344ce135c461c8561c75401e2806e8b5299c98b38825c237d67012301be",
+    "contract": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO",
+    "jurisdiction": "NG",
+    "action": "frozen",
+    "case_id": "1001",
+    "account": "GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB",
+    "occurred_at": "2026-12-01T20:28:06.000Z",
+    "deadline": "2026-12-01T20:28:06.000Z",
+    "without_delay": true,
+    "to": [
+      "Nigeria Sanctions Committee",
+      "NFIU",
+      "CBN"
+    ],
+    "to_if_relevant": [],
+    "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+    "rule_ref": "26.8.2(c) requires reporting to the Nigeria Sanctions Committee and NFIU without delay. Schedule 7 and 26.18.4 give the CBN 24 hours. The combined draft uses the earlier time.",
+    "rule_note": "File with the CBN within 24 hours. Include the NFIU when the action relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. For a designation freeze, report the assets, actions and attempted transactions to the Nigeria Sanctions Committee and NFIU without delay and without prior notice. The combined draft lists the CBN at the earlier operational deadline. Its statutory limit remains 24 hours. Section 26.18.4 refers to the minting provision 26.18.1. Schedule 7 expressly lists freeze, block and burn.",
+    "rule_source": {
+      "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+      "issuer": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+      "in_force": "2026-11-05",
+      "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+    },
+    "body": "Account freeze under case 1001 (SanctionsDesignation). Account GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB, balance 1005. Ledger close 2026-12-01T20:28:06.000Z. Transaction e6abba129dd36df3ab5769f26704d298eedb2930729e2e0f0a678541874007e0. Draft for human review. Recipients are Nigeria Sanctions Committee, NFIU, CBN. Deadline 2026-12-01T20:28:06.000Z. File with the CBN within 24 hours. Include the NFIU when the action relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. For a designation freeze, report the assets, actions and attempted transactions to the Nigeria Sanctions Committee and NFIU without delay and without prior notice. The combined draft lists the CBN at the earlier operational deadline. Its statutory limit remains 24 hours. Section 26.18.4 refers to the minting provision 26.18.1. Schedule 7 expressly lists freeze, block and burn.",
+    "status": "draft",
+    "tx": "e6abba129dd36df3ab5769f26704d298eedb2930729e2e0f0a678541874007e0",
+    "detected_at": "2026-12-01T20:33:32.727Z",
+    "submission": null,
+    "stage": "overdue"
+  },
+  "coverage": {
+    "last_ok_at": "2026-12-01T20:33:32.741Z",
+    "last_error": null,
+    "consecutive_failures": 0,
+    "scanned_to": 6026713,
+    "tip": 6026713,
+    "gaps": [],
+    "complete": true
+  }
+}

@@ -1,20 +1,32 @@
-// Drafts a regulator notice from a contract action and the jurisdiction's rule set.
-
-export type Rule = { value: unknown; source: string; ref?: string; note: string };
-
+export type Source = { title: string; url: string; issuer?: string };
+export type Citation = { source: string; ref: string; checked: string };
+export type Rule = {
+  value: unknown;
+  source: string;
+  ref?: string;
+  checked?: string;
+  note: string;
+  citations?: Record<string, Citation>;
+};
 export type RuleSet = {
+  schema_version?: number;
+  policy_hash?: string;
   jurisdiction: string;
   name: string;
   checked: string;
-  sources: Record<string, { title: string; url: string }>;
+  sources: Record<string, Source>;
   case_authorities: Rule;
   freeze_notice: Rule;
+  unfreeze_notice?: Rule;
+  clawback_notice?: Rule;
   p2p_identity_check: Rule;
   min_reserve_bps: Rule;
 };
 
 export type Action = {
   id: string;
+  network_epoch?: string | null;
+  contract?: string;
   jurisdiction: string;
   kind: string;
   case_id: string | null;
@@ -25,79 +37,117 @@ export type Action = {
   reference_hash: string | null;
   officer: string | null;
   trade_id?: string | null;
+  hold_case_id?: string | null;
+  remaining_holds?: number | null;
   ledger: number;
   at: string;
   tx: string;
 };
+export type Notice = ReturnType<typeof buildNotice>;
+export type Submission = { submitted_at: string; channel: string; receipt: string };
 
-export type Notice = {
-  id: string;
-  jurisdiction: string;
-  action: string;
-  case_id: string | null;
-  account: string | null;
-  occurred_at: string;
-  deadline: string | null;
-  without_delay: boolean;
+export function units(value: string | null) {
+  if (value === null) return "unknown";
+  const n = BigInt(value),
+    abs = n < 0n ? -n : n;
+  const frac = (abs % 10_000_000n).toString().padStart(7, "0").replace(/0+$/, "");
+  return (n < 0n ? "-" : "") + abs / 10_000_000n + (frac ? "." + frac : "");
+}
+
+type Timing = {
+  within_hours?: number;
+  without_delay?: boolean;
   to: string[];
-  to_if_relevant: string[];
-  rule_ref: string | null;
-  rule_note: string;
-  rule_source: { title: string; url: string } | null;
-  status: "draft" | "rule_pending";
-  body: string;
-  tx: string;
+  to_if_relevant?: string[];
+  ref?: string;
 };
+type Terms = Timing & { by_authority?: Record<string, Timing> };
 
-// Actions that get a notice. A neutral default, not a claim about any one jurisdiction.
-export const NOTICE_ACTIONS = ["frozen", "clawed_back", "seized"];
-
-// Stellar amounts are integers with 7 decimal places.
-export const units = (v: string | null) => {
-  if (v === null) return "unknown";
-  const n = BigInt(v), neg = n < 0n, a = neg ? -n : n;
-  const frac = (a % 10_000_000n).toString().padStart(7, "0").replace(/0+$/, "");
-  return `${neg ? "-" : ""}${a / 10_000_000n}${frac ? `.${frac}` : ""}`;
-};
-
-type Recipients = { within_hours?: number; without_delay?: boolean; to: string[]; to_if_relevant?: string[]; ref?: string };
-type NoticeRule = Recipients & { within_hours: number; by_authority?: Record<string, Recipients> };
-
-export function draft(a: Action, rs: RuleSet): Notice | null {
-  if (!NOTICE_ACTIONS.includes(a.kind)) return null;
-  const rule = rs.freeze_notice;
-  const base = rule.value as NoticeRule | null;
-  // A per-authority entry replaces the default recipients; it keeps the default deadline unless it sets its own.
+function buildNotice(a: Action, rs: RuleSet, rule: Rule) {
+  const base = rule.value as Terms | null | false;
   const override = base && a.authority ? base.by_authority?.[a.authority] : undefined;
-  const value: Recipients | null = base && (override ?? base);
-  const ref = value?.ref ?? rule.ref ?? null;
-  const hours = value?.within_hours ?? base?.within_hours;
+  const value = override || base;
+  const withoutDelay = !!(
+    value && (override?.within_hours ? false : (override?.without_delay ?? (base && base.without_delay)))
+  );
+  const hours = value && (override?.within_hours ?? (base && base.within_hours));
+  const deadline = !value
+    ? null
+    : withoutDelay
+      ? a.at
+      : new Date(Date.parse(a.at) + Number(hours) * 3_600_000).toISOString();
+  const citation = override
+    ? (rule.citations?.["/by_authority/" + a.authority] ?? rule.citations?.["/by_authority"])
+    : undefined;
+  const ref = (override && override.ref) || citation?.ref || rule.ref || null;
+  const status = base === null ? "rule_pending" : base === false ? "not_required" : "draft";
   const detail =
-    a.kind === "frozen" ? `, balance ${units(a.balance)}`
-    : a.kind === "seized" ? `, escrow trade ${a.trade_id}, amount ${units(a.amount)}`
-    : `, amount ${units(a.amount)}`;
+    a.kind === "frozen"
+      ? ", balance " + units(a.balance)
+      : a.kind === "unfrozen"
+        ? a.hold_case_id
+          ? ", hold case " + a.hold_case_id
+          : ""
+        : (a.kind === "seized" ? ", escrow trade " + a.trade_id : "") + ", amount " + units(a.amount);
+  const label: Record<string, string> = {
+    frozen: "Account freeze",
+    unfrozen: "Hold release",
+    clawed_back: "Clawback",
+    seized: "Escrow seizure",
+  };
+  const filing =
+    status === "rule_pending"
+      ? "No verified filing rule is available."
+      : status === "not_required"
+        ? "No filing required under the cited rule."
+        : "Draft for human review. Recipients are " +
+          (value as Timing).to.join(", ") +
+          ". Deadline " +
+          deadline +
+          ".";
+  const body = [
+    label[a.kind] + " under case " + a.case_id + " (" + a.authority + ").",
+    "Account " + a.account + detail + ".",
+    "Ledger close " + a.at + ". Transaction " + a.tx + ".",
+    filing,
+    rule.note,
+  ].join(" ");
   return {
     id: a.id,
+    network_epoch: a.network_epoch ?? null,
+    contract: a.contract ?? null,
     jurisdiction: a.jurisdiction,
     action: a.kind,
     case_id: a.case_id,
     account: a.account,
     occurred_at: a.at,
-    deadline: !value
-      ? null
-      : value.without_delay
-        ? a.at
-        : new Date(Date.parse(a.at) + (hours ?? 0) * 3_600_000).toISOString(),
-    without_delay: !!value?.without_delay,
+    deadline,
+    without_delay: withoutDelay,
     to: value ? value.to : [],
-    to_if_relevant: value?.to_if_relevant ?? [],
+    to_if_relevant: value ? (value.to_if_relevant ?? []) : [],
+    policy_hash: rs.policy_hash ?? null,
     rule_ref: ref,
     rule_note: rule.note,
-    rule_source: rs.sources[rule.source] ?? null,
-    status: value ? "draft" : "rule_pending",
-    body:
-      `${a.kind} of ${a.account} under case ${a.case_id} (${a.authority}; ref hash ${a.reference_hash})` +
-      `${detail} at ${a.at}, tx ${a.tx}. Rule: ${rs.name} ${ref ?? "(none)"}.`,
+    rule_source: rs.sources[citation?.source ?? rule.source] ?? null,
+    body,
+    status,
     tx: a.tx,
   };
+}
+
+export function draft(a: Action, rs: RuleSet): Notice | null {
+  if (a.kind === "frozen") return buildNotice(a, rs, rs.freeze_notice);
+  if (rs.schema_version === 2) {
+    if (a.kind === "unfrozen") return buildNotice(a, rs, rs.unfreeze_notice!);
+    if (a.kind === "clawed_back") return buildNotice(a, rs, rs.clawback_notice!);
+  } else if (a.kind === "clawed_back" || a.kind === "seized") return buildNotice(a, rs, rs.freeze_notice);
+  return null;
+}
+
+export function stage(n: Notice, submission: Submission | null, now: number) {
+  if (n.status !== "draft") return n.status;
+  if (submission)
+    return Date.parse(submission.submitted_at) > Date.parse(n.deadline!) ? "submitted_late" : "submitted";
+  const left = (Date.parse(n.deadline!) - now) / 3_600_000;
+  return left < 0 ? "overdue" : left <= 2 ? "T-2h" : left <= 12 ? "T-12h" : "open";
 }

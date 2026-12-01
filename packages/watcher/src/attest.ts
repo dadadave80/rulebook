@@ -37,7 +37,11 @@ if (import.meta.main) {
     console.error(`${rules.jurisdiction}: no identity check defined. ${check.note}`);
     process.exit(1);
   }
-  const networkId = a["network-id"] ? Buffer.from(a["network-id"], "hex") : hash(Buffer.from(Networks.TESTNET));
+  const networkId = hash(Buffer.from(Networks.TESTNET));
+  if (a["network-id"] !== undefined && a["network-id"].toLowerCase() !== Buffer.from(networkId).toString("hex")) {
+    console.error("The mock signer requires the Stellar testnet network ID.");
+    process.exit(1);
+  }
   const msg = releaseMessage(a.contract!, BigInt(a.trade!), a.buyer!, BigInt(a.expiry!), networkId);
   if (msg.toString("hex") !== a.expected) {
     console.error("refusing to sign: message does not match the on-chain release_message");
