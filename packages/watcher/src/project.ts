@@ -19,6 +19,7 @@ export type Deployment = {
   ledger: number;
   asset: string;
   issuer: string;
+  admin?: string;
   token: string;
   contracts: Record<string, string | null>;
   network_epoch?: string;

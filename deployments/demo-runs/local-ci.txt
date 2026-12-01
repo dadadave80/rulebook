@@ -1,0 +1,116 @@
+npm ci --prefix packages/watcher --no-audit --no-fund
+
+added 47 packages in 1s
+stellar contract build --locked
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<cargo-registry>= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=contracts/case_freeze/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+    Finished `release` profile [optimized] target(s) in 0.11s
+ℹ️  Build Summary:
+    Wasm File: <cargo-target>/wasm32v1-none/release/case_freeze.wasm (17968 bytes optimized (original size was 21069 bytes))
+    Wasm Hash: 2d802c0be4e2c9142666ecd36890d77c80ae3b3ed90892f4c73d4b5b51123582
+    Wasm Size: 17968 bytes optimized (original size was 21069 bytes)
+    Exported Functions: 19 found
+      • __constructor
+      • authorize
+      • cancel_upgrade
+      • clawback
+      • close_case
+      • execute_upgrade
+      • freeze
+      • get_case
+      • has_hold
+      • hold_count
+      • is_officer
+      • mint_from_guard
+      • open_case
+      • open_case_and_freeze
+      • pending_upgrade
+      • policy_hash
+      • schedule_upgrade
+      • set_officer
+      • unfreeze
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<cargo-registry>= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=contracts/p2p_escrow/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+    Finished `release` profile [optimized] target(s) in 0.07s
+ℹ️  Build Summary:
+    Wasm File: <cargo-target>/wasm32v1-none/release/p2p_escrow.wasm (12101 bytes optimized (original size was 14457 bytes))
+    Wasm Hash: d0a3f44791b5b5fe22ba3d578df4c7803e6a783971103eb0e478dc1828fa280a
+    Wasm Size: 12101 bytes optimized (original size was 14457 bytes)
+    Exported Functions: 13 found
+      • __constructor
+      • cancel_upgrade
+      • execute_upgrade
+      • get_attester
+      • get_trade
+      • open_trade
+      • pending_upgrade
+      • policy_hash
+      • refund
+      • release
+      • release_message
+      • schedule_upgrade
+      • set_attester
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<cargo-registry>= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=contracts/reserve_guard/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+    Finished `release` profile [optimized] target(s) in 0.06s
+ℹ️  Build Summary:
+    Wasm File: <cargo-target>/wasm32v1-none/release/reserve_guard.wasm (1831 bytes optimized (original size was 2093 bytes))
+    Wasm Hash: 5e3e6dd5a48db9031c83830715f9267610ad533134d9bd8cc7991b4d302606d8
+    Wasm Size: 1831 bytes optimized (original size was 2093 bytes)
+    Exported Functions: 3 found
+      • __constructor
+      • attest_reserves
+      • mint
+✅ Build Complete
+
+node packages/watcher/demo.mjs demo-local
+Rulebook standalone CI network · protocol 30 · run 1f9c43315bab9c4af80e
+All orders, KYC attestations and custodian keys are mocks. Only fixed test assets are issued.
+[SUCCESS] Create isolated accounts · ledger 335 · http://127.0.0.1:8000/transactions/f1320ff25e030beb42c277d81ed11ebfb1251fabee6e00d29c71bbcf756e8073
+[SUCCESS] Enable issuer controls and two independent 2-of-3 accounts · ledger 337 · http://127.0.0.1:8000/transactions/c54333d188f1a993f571b72c9b15f1905d48c3527de3b3ceea5c27e08f9e1177
+[SUCCESS] Upload case_freeze · ledger 339 · http://127.0.0.1:8000/transactions/465d271e6f980642226a02e87323ec7034f2d717f8271b7a7d6270e4ceec37b8
+[SUCCESS] Upload p2p_escrow · ledger 341 · http://127.0.0.1:8000/transactions/dd9c936c00e7ae0a6cf8b4e40eb531a8886871066e7e27b2b1d7a384becbe71d
+[SUCCESS] Upload reserve_guard · ledger 342 · http://127.0.0.1:8000/transactions/a4f9284666aa5745baf7a79b4c3b7cc496d501b1b4cffef74a23029714554013
+[SUCCESS] NG Create eligible trustlines · ledger 343 · http://127.0.0.1:8000/transactions/0fd64e30353ebcb4dc7c2284b536665c1bac29dc6a28971ccff696458bbdd19a
+[SUCCESS] NG Deploy Stellar Asset Contract · ledger 344 · http://127.0.0.1:8000/transactions/f1715bea072e605c3c725bb09a6c49c74e22732fea989edff6a1e90dc35d9879
+[SUCCESS] NG Deploy case controls · ledger 345 · http://127.0.0.1:8000/transactions/1e683d17b516557b0b8a6abae977948d1cf9b4e8952f38c6aff08dd3692d6271
+[SUCCESS] NG Deploy escrow · ledger 346 · http://127.0.0.1:8000/transactions/1b98c7b04bc710a4c2c36ee94d49dd9f65b340b3e9ae349643bf252d2b327270
+[SUCCESS] NG Hand SAC administration to case controls · ledger 347 · http://127.0.0.1:8000/transactions/2b0f19cf4fadb591947d907e928b3e89cb5265c90df65a2ca8615e9dc0ee5a97
+[SUCCESS] NG Authorize officer · ledger 348 · http://127.0.0.1:8000/transactions/9b4f4d97d21fbc016b282530d311e08df7efa1c0cafce56eaf631440a25dad12
+[SUCCESS] NG Onboard buyer · ledger 349 · http://127.0.0.1:8000/transactions/e2a9f9bf549d00144de5c2fd8ed1307ced363d4219963f89a63ab13927b8e0aa
+[SUCCESS] NG Onboard seller · ledger 350 · http://127.0.0.1:8000/transactions/79d947571baaf4e2bc2f002fefe831dc6730fe8716c1e3c446ed1c6c0ee4d2bf
+[SUCCESS] NG Onboard escrow · ledger 351 · http://127.0.0.1:8000/transactions/e03ea1014df8f21e9ce84c449e48b0fb8413df75654c066d9d08cf404ef20fa4
+[SUCCESS] NG Issue fixed stock and lock fresh issuer · ledger 352 · http://127.0.0.1:8000/transactions/981cfaf5c7f81cd27e7b2ba50e9a523c47fa03b7924778a8e8cae59d7de3c664
+[SUCCESS] NG Deploy disconnected reserve scaffold (no mint authority) · ledger 353 · http://127.0.0.1:8000/transactions/66c256971bb3b74f01f09915c49807729d046e104cd6a0f9b22ba59b3383c8b4
+NG case CD4M2MN4QQ6VUOGPYY4DSOBO6JRV4AOGJWKXUR5O2QXN3HYCLTHFZD3W · escrow CC5IL567ORDPIRULDLKI5BDRJZKQXBBTTSM2PA5BAEXMKYELVXHNUVOL · policy 17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218
+[SUCCESS] GH Create eligible trustlines · ledger 355 · http://127.0.0.1:8000/transactions/ed81e3fb578b112abb171448a9bc0b4b80d0b5115618d87e56ab95b246c1ae4e
+[SUCCESS] GH Deploy Stellar Asset Contract · ledger 357 · http://127.0.0.1:8000/transactions/5edcf011df2b6e6345ec46e7943c65867b1021073be100521a8a1f128b4d86f4
+[SUCCESS] GH Deploy case controls · ledger 359 · http://127.0.0.1:8000/transactions/620db1b1e8a9bbc1aa6b3e737c0a2506e173abacdb6ca3fc05f7ba24a496f27c
+[SUCCESS] GH Deploy escrow · ledger 361 · http://127.0.0.1:8000/transactions/532b815ebe16d80808641b5ddf6e08a1eed1f0aa08f489fae5d54e8b075eb241
+[SUCCESS] GH Hand SAC administration to case controls · ledger 363 · http://127.0.0.1:8000/transactions/0c5b36fd59dc44c899e53acefa44cdb83d14f05cd88b1a6f4b4cef104e8e1c93
+[SUCCESS] GH Authorize officer · ledger 365 · http://127.0.0.1:8000/transactions/e30bf72b247326217c7d8f238325a5e8cfe54effa75c8f0eba3bdec4985478e1
+[SUCCESS] GH Onboard buyer · ledger 367 · http://127.0.0.1:8000/transactions/5ac0655dd74d9abbcbfc5ae40b8773625d57b304cfe420c6f3e8bee7060dbd0e
+[SUCCESS] GH Onboard seller · ledger 369 · http://127.0.0.1:8000/transactions/05cc40e1965e84d1b8c7024c6d8969c05ebba710b072d593b9f985e3985ebfab
+[SUCCESS] GH Onboard escrow · ledger 371 · http://127.0.0.1:8000/transactions/b8cc5f27f3c58f0d37b3399e98b48084dc5284a038de545eb23545e00af45780
+[SUCCESS] GH Issue fixed stock and lock fresh issuer · ledger 373 · http://127.0.0.1:8000/transactions/35dd03ff0e5c15c3db6343aef76c541f9fad405e400d08bcbece5a4486845e58
+GH case CDFDSYP6DKOR7CGM45JDGRBBGNGL7MSXVIFTRB3IWDYPPXXBQLWVONSZ · escrow CD4NRNAV7242TGSF2MWT5M5HRSB2VWX2HVCT5R22LR3XQLBPU4QNRMYA · policy deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555
+[SUCCESS] NG Open case 1 and freeze · ledger 375 · http://127.0.0.1:8000/transactions/ba3c301f62331d11e2621c837c170a0cd73360375e7da69d7f2ef9b018678ec4
+[FAILED] NG Transfer to frozen buyer · ledger 377 · http://127.0.0.1:8000/transactions/95b703a6148a0dac4d6f392622925cc950d0d58e44c346e98a6806bf0d5213ea
+NG draft · 0 seconds left · due 2026-12-01T21:12:16.000Z · Nigeria Sanctions Committee, NFIU, CBN · no submission
+[SUCCESS] NG Open release case 2 · ledger 378 · http://127.0.0.1:8000/transactions/2772330c493740af6d899c4c7a015118e12f867edcc639b49008d73e5b8ebd09
+[SUCCESS] NG Lift specific hold · ledger 379 · http://127.0.0.1:8000/transactions/bd9f5ab4fe526cd4ca26f99282c586f9a79af5e835b81118b97e99ecf518a5e3
+[SUCCESS] NG Transfer after release · ledger 380 · http://127.0.0.1:8000/transactions/4a523a89a916d47b37fce8f57791bd192005d2de99787e4d07f59f4b5a67f4e1
+[SUCCESS] GH Open case 1 and freeze · ledger 381 · http://127.0.0.1:8000/transactions/46f0054814e5459431002380362194c267affba37479d87bae561c20427f8519
+[FAILED] GH Transfer to frozen buyer · ledger 382 · http://127.0.0.1:8000/transactions/3c2122accc485a07b12fd28923f1c73608afa68d00b13160e129305559f49842
+GH rule_pending · timing unpublished ·  · no submission
+[SUCCESS] GH Open release case 2 · ledger 383 · http://127.0.0.1:8000/transactions/5c6bbf7e380312f99a39876f27dfa6a43ee5f48fab87d70135ec71797df506b1
+[SUCCESS] GH Lift specific hold · ledger 384 · http://127.0.0.1:8000/transactions/cae6d8f7e93c304722486ad8d56e12a3ba4f0b78b0213a3868f91073a1b77129
+[SUCCESS] GH Transfer after release · ledger 385 · http://127.0.0.1:8000/transactions/ca8ae78324ad9e646e1c4ce006a9328bb209530c22bbcd769e0e4b4a56bb612e
+[SUCCESS] NG Lock first trade · ledger 386 · http://127.0.0.1:8000/transactions/7790a0ea894e3844353b4a73173bfa25784dbbdae169a78b2329d98f839399ee
+[SUCCESS] NG Release with MOCK matched signature · ledger 387 · http://127.0.0.1:8000/transactions/eebe6c1d789b5fcc79ef8c718b90032a9990942f25354665071a6da7b07c1c28
+[SUCCESS] NG Lock timeout trade · ledger 389 · http://127.0.0.1:8000/transactions/07b8d904961ffec8e560ddd1c79dbf3d058b8a9b61fdfb2afe2d5ca19ab6f3ae
+[FAILED] NG Refuse untrusted MOCK signature · ledger 391 · http://127.0.0.1:8000/transactions/14fd3eef4f7774af6963c23c0d1f1c3f71850d822b02a232a730a69bc530d7c2
+[SUCCESS] NG Refund seller at timeout · ledger 414 · http://127.0.0.1:8000/transactions/1ad100b588ad835461e75d2b963ec8f4abf60028f0642522cdc18afe6c729853
+Watcher verified 20 events · 4 decisions · zero gaps
+PASS · data/demo-local/deployments.json · data/demo-local/{feed,receipts}.json

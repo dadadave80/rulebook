@@ -2,6 +2,7 @@ import { isDeepStrictEqual } from "node:util";
 import { DatabaseSync } from "node:sqlite";
 import {
   closeSync,
+  fchmodSync,
   existsSync,
   fsyncSync,
   mkdirSync,
@@ -85,7 +86,15 @@ function verifiedSubmission(entry: unknown): Submission {
 export class Store {
   db: DatabaseSync;
   constructor(path: string) {
-    mkdirSync(dirname(path), { recursive: true });
+    if (path !== ":memory:") {
+      mkdirSync(dirname(path), { recursive: true });
+      const file = openSync(path, "a", 0o600);
+      try {
+        fchmodSync(file, 0o600);
+      } finally {
+        closeSync(file);
+      }
+    }
     this.db = new DatabaseSync(path);
     // The exclusive connection also owns publication of the derived feed between commits.
     this.db.exec("PRAGMA locking_mode=EXCLUSIVE; PRAGMA synchronous=FULL; BEGIN EXCLUSIVE;");
@@ -208,8 +217,18 @@ export class Store {
     }
     this.put("streams", s.key, s);
   }
+  // A projection cannot restore raw events, first decisions, archived ABIs or checkpoint hashes.
+  private orphanedProjection(path: string) {
+    if (this.get("meta", "migration") || !existsSync(path)) return null;
+    const snapshot = read(path);
+    if (snapshot.schema_version !== 2) return null;
+    const published = snapshot.watcher?.last_ok_at || snapshot.last_ledger != null ||
+      snapshot.events?.length || snapshot.notices?.length;
+    return published ? snapshot : null;
+  }
   migrate(source: string, feed: string) {
     if (this.get("meta", "migration")) return;
+    requireFact(!this.orphanedProjection(feed), "restore the watcher database for this published history");
     const file = existsSync(source) ? source : existsSync(feed) ? feed : null;
     if (!file) {
       this.put("meta", "migration", "empty");
@@ -261,8 +280,20 @@ export class Store {
       this.put("meta", "migration", "legacy");
     });
   }
-  feed(path: string, submissionPath: string, mode: "normal" | "healthy" | "failure" = "normal") {
+  feed(path: string, submissionPath: string, mode: "normal" | "healthy" | "failure" = "normal", network: "testnet" | "local" = "testnet") {
     const status = this.status();
+    const prior = this.orphanedProjection(path);
+    if (prior) {
+      requireFact(mode === "failure", "restore the watcher database for this published history");
+      prior.watcher = {
+        ...prior.watcher,
+        complete: false,
+        last_error: "restore the watcher database for this published history",
+        consecutive_failures: status.consecutive_failures,
+      };
+      atomic(path, prior);
+      return prior;
+    }
     if (mode === "healthy")
       Object.assign(status, { last_ok_at: now(), last_error: null, consecutive_failures: 0 });
     const streams = this.rows<Stream>("streams"),
@@ -344,7 +375,7 @@ export class Store {
     };
     const result = {
       schema_version: 2,
-      network: "testnet",
+      network,
       network_epoch: epochs.size === 1 ? [...epochs][0] : null,
       generated_at: now(),
       last_ledger: through,

@@ -12,7 +12,7 @@ export const ROOT = fileURLToPath(new URL("../../../", import.meta.url));
 const digest = (v: unknown) => typeof v === "string" && /^[a-f0-9]{64}$/.test(v);
 export type Config = { deployments: Deployment[]; policies: Map<string, Policy> };
 
-export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, "rules")): Config {
+export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, "rules"), local = false): Config {
   const deployments: Deployment[] = JSON.parse(readFileSync(manifest, "utf8"));
   requireFact(Array.isArray(deployments), "invalid deployment list");
   const policies = new Map<string, Policy>();
@@ -89,14 +89,20 @@ export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, 
         p.policy_hash === d.policy_hash &&
           digest(d.network_epoch) &&
           digest(d.ledger_hash) &&
-          d.network_passphrase === Networks.TESTNET &&
+          d.network_passphrase === (local ? Networks.STANDALONE : Networks.TESTNET) &&
           Number.isSafeInteger(d.epoch_ledger) &&
           d.epoch_ledger! <= d.ledger,
         "deployment anchor mismatch",
       );
+      const governor = d.admin ?? d.constructors?.case_freeze?.admin;
+      requireFact(
+        typeof governor === "string" && StrKey.isValidEd25519PublicKey(governor),
+        "invalid governor account",
+      );
       for (const [role, id] of Object.entries(d.contracts)) {
         if (!id) continue;
         const args = d.constructors?.[role];
+        requireFact(args?.admin === governor, "constructor governor mismatch");
         requireFact(
           digest(d.wasm_hashes?.[role]) &&
             digest(d.deployment_txs?.[role]) &&

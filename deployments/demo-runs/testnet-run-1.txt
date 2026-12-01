@@ -1,0 +1,119 @@
+npm ci --prefix packages/watcher --no-audit --no-fund
+
+added 47 packages in 1s
+stellar contract build --locked
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<cargo-registry>= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=contracts/case_freeze/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling case-freeze v0.0.0 (<clean-checkout>/contracts/case_freeze)
+    Finished `release` profile [optimized] target(s) in 0.55s
+ℹ️  Build Summary:
+    Wasm File: <cargo-target>/wasm32v1-none/release/case_freeze.wasm (17968 bytes optimized (original size was 21069 bytes))
+    Wasm Hash: 2d802c0be4e2c9142666ecd36890d77c80ae3b3ed90892f4c73d4b5b51123582
+    Wasm Size: 17968 bytes optimized (original size was 21069 bytes)
+    Exported Functions: 19 found
+      • __constructor
+      • authorize
+      • cancel_upgrade
+      • clawback
+      • close_case
+      • execute_upgrade
+      • freeze
+      • get_case
+      • has_hold
+      • hold_count
+      • is_officer
+      • mint_from_guard
+      • open_case
+      • open_case_and_freeze
+      • pending_upgrade
+      • policy_hash
+      • schedule_upgrade
+      • set_officer
+      • unfreeze
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<cargo-registry>= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=contracts/p2p_escrow/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling p2p-escrow v0.0.0 (<clean-checkout>/contracts/p2p_escrow)
+    Finished `release` profile [optimized] target(s) in 0.34s
+ℹ️  Build Summary:
+    Wasm File: <cargo-target>/wasm32v1-none/release/p2p_escrow.wasm (12101 bytes optimized (original size was 14457 bytes))
+    Wasm Hash: d0a3f44791b5b5fe22ba3d578df4c7803e6a783971103eb0e478dc1828fa280a
+    Wasm Size: 12101 bytes optimized (original size was 14457 bytes)
+    Exported Functions: 13 found
+      • __constructor
+      • cancel_upgrade
+      • execute_upgrade
+      • get_attester
+      • get_trade
+      • open_trade
+      • pending_upgrade
+      • policy_hash
+      • refund
+      • release
+      • release_message
+      • schedule_upgrade
+      • set_attester
+✅ Build Complete
+
+ℹ️  CARGO_BUILD_RUSTFLAGS=--remap-path-prefix=<cargo-registry>= SOROBAN_SDK_BUILD_SYSTEM_SUPPORTS_SPEC_SHAKING_V2=1 STELLAR_CLI_VERSION=30.0.1 cargo rustc --locked --manifest-path=contracts/reserve_guard/Cargo.toml --crate-type=cdylib --target=wasm32v1-none --release
+   Compiling reserve-guard v0.0.0 (<clean-checkout>/contracts/reserve_guard)
+    Finished `release` profile [optimized] target(s) in 0.20s
+ℹ️  Build Summary:
+    Wasm File: <cargo-target>/wasm32v1-none/release/reserve_guard.wasm (1831 bytes optimized (original size was 2093 bytes))
+    Wasm Hash: 5e3e6dd5a48db9031c83830715f9267610ad533134d9bd8cc7991b4d302606d8
+    Wasm Size: 1831 bytes optimized (original size was 2093 bytes)
+    Exported Functions: 3 found
+      • __constructor
+      • attest_reserves
+      • mint
+✅ Build Complete
+
+node packages/watcher/demo.mjs demo
+Rulebook Stellar testnet · protocol 30 · run f94fa7f08374a75644c0
+All orders, KYC attestations and custodian keys are mocks. Only fixed test assets are issued.
+[SUCCESS] Create isolated accounts · ledger 6027172 · https://stellar.expert/explorer/testnet/tx/0cb76da202b82dc3e68300bc3addb115787a15bed4f398774503ee689a333859
+[SUCCESS] Enable issuer controls and two independent 2-of-3 accounts · ledger 6027173 · https://stellar.expert/explorer/testnet/tx/dbcdcb60a60536365d1e296392ba032b75e760ff014ffd7b0e69f6e2c2a39853
+[SUCCESS] Upload case_freeze · ledger 6027174 · https://stellar.expert/explorer/testnet/tx/1ae075e2041c8cf7649f817e07209761daf4f522231047df5c2f90ac7216cbc5
+[SUCCESS] Upload p2p_escrow · ledger 6027175 · https://stellar.expert/explorer/testnet/tx/3b7d7ddd8f2b14ff7b279ba0a1e80d191c843f8a041460c5aa7a6baf1932adf1
+[SUCCESS] Upload reserve_guard · ledger 6027176 · https://stellar.expert/explorer/testnet/tx/cf1efef36167b76e34d290166602da8ddb4f94d52f200bb50dcbe42e5b9b324e
+[SUCCESS] NG Create eligible trustlines · ledger 6027177 · https://stellar.expert/explorer/testnet/tx/0a0e7d2d66a776e78dcba89b4a28eeb4143528504e205f2c33f5b13a0d06d41a
+[SUCCESS] NG Deploy Stellar Asset Contract · ledger 6027178 · https://stellar.expert/explorer/testnet/tx/019555dae6ae728e10a18ccc374d1188291d1e10b611bbcae19d6e4fdbab6e55
+[SUCCESS] NG Deploy case controls · ledger 6027179 · https://stellar.expert/explorer/testnet/tx/f7a8aac2eb08db513c05ec673b1cd5b0ffd121ab3a055baf8c970931ee23839f
+[SUCCESS] NG Deploy escrow · ledger 6027180 · https://stellar.expert/explorer/testnet/tx/5484aebe57b08f8d34b0e20f5ac3177fdbd541504fce951ce0b4f670a6b3bc2f
+[SUCCESS] NG Hand SAC administration to case controls · ledger 6027181 · https://stellar.expert/explorer/testnet/tx/b36312fc61dec529df868ae3a6223f3158e7837a57014b3334bdf447f808614f
+[SUCCESS] NG Authorize officer · ledger 6027182 · https://stellar.expert/explorer/testnet/tx/bca92c8e4d3c7fc3faff3169c194379328bf3030141ed923f4ee7cec1feb3a99
+[SUCCESS] NG Onboard buyer · ledger 6027183 · https://stellar.expert/explorer/testnet/tx/977346130ad9476395f8db18fa1d6296dc0492a3c41963582d6719ba15aa8f5c
+[SUCCESS] NG Onboard seller · ledger 6027184 · https://stellar.expert/explorer/testnet/tx/902fcad1b17077b6ea2c0aafada765ed936162afa05081eb98fbcfce17eb92c3
+[SUCCESS] NG Onboard escrow · ledger 6027185 · https://stellar.expert/explorer/testnet/tx/54ee4cf716bab6da6c2fe67354209ce272517ba3ce29682308f74c569fb08d2f
+[SUCCESS] NG Issue fixed stock and lock fresh issuer · ledger 6027186 · https://stellar.expert/explorer/testnet/tx/b2dcf1327ed11a475bf3608491d5c10b449424bac6ebfef9397cb981b56842bc
+[SUCCESS] NG Deploy disconnected reserve scaffold (no mint authority) · ledger 6027187 · https://stellar.expert/explorer/testnet/tx/ebfa3d4f237b4166040a81f340faebacd639ac07479ac8b76bd73ee53c910e1a
+NG case CAPNH6N4HSEHVHVU4DGV3UNEH4QFKSEX5EBS3K3UCT7JNY2GDRVW6BLD · escrow CBDL34U4EOVYAUA5IRKWHEUOHLFXTRJAUTOEF6HB6JIPS4H5MZXURQ66 · policy 17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218
+[SUCCESS] GH Create eligible trustlines · ledger 6027188 · https://stellar.expert/explorer/testnet/tx/ef1419b1e78301740651619d8dcc6ea13b4b34a9ad4fbb15d23a6efbac695f3a
+[SUCCESS] GH Deploy Stellar Asset Contract · ledger 6027189 · https://stellar.expert/explorer/testnet/tx/31a63069283f8f5d2b0488aef24e984980f30158da577e95a15973104d19d5cd
+[SUCCESS] GH Deploy case controls · ledger 6027190 · https://stellar.expert/explorer/testnet/tx/9698275cc24e30e656acad6d4219570bfb651bc9d5f067dfe3b7f78730b340fe
+[SUCCESS] GH Deploy escrow · ledger 6027191 · https://stellar.expert/explorer/testnet/tx/a0c3ef2a8c43283d1050240a81da1115980c5315504a54ecb29e9c78170962c7
+[SUCCESS] GH Hand SAC administration to case controls · ledger 6027192 · https://stellar.expert/explorer/testnet/tx/3826d928f2709b27d4b37bc72373b9db7aaacbd9106b5c143eaa04f1a79a2340
+[SUCCESS] GH Authorize officer · ledger 6027193 · https://stellar.expert/explorer/testnet/tx/f54b8e1470f475184e1425729fec2236119c247c87ccd0b0e0734f5ff8810f0a
+[SUCCESS] GH Onboard buyer · ledger 6027194 · https://stellar.expert/explorer/testnet/tx/989560536efda0f143a95359f3fdb93c10329c33ceb15a695bc17944d207f2ef
+[SUCCESS] GH Onboard seller · ledger 6027195 · https://stellar.expert/explorer/testnet/tx/0e9513501bd27899d19b7dea2bed5aed8208421062408f7a04d15a893e08d19a
+[SUCCESS] GH Onboard escrow · ledger 6027196 · https://stellar.expert/explorer/testnet/tx/c56db4d21005e6ece1c9019042b073796c248c21f889be8a83106e0afa6fcead
+[SUCCESS] GH Issue fixed stock and lock fresh issuer · ledger 6027197 · https://stellar.expert/explorer/testnet/tx/3f589c1ea70e087418f9ef6c0a007b7be5847eaf772d7412288e2cf0997a0e36
+GH case CDR5KC6QQXQKD55VAEJ4AMJJESTAG64O3SJFLJDSCVK76J2INTHJXDMV · escrow CDK3KJWCPMIII7OO44GINXRO3VXVYARWYJ2NR5KXLAR4SG44USB3MR3X · policy deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555
+[SUCCESS] NG Open case 1 and freeze · ledger 6027198 · https://stellar.expert/explorer/testnet/tx/9fd24191b2a9cbe0ef8508c0219f0e8af400c0cc7335f25f942e7a9d4d9e6914
+[FAILED] NG Transfer to frozen buyer · ledger 6027199 · https://stellar.expert/explorer/testnet/tx/f5daf2934856b99ce288a4224b31ef1f837138bcc25d9b7fdedf96bd969dd262
+NG draft · 0 seconds left · due 2026-12-01T21:13:56.000Z · Nigeria Sanctions Committee, NFIU, CBN · no submission
+[SUCCESS] NG Open release case 2 · ledger 6027201 · https://stellar.expert/explorer/testnet/tx/495c62658cded14b6085237a4a9b170ae5fe3abf49feec70af4960a5412ae7ab
+[SUCCESS] NG Lift specific hold · ledger 6027202 · https://stellar.expert/explorer/testnet/tx/007052e4ab6d9e4a1fc7696d8e1991b2b4cd0ed3257738b2aec099bdca1c890d
+[SUCCESS] NG Transfer after release · ledger 6027203 · https://stellar.expert/explorer/testnet/tx/4c29703972766ff6dbbaa561ef7b195b83392599d1518b41b8af9a90a5bb7c4a
+[SUCCESS] GH Open case 1 and freeze · ledger 6027204 · https://stellar.expert/explorer/testnet/tx/db773abefe537f808025c1d467bcac4ffdfafaaa5126281e6573435137240256
+[FAILED] GH Transfer to frozen buyer · ledger 6027205 · https://stellar.expert/explorer/testnet/tx/59f4123b86ffdddd16f9bc44304c777c3c877317842c1b29618a9ac4e6c6fe9c
+GH rule_pending · timing unpublished ·  · no submission
+[SUCCESS] GH Open release case 2 · ledger 6027207 · https://stellar.expert/explorer/testnet/tx/066a5629144b12833872a9034fb204e5b1780f993a799ac91bdf866536569a0d
+[SUCCESS] GH Lift specific hold · ledger 6027208 · https://stellar.expert/explorer/testnet/tx/a8d859cbddca175c6f0f971aaceaa72ced9f59a1f32f56a627adca9d58ab6612
+[SUCCESS] GH Transfer after release · ledger 6027209 · https://stellar.expert/explorer/testnet/tx/f5ee65fb87c837033c60d4b4c4967d37e97bb138301367a6cc1500c470bb638e
+[SUCCESS] NG Lock first trade · ledger 6027210 · https://stellar.expert/explorer/testnet/tx/b56708b67afa2566f82b8cbd1d8a1b26d531f44880cdc24a476045352287a6ea
+[SUCCESS] NG Release with MOCK matched signature · ledger 6027211 · https://stellar.expert/explorer/testnet/tx/e224bf92d00dfa2958ece75d1f14c6e658dd51d8e38a71499db6cb8b878184ef
+[SUCCESS] NG Lock timeout trade · ledger 6027212 · https://stellar.expert/explorer/testnet/tx/c13e69d6d290ab26c4714ae858fee68390d46b2d47cc7bcf170cb88c58877f92
+[FAILED] NG Refuse untrusted MOCK signature · ledger 6027214 · https://stellar.expert/explorer/testnet/tx/557b987288893647b6a3eb8388d36243b753ef5efd1cb014ee40bd34ac3b32a3
+[SUCCESS] NG Refund seller at timeout · ledger 6027220 · https://stellar.expert/explorer/testnet/tx/f054740fa12dd267b0ca417c6abe2689158355aff233d0698a3cd582cc9bd2a5
+Watcher verified 20 events · 4 decisions · zero gaps
+PASS · deployments/testnet.json · data/demo/{feed,receipts}.json

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rulebook · Technical pilot brief</title>
+<style>
+@font-face { font-family: DM; src: url("../../brand/directions/fonts/dm-sans-latin-400-normal.woff2"); }
+@font-face { font-family: DM; font-weight: 700; src: url("../../brand/directions/fonts/dm-sans-latin-700-normal.woff2"); }
+@font-face { font-family: Baskervville; src: url("../../brand/directions/fonts/baskervville-latin-400-normal.woff2"); }
+@page { size: A4; margin: 17mm 18mm; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 174mm; color: #192235; font: 11pt/1.42 DM, Arial, sans-serif; }
+header, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+header { padding: 0 0 14px; border-bottom: 2px solid; }
+header img { width: 118px; height: auto; }
+header p, footer { color: #454e5f; font-size: 9pt; }
+h1 { max-width: 88%; margin: 29px 0 10px; font: 34pt/1.03 Baskervville, Georgia, serif; letter-spacing: -.04em; }
+.lead { margin: 0 0 22px; font-size: 12pt; line-height: 1.45; }
+h2 { margin: 16px 0 4px; font-size: 13pt; line-height: 1.17; letter-spacing: -.025em; }
+p { margin: 0 0 7px; }
+table { width: 100%; border-collapse: collapse; margin: 9px 0 14px; }
+td, th { vertical-align: top; text-align: left; border-top: 1px solid #bbc1ca; padding: 7px 0; }
+th { width: 25%; font-size: 10pt; }
+td { font-size: 10.3pt; }
+a { color: inherit; text-underline-offset: 2px; }
+footer { border-top: 2px solid #192235; padding-top: 8px; margin-top: 22px; }
+@media screen { body { padding: 24px 16px; } }
+@media print { body { color:#141414; } h2 { break-after:avoid; } }
+</style>
+</head>
+<body>
+<header><img src="../../brand/workspace/identity/wordmark.svg" alt="Rulebook"><p>Technical pilot brief · 1 December 2026</p></header>
+<main>
+<h1>A freeze your operations team can account for</h1>
+<p class="lead">A fintech has to stop a transfer, show who ordered the restriction, and answer when the regulator was told. Rulebook connects those three records for a Stellar-issued asset.</p>
+<h2>What the operator can prove</h2>
+<table>
+<tr><th>Control</th><td>A case-bound officer action restricts transfers for the named wallet. The case records the authority, public account and salted commitment to the redacted order.</td></tr>
+<tr><th>Evidence</th><td>The watcher uses ledger close time and the policy pinned to that deployment. The officer sees the due time, prepares the notice, and records a receipt after filing it.</td></tr>
+<tr><th>Settlement</th><td>P2P escrow pays the stored buyer after an active provider signs a match for that trade. The seller can recover the deposit at expiry. The provider in the demo is a mock.</td></tr>
+</table>
+<h2>A useful first pilot</h2>
+<p>Choose one issuance programme, one jurisdiction and a test asset. Give operations a mock order and two signing devices. Have a second team reconstruct the freeze, failed transfer, notice and filing status from the exported register. Repeat with an expired trade and a watcher restart.</p>
+<h2>Decisions you own</h2>
+<p>Have counsel approve the rules and decide who may act. Supply a real identity provider, independent governor and officer signers, case-file storage, monitoring, backups and a human filing process. A fixed-stock test deployment gives no assurance about reserves. Live minting needs separate reserve controls and genuine custody evidence.</p>
+<p>For an existing asset, inspect issuer flags, trustline history, administrators and outstanding market positions before proposing a migration. Earlier claimable balances and existing offers can have rights or liabilities outside the transfer freeze.</p>
+<h2>Inspect the test evidence</h2>
+<p><a href="https://stellar.expert/explorer/testnet/tx/0e7d204df406fca9b9c50482673c82fbadd65d88019348266ad159807f9d0a01">Officer-signed freeze</a> · <a href="https://stellar.expert/explorer/testnet/tx/c31fb234a9ac1b23d294bb32a2b882175d8a8941839c14cd6a1e18b6f7b8f90a">Blocked payment</a> · <a href="https://stellar.expert/explorer/testnet/tx/bf3789ff6bb645c26d41746422efa48af3f3f53e0dbe06c0d43b8d1b1d93fcd8">Escrow release</a></p>
+</main>
+<footer><span>Stellar testnet · Mock orders and identity checks</span><span>Technical controls only · Counsel reviews each pilot</span></footer>
+</body>
+</html>

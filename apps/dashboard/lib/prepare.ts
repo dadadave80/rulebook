@@ -17,8 +17,10 @@ import {
 import { methods, type OfficerRequest, type Prepared } from "./officer-types";
 import { getFeed } from "./feed";
 import type { Checkpoint } from "./records";
+export class PreparationError extends Error {}
+
 function requireValue(condition: unknown, message: string): asserts condition {
-  if (!condition) throw new Error(message);
+  if (!condition) throw new PreparationError(message);
 }
 function plain(value: unknown): unknown {
   if (value instanceof Uint8Array) return Buffer.from(value).toString("hex");

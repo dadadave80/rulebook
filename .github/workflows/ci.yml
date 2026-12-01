@@ -27,6 +27,23 @@ jobs:
           cargo run --locked -p case-freeze --example check_policies -- \
             target/wasm32v1-none/release/case_freeze.wasm rules/ng.json rules/gh.json
 
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24.15.0
+      - name: Run the complete demonstration on an isolated protocol 30 ledger
+        timeout-minutes: 15
+        run: |
+          docker run -d --name rulebook-ci -p 127.0.0.1:8000:8000 \
+            stellar/quickstart@sha256:228ce30e9e523213c0ed15ec0069283017a183f8745c4676b24c017f311046bf \
+            --local --protocol-version 30 --enable core,horizon,rpc --enable-soroban-diagnostic-events
+          trap 'docker rm -f rulebook-ci >/dev/null || true' EXIT
+          for _ in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8000/rpc -H 'Content-Type: application/json' \
+              --data '{"jsonrpc":"2.0","id":1,"method":"getNetwork"}' | jq -e '.result.protocolVersion == 30'; then break; fi
+            sleep 2
+          done
+          make demo-local
+
   watcher:
     runs-on: ubuntu-24.04
     defaults:
