@@ -1,0 +1,693 @@
+{
+  "schema_version": 2,
+  "network": "testnet",
+  "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+  "generated_at": "2026-12-01T21:42:53.432Z",
+  "last_ledger": 6027545,
+  "cursor": "0025888112945135615-4294967295",
+  "watcher": {
+    "verified_deployments": [
+      {
+        "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+        "epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+        "ledger": 6027545,
+        "hash": "12228a258cd7ba81025331ee3f6c10f98a5645f87bf6db2c62e9da61641cf3f4",
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "wasm_hash": "2d802c0be4e2c9142666ecd36890d77c80ae3b3ed90892f4c73d4b5b51123582",
+        "creation_tx": "fbcc3791b4cf65cd4033a40a6963cef29204679160fad4bf82b20f5ed9567ebb",
+        "constructor_digest": "5e8d2e670666523f969e0b3582c0e18d896468e19a7a7a78004fc61911846b92"
+      }
+    ],
+    "last_ok_at": "2026-12-01T21:42:53.431Z",
+    "last_error": null,
+    "consecutive_failures": 0,
+    "scanned_to": 6027545,
+    "tip": 6027545,
+    "gaps": [],
+    "complete": true
+  },
+  "rule_sets": [
+    {
+      "jurisdiction": "GH",
+      "name": "Ghana",
+      "checked": "2026-12-01",
+      "policy_hash": "deb11f3707d6870bc86c2177d1a9c7866618d6e45eeb6986f22269ed890ca555",
+      "deployed": false,
+      "entries": {
+        "case_authorities": {
+          "value": {
+            "freeze": [
+              "RegulatorFreezeDirection",
+              "FicCeoFreezeDirection"
+            ],
+            "unfreeze": [
+              "HighCourtDefreeze"
+            ],
+            "clawback": null,
+            "unfreeze_hold_authorities": {
+              "HighCourtDefreeze": [
+                "FicCeoFreezeDirection"
+              ]
+            },
+            "clawback_requires_hold": null
+          },
+          "source": {
+            "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+            "issuer": "Parliament of Ghana",
+            "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+            "date": "2025-12-24",
+            "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+          },
+          "ref": "2(1)–(2), 4(2)(b)(i)–(iii), 4(3)–(8), 33(1)(a) and Schedule, stablecoin issuance entry",
+          "checked": "2026-12-01",
+          "note": "Act on a freeze exercised by the competent regulator on a statutory ground. The Bank of Ghana supervises stablecoin issuance. Separately, the Financial Intelligence Centre chief executive may direct a freeze of a customer account held with an accountable institution on the grounds specified in Act 1044. The account must fall within the order. A direction limited to one transaction cannot justify disabling a whole wallet. The High Court may release the original FIC hold on confirmation proceedings. Await a verified release basis for other freezes and a basis for an issuer to destroy tokens. Confiscation and distribution under Act 1154 do not establish an issuer burn.",
+          "citations": {
+            "/freeze/0": {
+              "source": {
+                "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+                "issuer": "Parliament of Ghana",
+                "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+                "date": "2025-12-24",
+                "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+              },
+              "ref": "2(2), 4(2)(b)(i)–(iii) and Schedule, stablecoin issuance, p. 73",
+              "checked": "2026-12-01"
+            },
+            "/freeze/1": {
+              "source": {
+                "title": "Anti-Money Laundering Act, 2020 (Act 1044)",
+                "issuer": "Parliament of Ghana",
+                "url": "https://osp.gov.gh/media/Resources/AntiMoneyLaunderingACT2020.pdf",
+                "date": "2020-12-29"
+              },
+              "ref": "56(1) and First Schedule (l), virtual asset service providers. Act 1154, 33(1)(a), applies Act 1044.",
+              "checked": "2026-12-01"
+            },
+            "/unfreeze": {
+              "source": {
+                "title": "Anti-Money Laundering Act, 2020 (Act 1044)",
+                "issuer": "Parliament of Ghana",
+                "url": "https://osp.gov.gh/media/Resources/AntiMoneyLaunderingACT2020.pdf",
+                "date": "2020-12-29"
+              },
+              "ref": "56(2)–(3)(b)",
+              "checked": "2026-12-01"
+            },
+            "/unfreeze_hold_authorities/HighCourtDefreeze": {
+              "source": {
+                "title": "Anti-Money Laundering Act, 2020 (Act 1044)",
+                "issuer": "Parliament of Ghana",
+                "url": "https://osp.gov.gh/media/Resources/AntiMoneyLaunderingACT2020.pdf",
+                "date": "2020-12-29"
+              },
+              "ref": "56(1)–(3)(b), confirmation of the chief executive’s freeze",
+              "checked": "2026-12-01"
+            },
+            "/clawback": {
+              "source": {
+                "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+                "issuer": "Parliament of Ghana",
+                "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+                "date": "2025-12-24",
+                "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+              },
+              "ref": "4(3)–(8), in particular 4(7)–(8) on possession and realisation",
+              "checked": "2026-12-01"
+            },
+            "/clawback_requires_hold": {
+              "source": {
+                "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+                "issuer": "Parliament of Ghana",
+                "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+                "date": "2025-12-24",
+                "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+              },
+              "ref": "4(3)–(8), no verified issuer burn prerequisite",
+              "checked": "2026-12-01"
+            }
+          }
+        },
+        "freeze_notice": {
+          "value": null,
+          "source": {
+            "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+            "issuer": "Parliament of Ghana",
+            "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+            "date": "2025-12-24",
+            "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+          },
+          "ref": "4(2)–(8), 22 and 33(1), reviewed for a regulator filing on each freeze",
+          "checked": "2026-12-01",
+          "note": "Await a published recipient and deadline for an operator to report each freeze to a regulator. Act 1044, 56(2) and (4), assigns the FIC chief executive a court application and a direction to notify the affected person. Act 1154, 4(4), imposes a court application after seizure. A sandbox participant reports a material incident to the SEC under guideline 13(3). A case may separately trigger suspicious-transaction reporting or a licence or order-specific duty.",
+          "citations": {}
+        },
+        "unfreeze_notice": {
+          "value": null,
+          "source": {
+            "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+            "issuer": "Parliament of Ghana",
+            "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+            "date": "2025-12-24",
+            "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+          },
+          "ref": "4(2)–(8), 22 and 33(1), reviewed for a regulator filing on each unfreeze",
+          "checked": "2026-12-01",
+          "note": "Await a published recipient and deadline for an operator to report each unfreeze to a regulator. Act 1044, 56(3)(b), permits a High Court release on the FIC application. A sandbox participant reports a material incident to the SEC under guideline 13(3). A case may separately trigger suspicious-transaction reporting or a licence or order-specific duty.",
+          "citations": {}
+        },
+        "clawback_notice": {
+          "value": null,
+          "source": {
+            "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+            "issuer": "Parliament of Ghana",
+            "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+            "date": "2025-12-24",
+            "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+          },
+          "ref": "4(2)–(8), 22 and 33(1), reviewed for a regulator filing on each clawback",
+          "checked": "2026-12-01",
+          "note": "Await a published recipient and deadline for an operator to report each clawback to a regulator. Act 1154, 4(7)–(8), covers confiscation and subsequent handling of assets. A sandbox participant reports a material incident to the SEC under guideline 13(3). A case may separately trigger suspicious-transaction reporting or a licence or order-specific duty.",
+          "citations": {}
+        },
+        "p2p_identity_check": {
+          "value": null,
+          "source": {
+            "title": "Frequently Asked Questions: The Virtual Asset Service Providers Act",
+            "issuer": "Bank of Ghana",
+            "url": "https://www.bog.gov.gh/wp-content/uploads/2026/03/VASP-Act-FAQs.pdf",
+            "date": "2026-02",
+            "note": "Question 13 describes identity verification. It supplies no provider-specific P2P release field list."
+          },
+          "ref": "Question 13 on customer identification. See also Act 1154, 33(1), (3)–(4).",
+          "checked": "2026-12-01",
+          "note": "Customer identification and information accompanying transfers apply. Await a published field list and bank-account match required before a P2P token release. No such list was identified in the Act, FAQ, joint advertising notice or SEC sandbox guidelines.",
+          "citations": {}
+        },
+        "min_reserve_bps": {
+          "value": null,
+          "source": {
+            "title": "Governor’s goodwill message at the Africa Virtual Assets Summit",
+            "issuer": "Bank of Ghana",
+            "date": "2026-11-02",
+            "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/Goodwill-Message-by-Governor-Dr-Johnson-Pandit-Asiama-at-the-Africa-Virtual-Assets-Summit-AVAS-2026-021126-1.pdf",
+            "note": "Printed p. 3 (PDF page 4) describes the Bank’s work on its stablecoin directive."
+          },
+          "ref": "Governor’s remarks, printed p. 3, development of a stablecoin directive. See also Act 1154, 32, 38 and Schedule.",
+          "checked": "2026-12-01",
+          "note": "The Act permits financial and solvency requirements and requires issuance approval. The Bank described a stablecoin directive under development. Await a published binding reserve percentage, its denominator, and its application to the issuer. SEC sandbox Annex A, Addendum 4, asks applicants about asset segregation and financial risks. It supplies no national numerical floor.",
+          "citations": {}
+        }
+      }
+    },
+    {
+      "jurisdiction": "NG",
+      "name": "Nigeria",
+      "checked": "2026-12-01",
+      "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+      "deployed": true,
+      "entries": {
+        "case_authorities": {
+          "value": {
+            "freeze": [
+              "CourtOrder",
+              "RegulatoryDirective",
+              "FiuInstruction",
+              "SanctionsDesignation"
+            ],
+            "unfreeze": [
+              "SanctionsDelisting",
+              "NonDesignationInstruction"
+            ],
+            "clawback": [
+              "CourtOrder",
+              "RegulatoryDirective"
+            ],
+            "unfreeze_hold_authorities": {
+              "SanctionsDelisting": [
+                "SanctionsDesignation"
+              ],
+              "NonDesignationInstruction": [
+                "SanctionsDesignation"
+              ]
+            },
+            "clawback_requires_hold": true
+          },
+          "source": {
+            "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+            "issuer": "Central Bank of Nigeria",
+            "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+            "in_force": "2026-11-05",
+            "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+          },
+          "ref": "37.3(a)–(b), 26.8.1–26.8.5, 26.18.2–26.18.3, 26.19.2, 37.4",
+          "checked": "2026-12-01",
+          "note": "Obtain the lawful instrument and match its subject and scope. FiuInstruction means an instruction from the Nigerian Financial Intelligence Unit. For a sanctions hold, establish designation and the ownership or control nexus under 26.8.2. Release that specific hold on delisting or on competent-authority instruction confirming a mistaken designation. Other lifts require a verified basis. Burning is limited to a frozen or confiscated address. Rulebook requires a recorded valid hold for both, including a separately confiscated address. A board-approved risk-based deny-list policy under 26.19.2 requires issuer-specific evidence and is outside this profile.",
+          "citations": {
+            "/freeze": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "37.3(a)",
+              "checked": "2026-12-01"
+            },
+            "/freeze/3": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.1–26.8.3, specifically 26.8.2(a)",
+              "checked": "2026-12-01"
+            },
+            "/unfreeze": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.5(b)",
+              "checked": "2026-12-01"
+            },
+            "/unfreeze_hold_authorities/SanctionsDelisting": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.1–26.8.2 and 26.8.5(b), delisting",
+              "checked": "2026-12-01"
+            },
+            "/unfreeze_hold_authorities/NonDesignationInstruction": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.1–26.8.2 and 26.8.5(b), competent-authority instruction",
+              "checked": "2026-12-01"
+            },
+            "/clawback": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "37.3(b), 26.18.2",
+              "checked": "2026-12-01"
+            },
+            "/clawback_requires_hold": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "37.3(b), frozen or confiscated address. The implementation supports the frozen-address path.",
+              "checked": "2026-12-01"
+            }
+          }
+        },
+        "freeze_notice": {
+          "value": {
+            "within_hours": 24,
+            "to": [
+              "CBN"
+            ],
+            "to_if_relevant": [
+              "NFIU"
+            ],
+            "by_authority": {
+              "SanctionsDesignation": {
+                "without_delay": true,
+                "to": [
+                  "Nigeria Sanctions Committee",
+                  "NFIU",
+                  "CBN"
+                ],
+                "ref": "26.8.2(c) requires reporting to the Nigeria Sanctions Committee and NFIU without delay. Schedule 7 and 26.18.4 give the CBN 24 hours. The combined draft uses the earlier time."
+              }
+            }
+          },
+          "source": {
+            "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+            "issuer": "Central Bank of Nigeria",
+            "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+            "in_force": "2026-11-05",
+            "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+          },
+          "ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+          "checked": "2026-12-01",
+          "note": "File with the CBN within 24 hours. Include the NFIU when the action relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. For a designation freeze, report the assets, actions and attempted transactions to the Nigeria Sanctions Committee and NFIU without delay and without prior notice. The combined draft lists the CBN at the earlier operational deadline. Its statutory limit remains 24 hours. Section 26.18.4 refers to the minting provision 26.18.1. Schedule 7 expressly lists freeze, block and burn.",
+          "citations": {
+            "/by_authority/SanctionsDesignation": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.2(a)–(c) and Schedule 7, freeze/block/burn row",
+              "checked": "2026-12-01"
+            },
+            "/by_authority/SanctionsDesignation/without_delay": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.2, introductory words and (c)",
+              "checked": "2026-12-01"
+            },
+            "/by_authority/SanctionsDesignation/to/0": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.2(c)",
+              "checked": "2026-12-01"
+            },
+            "/by_authority/SanctionsDesignation/to/1": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "26.8.2(c)",
+              "checked": "2026-12-01"
+            },
+            "/by_authority/SanctionsDesignation/to/2": {
+              "source": {
+                "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+                "issuer": "Central Bank of Nigeria",
+                "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+                "in_force": "2026-11-05",
+                "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+              },
+              "ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+              "checked": "2026-12-01"
+            }
+          }
+        },
+        "unfreeze_notice": {
+          "value": null,
+          "source": {
+            "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+            "issuer": "Central Bank of Nigeria",
+            "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+            "in_force": "2026-11-05",
+            "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+          },
+          "ref": "26.8.2(c), 26.8.5(b), 26.18.4 and Schedule 7, freeze/block/burn row",
+          "checked": "2026-12-01",
+          "note": "A filing recipient and time limit triggered by an unfreeze alone remain unverified. Check the order and applicable case-specific reporting duties. A missing rule calls for human review.",
+          "citations": {}
+        },
+        "clawback_notice": {
+          "value": {
+            "within_hours": 24,
+            "to": [
+              "CBN"
+            ],
+            "to_if_relevant": [
+              "NFIU"
+            ]
+          },
+          "source": {
+            "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+            "issuer": "Central Bank of Nigeria",
+            "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+            "in_force": "2026-11-05",
+            "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+          },
+          "ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+          "checked": "2026-12-01",
+          "note": "A clawback in this profile burns tokens. Report each burn to the CBN within 24 hours. Include the NFIU when the case relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. Schedule 7 expressly names the burn function despite the cross-reference to minting in 26.18.4.",
+          "citations": {}
+        },
+        "p2p_identity_check": {
+          "value": [
+            "account_name",
+            "bvn"
+          ],
+          "source": {
+            "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+            "issuer": "Central Bank of Nigeria",
+            "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+            "in_force": "2026-11-05",
+            "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+          },
+          "ref": "10.3.1–10.3.4, specifically 10.3.3",
+          "checked": "2026-12-01",
+          "note": "For a naira P2P payment, match both the bank account name and Bank Verification Number to the verified customer on whose behalf the provider acts. This applies to the sending or receiving bank account, as applicable, before releasing or crediting the token. The testnet buyer-payment flow covers the sending side. These labels identify off-chain checks. Only the signed match decision reaches the ledger.",
+          "citations": {}
+        },
+        "min_reserve_bps": {
+          "value": 10200,
+          "source": {
+            "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+            "issuer": "Central Bank of Nigeria",
+            "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+            "in_force": "2026-11-05",
+            "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
+          },
+          "ref": "24.2–24.4, 24.52 and Schedule 6, row “Reserve buffer”",
+          "checked": "2026-12-01",
+          "note": "Back all outstanding issuance at par, including redeemed units awaiting extinguishment. Add at least 2% of the par value in circulation and hold eligible reserves before minting. The configured 10,200 basis points apply the buffer conservatively to the contract’s issuance upper bound. A signed snapshot for a mint cannot establish continuous backing or reserve composition.",
+          "citations": {}
+        }
+      }
+    }
+  ],
+  "cases": [],
+  "actions": [
+    {
+      "jurisdiction": "NG",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "id": "0025887966916329472-0000000001",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "GDRURL2TKS4NTPUYEX6SQCX2IKKQG4AJO2JIMAVVSEAPBQLFNDIYTYB5",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "officer": "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH",
+      "reference_hash": null,
+      "hold_case_id": null,
+      "remaining_holds": null,
+      "ledger": 6027512,
+      "at": "2026-12-01T21:40:06.000Z",
+      "tx": "2f9ccea24ed2e2bb6f749aeba9fc4f9b7eaa50d3e841616d14851564568da203"
+    },
+    {
+      "jurisdiction": "NG",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "id": "0025887971211296768-0000000001",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "GDCFCCMI76PM23F3PWZ7FPBY6W2V5AVLPE4VHLWJUOY7KMWXHSMGYKPI",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "officer": "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH",
+      "reference_hash": null,
+      "hold_case_id": null,
+      "remaining_holds": null,
+      "ledger": 6027513,
+      "at": "2026-12-01T21:40:11.000Z",
+      "tx": "7c85b814c8315aa4af8882e40af5072fb0961b9efc4f0fa2c80ccd37a79d0888"
+    },
+    {
+      "jurisdiction": "NG",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "id": "0025887975506239488-0000000001",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "CAAT7OKWH7B3AZWWTIXKHAKHQV7PIQ7MXHZ267DQSKLZPGES77YJWE6E",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "officer": "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH",
+      "reference_hash": null,
+      "hold_case_id": null,
+      "remaining_holds": null,
+      "ledger": 6027514,
+      "at": "2026-12-01T21:40:16.000Z",
+      "tx": "f6f292bc75d129a201b4bf4a7ab723c2bb7c75ffe0f369785d2cee4915138f3b"
+    }
+  ],
+  "notices": [],
+  "trades": [],
+  "reserves": [
+    {
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "jurisdiction": "NG",
+      "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+      "token": "CAUFIDQO65LUQGS3T2XVXLDCKE6M542KB3PL7CAHA2GCXT2X5ZBUVYYY",
+      "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+      "min_reserve_bps": 10200,
+      "custodian_label": "Mock custodian (testnet)",
+      "issued_upper": "10000000",
+      "amount": "10200002",
+      "observed_at": "1796161266",
+      "max_age_secs": "90",
+      "status": "stale",
+      "tx": "fb3a68419726a12b337d682224d2610e50174709e082acdbb616da771010cda5"
+    }
+  ],
+  "events": [
+    {
+      "id": "0025887962621349888-0000000000",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "name": "officer_set",
+      "topics": [
+        "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH"
+      ],
+      "data": {
+        "enabled": true
+      },
+      "ledger": 6027511,
+      "at": "2026-12-01T21:40:01.000Z",
+      "tx": "cadacf2e7ff0a87a994fbafa29a312531e79b140d4d7d529b00d8bac88a8edea"
+    },
+    {
+      "id": "0025887966916329472-0000000001",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "name": "authorized",
+      "topics": [
+        "GDRURL2TKS4NTPUYEX6SQCX2IKKQG4AJO2JIMAVVSEAPBQLFNDIYTYB5"
+      ],
+      "data": {
+        "officer": "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH"
+      },
+      "ledger": 6027512,
+      "at": "2026-12-01T21:40:06.000Z",
+      "tx": "2f9ccea24ed2e2bb6f749aeba9fc4f9b7eaa50d3e841616d14851564568da203"
+    },
+    {
+      "id": "0025887971211296768-0000000001",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "name": "authorized",
+      "topics": [
+        "GDCFCCMI76PM23F3PWZ7FPBY6W2V5AVLPE4VHLWJUOY7KMWXHSMGYKPI"
+      ],
+      "data": {
+        "officer": "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH"
+      },
+      "ledger": 6027513,
+      "at": "2026-12-01T21:40:11.000Z",
+      "tx": "7c85b814c8315aa4af8882e40af5072fb0961b9efc4f0fa2c80ccd37a79d0888"
+    },
+    {
+      "id": "0025887975506239488-0000000001",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CD5UTOWAAY4BGPHSO53OIUM4DCNKAWJNBTOYB4K3JZRPJAGL5NO3MY3S",
+      "name": "authorized",
+      "topics": [
+        "CAAT7OKWH7B3AZWWTIXKHAKHQV7PIQ7MXHZ267DQSKLZPGES77YJWE6E"
+      ],
+      "data": {
+        "officer": "GDKUC3N6A7WUFBRTYQGO3TWJVJ3EGAPEQ6I2CXOP44OLB5PNY3MYBFGH"
+      },
+      "ledger": 6027514,
+      "at": "2026-12-01T21:40:16.000Z",
+      "tx": "f6f292bc75d129a201b4bf4a7ab723c2bb7c75ffe0f369785d2cee4915138f3b"
+    },
+    {
+      "id": "0025887996981096448-0000000000",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+      "name": "reserves_attested",
+      "topics": [
+        1
+      ],
+      "data": {
+        "amount": "10200002",
+        "observed_at": "1796161231"
+      },
+      "ledger": 6027519,
+      "at": "2026-12-01T21:40:41.000Z",
+      "tx": "52d633f1de8f06fa88aaf8179b9ed8d4cd8efbc37cf6dd3f556fdcd07c086db2"
+    },
+    {
+      "id": "0025888001276035072-0000000001",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+      "name": "minted",
+      "topics": [
+        "GDRURL2TKS4NTPUYEX6SQCX2IKKQG4AJO2JIMAVVSEAPBQLFNDIYTYB5"
+      ],
+      "data": {
+        "amount": "10000000",
+        "issued_upper": "10000000",
+        "observed_at": "1796161231"
+      },
+      "ledger": 6027520,
+      "at": "2026-12-01T21:40:46.000Z",
+      "tx": "f19aaf447e5210bb9f71a9e096d9acf5218ee9c2fa46c914f4547025953d28ec"
+    },
+    {
+      "id": "0025888014160932864-0000000000",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+      "name": "reserves_attested",
+      "topics": [
+        1
+      ],
+      "data": {
+        "amount": "10200001",
+        "observed_at": "1796161246"
+      },
+      "ledger": 6027523,
+      "at": "2026-12-01T21:41:01.000Z",
+      "tx": "f78d32425c09c37529f33ccf959e7bf391603e6588131ec362ed00467cae5a99"
+    },
+    {
+      "id": "0025888027045814272-0000000000",
+      "network_epoch": "61af19934ad25306245d28fa993d3fa5fbe8264fb826f5160c16391672f90ae3",
+      "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+      "name": "reserves_attested",
+      "topics": [
+        1
+      ],
+      "data": {
+        "amount": "10200002",
+        "observed_at": "1796161266"
+      },
+      "ledger": 6027526,
+      "at": "2026-12-01T21:41:16.000Z",
+      "tx": "fb3a68419726a12b337d682224d2610e50174709e082acdbb616da771010cda5"
+    }
+  ]
+}

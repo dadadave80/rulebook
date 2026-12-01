@@ -57,7 +57,7 @@ jobs:
       - run: npm ci
       - run: for file in src/*.ts; do node --check "$file"; done
       - run: npm test
-      - run: node --test ../../contracts/p2p_escrow/mock-signer.test.mjs
+      - run: node --test ../../contracts/{p2p_escrow/mock-signer,reserve_guard/mock-custodian}.test.mjs
 
   dashboard:
     runs-on: ubuntu-24.04

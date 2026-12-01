@@ -1,0 +1,197 @@
+{
+  "run": "ef44823e4c9b314e97f2",
+  "network": "testnet",
+  "transactions": {
+    "Create isolated accounts": {
+      "status": "SUCCESS",
+      "ledger": 6027500,
+      "tx": "28b04b3be473b155fcdef1e525b413069190b154082d20723f65834735504c02",
+      "url": "https://stellar.expert/explorer/testnet/tx/28b04b3be473b155fcdef1e525b413069190b154082d20723f65834735504c02"
+    },
+    "Enable issuer controls and two independent 2-of-3 accounts": {
+      "status": "SUCCESS",
+      "ledger": 6027501,
+      "tx": "d6da0ed9eabfeaf1a135c8b9f6c1172fb4cd5229e90f7d8f625280f29861041e",
+      "url": "https://stellar.expert/explorer/testnet/tx/d6da0ed9eabfeaf1a135c8b9f6c1172fb4cd5229e90f7d8f625280f29861041e"
+    },
+    "Upload case_freeze": {
+      "status": "SUCCESS",
+      "ledger": 6027502,
+      "tx": "e177aa2ceb88284ea6459d4df6070e22ad163af194fdd42b60fb00520aefb5cb",
+      "url": "https://stellar.expert/explorer/testnet/tx/e177aa2ceb88284ea6459d4df6070e22ad163af194fdd42b60fb00520aefb5cb"
+    },
+    "Upload p2p_escrow": {
+      "status": "SUCCESS",
+      "ledger": 6027503,
+      "tx": "9ea7a1e8597773287c6a9627afe6c876b05faec9ae23286052d2ecf84358b04d",
+      "url": "https://stellar.expert/explorer/testnet/tx/9ea7a1e8597773287c6a9627afe6c876b05faec9ae23286052d2ecf84358b04d"
+    },
+    "Upload reserve_guard": {
+      "status": "SUCCESS",
+      "ledger": 6027504,
+      "tx": "5233205d71a96dda30c51c5eb1bb0d0746a313972239dc1e8b1ecab282349cae",
+      "url": "https://stellar.expert/explorer/testnet/tx/5233205d71a96dda30c51c5eb1bb0d0746a313972239dc1e8b1ecab282349cae"
+    },
+    "NG Create eligible trustlines": {
+      "status": "SUCCESS",
+      "ledger": 6027505,
+      "tx": "104d73999ee6b3e0242650df16956c4642a711b2fc6aebd4479a59b921621dfa",
+      "url": "https://stellar.expert/explorer/testnet/tx/104d73999ee6b3e0242650df16956c4642a711b2fc6aebd4479a59b921621dfa"
+    },
+    "NG Deploy Stellar Asset Contract": {
+      "status": "SUCCESS",
+      "ledger": 6027506,
+      "tx": "5e7991d406a28caaa6d19885e780f2b80cf4e1bad03ac0b44ad90323697cc089",
+      "url": "https://stellar.expert/explorer/testnet/tx/5e7991d406a28caaa6d19885e780f2b80cf4e1bad03ac0b44ad90323697cc089"
+    },
+    "NG Deploy case controls": {
+      "status": "SUCCESS",
+      "ledger": 6027507,
+      "tx": "fbcc3791b4cf65cd4033a40a6963cef29204679160fad4bf82b20f5ed9567ebb",
+      "url": "https://stellar.expert/explorer/testnet/tx/fbcc3791b4cf65cd4033a40a6963cef29204679160fad4bf82b20f5ed9567ebb"
+    },
+    "NG Deploy escrow": {
+      "status": "SUCCESS",
+      "ledger": 6027508,
+      "tx": "1750cc1061a25a65e5647ceb3ed6ec9d05a5c273b7593a555e9db3892263b3ab",
+      "url": "https://stellar.expert/explorer/testnet/tx/1750cc1061a25a65e5647ceb3ed6ec9d05a5c273b7593a555e9db3892263b3ab"
+    },
+    "NG Deploy active reserve guard": {
+      "status": "SUCCESS",
+      "ledger": 6027509,
+      "tx": "aadaa29ee4a49538b369f9b1cf597522284570595ff3dbb64be6300a268a2a91",
+      "url": "https://stellar.expert/explorer/testnet/tx/aadaa29ee4a49538b369f9b1cf597522284570595ff3dbb64be6300a268a2a91"
+    },
+    "NG Hand SAC administration to case controls": {
+      "status": "SUCCESS",
+      "ledger": 6027510,
+      "tx": "7d9f9c613a54230da5ad4d0bc873c3f8e5f8bb92d546915179e32b0e36ed5964",
+      "url": "https://stellar.expert/explorer/testnet/tx/7d9f9c613a54230da5ad4d0bc873c3f8e5f8bb92d546915179e32b0e36ed5964"
+    },
+    "NG Authorize officer": {
+      "status": "SUCCESS",
+      "ledger": 6027511,
+      "tx": "cadacf2e7ff0a87a994fbafa29a312531e79b140d4d7d529b00d8bac88a8edea",
+      "url": "https://stellar.expert/explorer/testnet/tx/cadacf2e7ff0a87a994fbafa29a312531e79b140d4d7d529b00d8bac88a8edea"
+    },
+    "NG Onboard buyer": {
+      "status": "SUCCESS",
+      "ledger": 6027512,
+      "tx": "2f9ccea24ed2e2bb6f749aeba9fc4f9b7eaa50d3e841616d14851564568da203",
+      "url": "https://stellar.expert/explorer/testnet/tx/2f9ccea24ed2e2bb6f749aeba9fc4f9b7eaa50d3e841616d14851564568da203"
+    },
+    "NG Onboard seller": {
+      "status": "SUCCESS",
+      "ledger": 6027513,
+      "tx": "7c85b814c8315aa4af8882e40af5072fb0961b9efc4f0fa2c80ccd37a79d0888",
+      "url": "https://stellar.expert/explorer/testnet/tx/7c85b814c8315aa4af8882e40af5072fb0961b9efc4f0fa2c80ccd37a79d0888"
+    },
+    "NG Onboard escrow": {
+      "status": "SUCCESS",
+      "ledger": 6027514,
+      "tx": "f6f292bc75d129a201b4bf4a7ab723c2bb7c75ffe0f369785d2cee4915138f3b",
+      "url": "https://stellar.expert/explorer/testnet/tx/f6f292bc75d129a201b4bf4a7ab723c2bb7c75ffe0f369785d2cee4915138f3b"
+    },
+    "NG Lock zero-supply issuer": {
+      "status": "SUCCESS",
+      "ledger": 6027516,
+      "tx": "f3fc943e734d34ff1c9744c7a0e908dedf88e1b81dbf4b0c904e1dbe3ebe6ed4",
+      "url": "https://stellar.expert/explorer/testnet/tx/f3fc943e734d34ff1c9744c7a0e908dedf88e1b81dbf4b0c904e1dbe3ebe6ed4"
+    },
+    "Fresh mock reserve report": {
+      "status": "SUCCESS",
+      "ledger": 6027519,
+      "tx": "52d633f1de8f06fa88aaf8179b9ed8d4cd8efbc37cf6dd3f556fdcd07c086db2",
+      "url": "https://stellar.expert/explorer/testnet/tx/52d633f1de8f06fa88aaf8179b9ed8d4cd8efbc37cf6dd3f556fdcd07c086db2"
+    },
+    "Covered mint": {
+      "status": "SUCCESS",
+      "ledger": 6027520,
+      "tx": "f19aaf447e5210bb9f71a9e096d9acf5218ee9c2fa46c914f4547025953d28ec",
+      "url": "https://stellar.expert/explorer/testnet/tx/f19aaf447e5210bb9f71a9e096d9acf5218ee9c2fa46c914f4547025953d28ec"
+    },
+    "Mock report one base unit below the next mint floor": {
+      "status": "SUCCESS",
+      "ledger": 6027523,
+      "tx": "f78d32425c09c37529f33ccf959e7bf391603e6588131ec362ed00467cae5a99",
+      "url": "https://stellar.expert/explorer/testnet/tx/f78d32425c09c37529f33ccf959e7bf391603e6588131ec362ed00467cae5a99"
+    },
+    "InsufficientReserves": {
+      "status": "FAILED",
+      "ledger": 6027524,
+      "tx": "0f9be1d4d051fae47f1248a7c5cac967211f8b27957c15d307f62a095918dd7d",
+      "url": "https://stellar.expert/explorer/testnet/tx/0f9be1d4d051fae47f1248a7c5cac967211f8b27957c15d307f62a095918dd7d"
+    },
+    "Renew covered mock report": {
+      "status": "SUCCESS",
+      "ledger": 6027526,
+      "tx": "fb3a68419726a12b337d682224d2610e50174709e082acdbb616da771010cda5",
+      "url": "https://stellar.expert/explorer/testnet/tx/fb3a68419726a12b337d682224d2610e50174709e082acdbb616da771010cda5"
+    },
+    "StaleReport": {
+      "status": "FAILED",
+      "ledger": 6027544,
+      "tx": "038af9d834ab8bad1b93061e30e77160b021e3f34feade2e8fda974f47eecffb",
+      "url": "https://stellar.expert/explorer/testnet/tx/038af9d834ab8bad1b93061e30e77160b021e3f34feade2e8fda974f47eecffb"
+    }
+  },
+  "results": {
+    "covered": {
+      "tx": "f19aaf447e5210bb9f71a9e096d9acf5218ee9c2fa46c914f4547025953d28ec",
+      "ledger": 6027520,
+      "mint_amount": "10000000",
+      "reserves": "10200002",
+      "issued_upper": "10000000",
+      "holder_balance": "10000000",
+      "recipient": "GDRURL2TKS4NTPUYEX6SQCX2IKKQG4AJO2JIMAVVSEAPBQLFNDIYTYB5",
+      "guard_event_xdr": "AAAAAAAAAAHhDmEqaiz0F6nmJGJP+XZqVjIp1QUgwHgBxnUevecEGwAAAAEAAAAAAAAAAgAAAA8AAAAGbWludGVkAAAAAAASAAAAAAAAAADjSK9TVLjZvpgl/SgK+kKVA3AJdpKGArWRAPDBZWjRiQAAABEAAAABAAAAAwAAAA8AAAAGYW1vdW50AAAAAAAKAAAAAAAAAAAAAAAAAJiWgAAAAA8AAAAMaXNzdWVkX3VwcGVyAAAACgAAAAAAAAAAAAAAAACYloAAAAAPAAAAC29ic2VydmVkX2F0AAAAAAUAAAAAaw8+zw==",
+      "sac_event_xdr": "AAAAAAAAAAEoVA4O91dIGluer1usYlE8zvNKDt6/iAcGjCvPV+5DSgAAAAEAAAAAAAAAAwAAAA8AAAAEbWludAAAABIAAAAAAAAAAONIr1NUuNm+mCX9KAr6QpUDcAl2koYCtZEA8MFlaNGJAAAADgAAAD5SQlJTVjpHQUpKRUZYQ1ZWWFJWNEFSMjYyS0FXQlFUNTNWNVJVRkczWDZTVEpRUFdKRFBZTkJOQkFVQ0tJQQAAAAAACgAAAAAAAAAAAAAAAACYloA="
+    },
+    "InsufficientReserves": {
+      "tx": "0f9be1d4d051fae47f1248a7c5cac967211f8b27957c15d307f62a095918dd7d",
+      "ledger": 6027524,
+      "closed_at": "1796161266",
+      "mint_amount": "1",
+      "post_mint_if_allowed": "10000001",
+      "required_reserves": "10200002",
+      "observed_at": "1796161246",
+      "age_secs": "20",
+      "reserves": "10200001",
+      "max_age_secs": "90",
+      "inclusion_result": "invokeHostFunctionTrapped",
+      "result_xdr": "AAAAAAAAGrv/////AAAAAQAAAAAAAAAY/////gAAAAA=",
+      "simulated_contract_error": 7,
+      "simulation_ledger": 6027523,
+      "issued_upper": "10000000",
+      "holder_balance": "10000000",
+      "inclusion_diagnostic": {
+        "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+        "code": 7,
+        "diagnostic_xdr": "AAAAAAAAAAAAAAAB4Q5hKmos9Bep5iRiT/l2alYyKdUFIMB4AcZ1Hr3nBBsAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAHAAAADgAAADZlc2NhbGF0aW5nIE9rKFNjRXJyb3JUeXBlOjpDb250cmFjdCkgZnJhbWUtZXhpdCB0byBFcnIAAA=="
+      }
+    },
+    "StaleReport": {
+      "tx": "038af9d834ab8bad1b93061e30e77160b021e3f34feade2e8fda974f47eecffb",
+      "ledger": 6027544,
+      "closed_at": "1796161366",
+      "mint_amount": "1",
+      "post_mint_if_allowed": "10000001",
+      "required_reserves": "10200002",
+      "observed_at": "1796161266",
+      "age_secs": "100",
+      "reserves": "10200002",
+      "max_age_secs": "90",
+      "inclusion_result": "invokeHostFunctionTrapped",
+      "result_xdr": "AAAAAAAAGrv/////AAAAAQAAAAAAAAAY/////gAAAAA=",
+      "simulated_contract_error": 6,
+      "simulation_ledger": 6027543,
+      "issued_upper": "10000000",
+      "holder_balance": "10000000",
+      "inclusion_diagnostic": {
+        "contract": "CDQQ4YJKNIWPIF5J4YSGET7ZOZVFMMRJ2UCSBQDYAHDHKHV544CBWJV5",
+        "code": 6,
+        "diagnostic_xdr": "AAAAAAAAAAAAAAAB4Q5hKmos9Bep5iRiT/l2alYyKdUFIMB4AcZ1Hr3nBBsAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAGAAAADgAAADZlc2NhbGF0aW5nIE9rKFNjRXJyb3JUeXBlOjpDb250cmFjdCkgZnJhbWUtZXhpdCB0byBFcnIAAA=="
+      }
+    }
+  }
+}

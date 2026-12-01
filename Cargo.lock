@@ -1346,6 +1346,10 @@ dependencies = [
 name = "reserve-guard"
 version = "0.0.0"
 dependencies = [
+ "case-freeze",
+ "ed25519-dalek",
+ "rand",
+ "serde_json",
  "soroban-sdk",
 ]
 
