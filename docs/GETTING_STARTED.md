@@ -11,12 +11,19 @@ From an empty working directory, clone the version you want to exercise. The opt
 ```sh
 git clone "${RULEBOOK_REPOSITORY:-https://github.com/dadadave80/rulebook.git}" rulebook
 cd rulebook
-rustup toolchain install 1.100.0 --profile minimal --target wasm32v1-none
-rustup override set 1.100.0
+rustc --version
+rustup target list --installed
 stellar --version
 node --version
 npm --version
 make --version
+```
+
+Check that the active compiler reports 1.100.0 and the target list includes `wasm32v1-none`. To install that toolchain for this checkout if either is missing, use the following commands.
+
+```sh
+rustup toolchain install 1.100.0 --profile minimal --target wasm32v1-none
+rustup override set 1.100.0
 ```
 
 ## Run a fresh testnet demo
