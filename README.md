@@ -6,7 +6,7 @@ Rulebook lets a fintech officer freeze a Stellar wallet under a recorded order a
 
 > **Testnet only.** These are technical controls. They do not constitute legal advice or make an operator compliant. Test orders and the identity provider are mocks. A human decides whether an order applies, submits any required filing and records its receipt.
 
-[Run the demo](docs/GETTING_STARTED.md) · [Integrate Rulebook in an afternoon](docs/INTEGRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Contract specification](docs/SPEC.md)
+[Run the demo](docs/GETTING_STARTED.md) · [Integrate Rulebook in an afternoon](docs/INTEGRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Contract specification](docs/SPEC.md) · [Threat model](docs/THREAT_MODEL.md)
 
 ## What works on testnet
 
