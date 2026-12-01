@@ -73,6 +73,9 @@ export async function getFeed(): Promise<Feed> {
         watcher?.complete === false || watcher?.gaps?.length
           ? "Incomplete history · coverage gaps"
           : null,
+        !replay && typeof watcher?.complete !== "boolean"
+          ? "Watcher coverage unverified"
+          : null,
         stale ? "Watcher stale · last available snapshot" : null,
       ].filter(Boolean);
       const problem = issues.join(" / ") || null;

@@ -92,8 +92,8 @@ async function scan(store: Store, chain: Chain, s: Stream) {
   }
 }
 
-export async function tick(store: Store, chain: Chain, config: Config, paths: Paths) {
-  requireFact((await chain.network()) === Networks.TESTNET, "unexpected network at RPC");
+export async function tick(store: Store, chain: Chain, config: Config, paths: Paths, local = false) {
+  requireFact((await chain.network()) === (local ? Networks.STANDALONE : Networks.TESTNET), "unexpected network at RPC");
   // Legacy manifests predate the explicit reset identifier.
   for (const d of config.deployments) {
     if (d.network_epoch || d.abi_version === 2) continue;
@@ -118,7 +118,7 @@ export async function tick(store: Store, chain: Chain, config: Config, paths: Pa
     }
   }
   if (error) throw error;
-  return store.feed(paths.feed, paths.submissions, "healthy");
+  return store.feed(paths.feed, paths.submissions, "healthy", local ? "local" : "testnet");
 }
 
 export function reportFailure(store: Store, e: unknown, paths: Paths) {
