@@ -4,6 +4,8 @@ Run `npm ci`, then `npm run dev` from `apps/dashboard`. The reporting workspace 
 
 Set `RULEBOOK_FEED` to select a specific local projection. A missing or malformed configured file produces a visible error. Set `RULEBOOK_REPLAY=1` to view a recorded file at its original clock. Live feeds refresh every 30 seconds. The default freshness limit is 900 seconds. Override it with `RULEBOOK_STALE_SECONDS` to match the watcher's operating interval. The interface retains readable history when coverage is incomplete or stale and prints the coverage warning on exports.
 
+Set `RULEBOOK_PUBLIC_ORIGIN` before building for another host so social preview links use its public origin.
+
 ## Filing records
 
 Choose the period, UTC date range and action under **Filing register**. Register CSV and PDF carry the same action filters. **Export notice** produces the selected notice, including its independent filing status and receipt. The document includes the ledger receipt, authority, policy source and known order commitment. Historical data can contain unavailable fields. Replay exports are identified in the file. Generated PDF links open source documents and Stellar Explorer.
