@@ -27,7 +27,12 @@
         "type": ["object", "null"], "additionalProperties": false, "required": ["freeze", "clawback"],
         "properties": {
           "freeze": { "$ref": "#/$defs/authorities" }, "unfreeze": { "$ref": "#/$defs/authorities" },
-          "clawback": { "$ref": "#/$defs/authorities" }
+          "clawback": { "$ref": "#/$defs/authorities" },
+          "unfreeze_hold_authorities": {
+            "type": ["object", "null"], "propertyNames": { "$ref": "#/$defs/authority" },
+            "additionalProperties": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/authority" } }
+          },
+          "clawback_requires_hold": { "type": ["boolean", "null"] }
         }
       } }
     },
@@ -50,7 +55,7 @@
     "patternProperties": {
       "^(case_authorities|freeze_notice|unfreeze_notice|clawback_notice|p2p_identity_check|min_reserve_bps)$": { "required": ["checked", "ref"] }
     },
-    "properties": { "case_authorities": { "properties": { "value": { "required": ["unfreeze"] } } } }
+    "properties": { "case_authorities": { "properties": { "value": { "required": ["unfreeze", "unfreeze_hold_authorities", "clawback_requires_hold"] } } } }
   },
   "$defs": {
     "text": { "type": "string", "pattern": "\\S" },
