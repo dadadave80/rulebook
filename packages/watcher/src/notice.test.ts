@@ -5,7 +5,7 @@ import { draft } from "./notice.ts";
 import type { Action, RuleSet } from "./notice.ts";
 
 const dir = new URL("../../../rules/", import.meta.url);
-const rules: RuleSet[] = readdirSync(dir).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+const rules: RuleSet[] = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
 const withValue = rules.find((r) => r.freeze_notice.value !== null)!;
 const pending = rules.find((r) => r.freeze_notice.value === null)!;
 

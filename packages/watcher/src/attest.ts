@@ -1,7 +1,8 @@
 // Mock attester for p2p_escrow. Testnet demo only: the identity checks are mocked as passed.
-// Usage: stellar keys secret rb-attester | node src/attest.ts --rules rules/<cc>.json \
+// Usage: stellar keys secret rb-attester | node src/attest.ts --rules rules/archive/<sha256>.json \
 //   --contract C... --trade N --buyer G... --expiry N --expected <release_message hex> [--network-id <64 hex>]
 import { readFileSync } from "node:fs";
+import { archivedV1Policy } from "../../../scripts/v1-policy.mjs";
 import { parseArgs } from "node:util";
 import { Address, Keypair, Networks, hash, nativeToScVal, xdr } from "@stellar/stellar-sdk";
 
@@ -31,7 +32,13 @@ if (import.meta.main) {
       "network-id": { type: "string" },
     },
   });
-  const rules = JSON.parse(readFileSync(a.rules!, "utf8"));
+  let rules;
+  try {
+    rules = archivedV1Policy(a.rules!).policy;
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : "Cannot read archived build-week policy");
+    process.exit(1);
+  }
   const check = rules.p2p_identity_check;
   if (check.value === null) {
     console.error(`${rules.jurisdiction}: no identity check defined. ${check.note}`);

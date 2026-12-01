@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from jsonpointer import resolve_pointer
+from jsonpointer import JsonPointerException, resolve_pointer
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,6 +17,19 @@ LEGACY = {
     "3ab06defef7ae811a237787e9ae547210cd506257e773b7f9cc09c7384db4ca6",
     "f4f150b34db29c9ae6d17a743245da20e89ff648243acb4ed7b1577322401210",
 }
+
+
+def validate_citations(policy):
+    for name in RULES:
+        if name not in policy:  # Legacy files predate per-action notices.
+            continue
+        rule = policy[name]
+        if rule["source"] not in policy["sources"]:
+            raise ValueError(f"{name} cites an unknown source: {rule['source']}")
+        for pointer, citation in rule.get("citations", {}).items():
+            resolve_pointer(rule["value"], pointer)
+            if citation["source"] not in policy["sources"]:
+                raise ValueError(f"{name}{pointer} cites an unknown source: {citation['source']}")
 
 
 class RuleFiles(unittest.TestCase):
@@ -44,14 +57,51 @@ class RuleFiles(unittest.TestCase):
                 VALIDATOR.validate(policy)
                 if "schema_version" not in policy:
                     self.assertIn(hashlib.sha256(raw).hexdigest(), LEGACY, "new or edited policies require schema_version 2")
+                digest = hashlib.sha256(raw).hexdigest()
+                snapshot = ROOT / "rules" / "archive" / (digest + ".json")
+                self.assertEqual(raw, snapshot.read_bytes(), "current policy must have an immutable snapshot")
                 self.assertEqual(path.stem, policy["jurisdiction"].lower())
-                for key in RULES:
-                    if key in policy:
-                        entry = policy[key]
-                        self.assertIn(entry["source"], policy["sources"])
-                        for pointer, citation in entry.get("citations", {}).items():
-                            resolve_pointer(entry["value"], pointer)
-                            self.assertIn(citation["source"], policy["sources"])
+                validate_citations(policy)
+
+    def test_published_policy_requires_full_citations(self):
+        for path in sorted((ROOT / "rules").glob("*.json")):
+            policy = json.loads(path.read_text())
+            for name in RULES:
+                envelope = policy[name]
+                for field in ("source", "ref", "checked"):
+                    with self.subTest(file=path.name, rule=name, missing=field):
+                        partial = {key: value for key, value in envelope.items() if key != field}
+                        self.assertFalse(VALIDATOR.is_valid({**policy, name: partial}))
+                for pointer, citation in envelope.get("citations", {}).items():
+                    for field in ("source", "ref", "checked"):
+                        with self.subTest(file=path.name, rule=name, pointer=pointer, missing=field):
+                            incomplete = {key: value for key, value in citation.items() if key != field}
+                            overrides = {**envelope["citations"], pointer: incomplete}
+                            self.assertFalse(VALIDATOR.is_valid({**policy, name: {**envelope, "citations": overrides}}))
+
+    def test_citation_must_resolve(self):
+        rule = {"source": "bulletin", "value": ["mock"]}
+        policy = {"sources": {"bulletin": {}}, "p2p_identity_check": rule}
+        rule["citations"] = {"/0": {"source": "missing"}}
+        with self.assertRaises(ValueError):
+            validate_citations(policy)
+        rule["citations"] = {"/1": {"source": "bulletin"}}
+        with self.assertRaises(JsonPointerException):
+            validate_citations(policy)
+
+    def test_archived_policies_match_their_digest(self):
+        archive = ROOT / "rules" / "archive"
+        paths = sorted(archive.glob("*.json"))
+        self.assertTrue(LEGACY.issubset({path.stem for path in paths}), "missing build-week policy")
+        for path in paths:
+            with self.subTest(file=path.name):
+                raw = path.read_bytes()
+                self.assertEqual(path.stem, hashlib.sha256(raw).hexdigest())
+                policy = json.loads(raw)
+                VALIDATOR.validate(policy)
+                validate_citations(policy)
+                if "schema_version" not in policy:
+                    self.assertIn(path.stem, LEGACY)
 
 
 if __name__ == "__main__":
