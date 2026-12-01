@@ -94,7 +94,7 @@ export class Stellar implements Chain {
         "creation receipt mismatch",
       );
       firstCreation = Math.min(firstCreation, receipt.ledger);
-      const tx = TransactionBuilder.fromXDR(receipt.envelopeXdr.toXDR("base64"), Networks.TESTNET);
+      const tx = TransactionBuilder.fromXDR(receipt.envelopeXdr.toXDR("base64"), d.network_passphrase ?? Networks.TESTNET);
       requireFact(Buffer.from(tx.hash()).toString("hex") === hash, "creation transaction hash mismatch");
       const inner = "innerTransaction" in tx ? tx.innerTransaction : tx;
       const op = inner.operations[0];
@@ -117,7 +117,7 @@ export class Stellar implements Chain {
       requireFact(isDeepStrictEqual(values, args), "creation arguments mismatch");
       const sim = new TransactionBuilder(new Account(String(args.admin), "0"), {
         fee: "100",
-        networkPassphrase: Networks.TESTNET,
+        networkPassphrase: d.network_passphrase ?? Networks.TESTNET,
       })
         .addOperation(new Contract(id).call("policy_hash"))
         .setTimeout(30)
