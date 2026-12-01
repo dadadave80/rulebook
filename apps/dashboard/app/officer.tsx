@@ -97,8 +97,9 @@ export default function Officer({
             : (allowed[0] ?? ""),
         }),
       });
-      const result = await r.json();
-      if (!r.ok) throw new Error(result.error);
+      const result = await r.json().catch(() => ({}));
+      if (!r.ok)
+        throw new Error(result.error || "Could not prepare the transaction.");
       setPrepared(result);
     });
   const sign = () =>
@@ -137,11 +138,13 @@ export default function Officer({
         throw new Error(
           "The signed envelope differs from the prepared action.",
         );
-      if (tx.signatures.length < 2)
+      if (new Set(tx.signatures.map((s) => JSON.stringify(s.hint))).size < 2)
         throw new Error(
           "Collect two distinct officer signatures before submitting.",
         );
       const server = new rpc.Server(prepared.rpcUrl);
+      if ((await server.getNetwork()).passphrase !== Networks.TESTNET)
+        throw new Error("The RPC endpoint is not Stellar testnet. Nothing was sent.");
       const r = await server.sendTransaction(tx);
       if (r.status !== "PENDING" && r.status !== "DUPLICATE")
         throw new Error(
@@ -334,9 +337,16 @@ export default function Officer({
               onChange={(e) => setSigned(e.target.value)}
             />
           </label>
+          {!wallet && (
+            <p className="card-intro">
+              Connect Freighter to add a wallet signature, or paste an
+              envelope signed elsewhere.
+            </p>
+          )}
           <div className="actions">
             {wallet && (
               <button
+                type="button"
                 className="control"
                 disabled={pending || confirmed}
                 onClick={sign}
@@ -345,6 +355,7 @@ export default function Officer({
               </button>
             )}
             <button
+              type="button"
               className="control dark"
               disabled={!signed.trim() || pending || confirmed}
               onClick={submit}

@@ -198,6 +198,7 @@ function History({
       case_id: String(e.topics?.[0] ?? "Unavailable"),
       officer: e.data?.officer,
       account: null,
+      jurisdiction: f.cases.find((c) => c.contract === e.contract)?.jurisdiction,
     }));
   const actions = [...f.actions, ...lifecycle]
     .filter((a) => matches(a.at))
@@ -229,9 +230,10 @@ function History({
                     <td>
                       <b>{label(a.kind)}</b>
                       <small>
-                        {a.case_id
+                        {(a.case_id
                           ? "Case " + a.case_id
-                          : "Account administration"}
+                          : "Account administration") +
+                          (a.jurisdiction ? " · " + a.jurisdiction : "")}
                       </small>
                     </td>
                     <td>{time(a.at, true)}</td>
@@ -282,7 +284,9 @@ function History({
                   >
                     <td>
                       <b>{label(t.status)}</b>
-                      <small>Trade {t.trade_id}</small>
+                      <small>
+                        Trade {t.trade_id} · {t.jurisdiction}
+                      </small>
                     </td>
                     <td>{time(t.updated_at, true)}</td>
                     <td>{t.amount}</td>
@@ -549,7 +553,7 @@ export default function Workspace({
                   </p>
                   <div className="plate-foot">
                     <span>
-                      {label(next.action)} · Case {next.case_id}
+                      {label(next.action)} · Case {next.case_id} · {next.jurisdiction}
                     </span>
                     <a
                       href="#detail"
@@ -612,7 +616,7 @@ export default function Workspace({
                   <h2>Notice queue</h2>
                   <div className="micro">Earliest deadline first</div>
                 </div>
-                <div className="tabset" aria-label="Filter notices">
+                <div className="tabset" role="group" aria-label="Filter notices">
                   {["", ...actions].map((a) => (
                     <button
                       key={a}
@@ -656,6 +660,8 @@ export default function Workspace({
                               label(n.action) +
                               " case " +
                               n.case_id +
+                              " " +
+                              n.jurisdiction +
                               " event " +
                               n.id
                             }
@@ -663,7 +669,9 @@ export default function Workspace({
                           >
                             {label(n.action)}
                           </button>
-                          <small>{n.case_id}</small>
+                          <small>
+                            Case {n.case_id ?? "unavailable"} · {n.jurisdiction}
+                          </small>
                         </td>
                         <td>
                           {n.deadline ? time(n.deadline, true) : "Unspecified"}

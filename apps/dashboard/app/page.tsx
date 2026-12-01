@@ -21,6 +21,7 @@ export default function Page() {
           </Link>
           <nav aria-label="Main navigation">
             <Link href="/workspace">Workspace</Link>
+            <Link href="/pitch">Pitch</Link>
             <a href="https://github.com/dadadave80/rulebook">GitHub ↗</a>
             <WalletButton />
           </nav>
@@ -50,6 +51,7 @@ export default function Page() {
           <div className="landing-links">
             <Link href="/workspace#cases"><strong>Wallet holds <span aria-hidden="true">↗</span></strong><span>Follow a freeze from the original order to its release.</span></Link>
             <Link href="/workspace#trades"><strong>Escrow settlements <span aria-hidden="true">↗</span></strong><span>Inspect a matched payment and a timed refund.</span></Link>
+            <Link href="/pitch"><strong>Pitch <span aria-hidden="true">↗</span></strong><span>Read the Rulebook story and what the testnet demo shows.</span></Link>
             <a href="https://github.com/dadadave80/rulebook/tree/main/contracts/reserve_guard#readme"><strong>Reserve coverage <span aria-hidden="true">↗</span></strong><span>Review a reserve-backed mint and two rejected requests.</span></a>
           </div>
         </section>

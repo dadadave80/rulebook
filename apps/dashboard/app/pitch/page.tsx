@@ -151,51 +151,53 @@ function Slide({
 export default function Pitch() {
   return (
     <div className="landing pitch">
-      <div className="slide cover">
-        <header className="landing-header">
-          <div className="landing-width">
-            <Link className="brand" href="/" aria-label="Rulebook home">
-              <span className="logo" aria-hidden="true" /> Rulebook
-            </Link>
-            <nav aria-label="Main navigation">
-              <Link href="/workspace">Workspace</Link>
-              <a href={repo}>GitHub ↗</a>
-            </nav>
+      <header className="landing-header">
+        <div className="landing-width">
+          <Link className="brand" href="/" aria-label="Rulebook home">
+            <span className="logo" aria-hidden="true" /> Rulebook
+          </Link>
+          <nav aria-label="Main navigation">
+            <Link href="/workspace">Workspace</Link>
+            <a href={repo}>GitHub ↗</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main">
+      <section
+        className="slide cover landing-hero"
+        aria-labelledby="pitch-title"
+      >
+        <div className="landing-width">
+          <div className="landing-intro">
+            <p className="landing-network">Stellar Buildathon 2026 · Pitch</p>
+            <h1 id="pitch-title">
+              Regulatory controls
+              <br />
+              <em>for digital assets.</em>
+            </h1>
+            <p className="landing-lede">
+              An order covers a wallet. Rulebook stops the transfer, records
+              who acted under which authority, and shows when the regulator has
+              to be told.
+            </p>
+            <div className="landing-actions">
+              <Link href="/workspace">
+                Open the workspace <span aria-hidden="true">→</span>
+              </Link>
+              <a href={doc("docs/pitch/rulebook-demo.mp4")}>
+                Watch the demo <span aria-hidden="true">↗</span>
+              </a>
+              <a href={repo}>
+                Read the code <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <p className="cover-note">
+              Stellar testnet · Orders, identity provider and custodian are
+              mocks
+            </p>
           </div>
-        </header>
-        <main className="landing-hero">
-          <div className="landing-width">
-            <section className="landing-intro" aria-labelledby="pitch-title">
-              <p className="landing-network">Stellar Buildathon 2026 · Pitch</p>
-              <h1 id="pitch-title">
-                Regulatory controls
-                <br />
-                <em>for digital assets.</em>
-              </h1>
-              <p className="landing-lede">
-                An order covers a wallet. Rulebook stops the transfer, records
-                who acted under which authority, and shows when the regulator
-                has to be told.
-              </p>
-              <div className="landing-actions">
-                <Link href="/workspace">
-                  Open the workspace <span aria-hidden="true">→</span>
-                </Link>
-                <a href={doc("docs/pitch/rulebook-demo.mp4")}>
-                  Watch the demo <span aria-hidden="true">↗</span>
-                </a>
-                <a href={repo}>
-                  Read the code <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-              <p className="cover-note">
-                Stellar testnet · Orders, identity provider and custodian are
-                mocks
-              </p>
-            </section>
-          </div>
-        </main>
-      </div>
+        </div>
+      </section>
 
       <Slide
         n={2}
@@ -247,6 +249,9 @@ export default function Pitch() {
           failed transaction is the expected result.
         </p>
         <table className="receipts">
+          <caption className="sr-only">
+            Testnet transactions and their ledger results
+          </caption>
           <thead>
             <tr>
               <th scope="col">Action</th>
@@ -352,6 +357,7 @@ export default function Pitch() {
           <a href="https://x.com/dadadave80">X ↗</a>
         </p>
       </Slide>
+      </main>
     </div>
   );
 }

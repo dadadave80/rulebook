@@ -14,15 +14,18 @@
   background: var(--canvas);
 }
 .pitch .slide.cover {
-  justify-content: stretch;
-  padding: 0;
+  min-height: calc(100svh - 77px);
+  justify-content: center;
+  padding-block: clamp(42px, 6vw, 88px);
   border: 0;
 }
-.pitch .cover .landing-hero {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  padding-block: clamp(42px, 6vw, 88px);
+.pitch .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .pitch .landing-intro {
   max-width: 760px;
@@ -197,6 +200,7 @@
   }
 }
 @media (max-width: 670px) {
+  .landing-header nav:not(:has(button)) { display: none; }
   .pitch .slide:not(.cover) {
     min-height: auto;
   }
@@ -206,12 +210,35 @@
   .pitch .c5 {
     grid-template-columns: 1fr;
   }
+  .pitch .slide.cover {
+    min-height: calc(100svh - 63px);
+  }
   .pitch .receipts {
     font-size: 14px;
   }
-  .pitch .receipts th:nth-child(2),
-  .pitch .receipts td:nth-child(2) {
-    white-space: nowrap;
+  .pitch .receipts thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pitch .receipts tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .pitch .receipts tr:first-child {
+    border-top: 2px solid var(--ink);
+  }
+  .pitch .receipts td {
+    padding: 0;
+    border: 0;
+  }
+  .pitch .receipts td:first-child {
+    grid-column: 1 / -1;
   }
 }
 @media print {

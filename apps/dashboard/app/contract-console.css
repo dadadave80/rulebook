@@ -133,8 +133,16 @@
 .contract-card button:disabled {
   opacity: 0.67;
 }
+.contract-card input:focus-visible,
+.contract-card select:focus-visible,
+.contract-card button:focus-visible,
+.contract-card pre:focus-visible,
+.contract-run > a:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
 .contract-run > a {
-  font: 500 11px var(--font-mono);
+  font: 500 12px var(--font-mono);
   text-underline-offset: 3px;
   color: var(--muted);
 }
@@ -158,7 +166,7 @@
 .contract-result code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font: 500 11px/1.5 var(--font-mono);
+  font: 500 12px/1.5 var(--font-mono);
 }
 .contract-result pre {
   max-height: 220px;

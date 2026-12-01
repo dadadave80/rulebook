@@ -50,9 +50,9 @@ export default function ContractConsole({
         const response = await fetch("/api/contract?" + params, {
           cache: "no-store",
         });
-        const payload = await response.json();
-        if (!response.ok)
-          throw new Error(payload.error || "Testnet read failed.");
+        const payload = await response.json().catch(() => null);
+        if (!response.ok || !payload)
+          throw new Error(payload?.error || "Testnet read failed. Please retry.");
         setResult(payload);
         return;
       }
@@ -106,7 +106,11 @@ export default function ContractConsole({
       });
     } catch (e) {
       setMessage(
-        e instanceof Error ? e.message : "Could not reach Stellar testnet.",
+        e instanceof TypeError
+          ? "Could not reach Stellar testnet. Check your connection and retry."
+          : e instanceof Error
+            ? e.message
+            : "Could not reach Stellar testnet.",
       );
     } finally {
       setBusy(false);
@@ -306,9 +310,9 @@ export default function ContractConsole({
             {result && (
               <div className="contract-result">
                 <strong>
-                  Result · Ledger {result.ledger.toLocaleString()}
+                  Testnet result · Ledger {result.ledger.toLocaleString()}
                 </strong>
-                <pre>
+                <pre tabIndex={0}>
                   {result.result === null
                     ? "Case not found."
                     : typeof result.result === "string"
@@ -319,7 +323,7 @@ export default function ContractConsole({
             )}
             {activeReview && (
               <div className="contract-result">
-                <strong>Review policy_hash on testnet</strong>
+                <strong>Review policy_hash call on Stellar testnet</strong>
                 <p>
                   Payer <code>{address}</code>
                 </p>
@@ -343,7 +347,10 @@ export default function ContractConsole({
               </div>
             )}
             {(message || txHash) && (
-              <div className="contract-result">
+              <div
+                className="contract-result"
+                role={/confirmed|Submitted/.test(message) ? "status" : "alert"}
+              >
                 {message}{" "}
                 {txHash && (
                   <a

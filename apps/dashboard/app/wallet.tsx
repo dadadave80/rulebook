@@ -98,7 +98,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
 export function WalletButton({ className = "" }: { className?: string }) {
   const { address, connect, error, missing, busy } = useWallet();
-  const [showFeedback, setShowFeedback] = useState(false);
+  const [dismissed, setDismissed] = useState("");
   return (
     <span className="wallet-entry">
       <button
@@ -107,7 +107,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
         disabled={busy}
         title={address || "Connect Freighter on Stellar testnet"}
         onClick={() => {
-          setShowFeedback(true);
+          setDismissed("");
           void connect();
         }}
       >
@@ -125,7 +125,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
         </svg>
         {busy ? "Connecting…" : address ? shortHash(address) : "Connect wallet"}
       </button>
-      {showFeedback && error && (
+      {error && error !== dismissed && (
         <span className="wallet-note" role="status">
           {error}{" "}
           {missing && (
@@ -140,7 +140,7 @@ export function WalletButton({ className = "" }: { className?: string }) {
           <button
             type="button"
             aria-label="Dismiss wallet message"
-            onClick={() => setShowFeedback(false)}
+            onClick={() => setDismissed(error)}
           >
             ×
           </button>

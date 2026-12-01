@@ -103,7 +103,7 @@
 .landing-evidence h2 { font-size: clamp(24px, 2.3vw, 34px); letter-spacing: -.045em; }
 .landing-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: clamp(24px, 4vw, 64px);
   margin-top: 18px;
 }
@@ -138,6 +138,7 @@
   .landing-lede { font-size: 15px; line-height: 1.45; }
   .landing-actions { margin-top: 15px; gap: 20px; }
   .landing-links { grid-template-columns: 1fr; gap: 18px; }
+  .landing-network { overflow-wrap: anywhere; }
 }
 @media (max-width: 360px) {
   .landing-width { width: calc(100% - 24px); }
