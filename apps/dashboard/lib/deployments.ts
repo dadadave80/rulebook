@@ -66,10 +66,20 @@ export async function verifiedPolicy(d: Manifest) {
   if (hash(bytes) !== d.policy_hash)
     throw new Error("Policy file digest mismatch.");
   const policy = JSON.parse(bytes.toString("utf8")),
-    ctor = d.constructors.case_freeze;
+    ctor = d.constructors.case_freeze,
+    published = policy.case_authorities.value,
+    expected = published === null
+      ? {
+          freeze: null,
+          unfreeze: null,
+          clawback: null,
+          unfreeze_hold_authorities: null,
+          clawback_requires_hold: null,
+        }
+      : published;
   if (
     policy.jurisdiction !== d.jurisdiction ||
-    !isDeepStrictEqual(ctor.policy, policy.case_authorities.value) ||
+    !isDeepStrictEqual(ctor.policy, expected) ||
     ctor.policy_hash !== d.policy_hash ||
     ctor.token !== d.token ||
     ctor.admin !== d.admin ||

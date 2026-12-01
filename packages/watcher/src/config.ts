@@ -94,9 +94,15 @@ export function loadConfig(manifest: string, root = ROOT, rulesDir = join(root, 
           d.epoch_ledger! <= d.ledger,
         "deployment anchor mismatch",
       );
+      const governor = d.admin ?? d.constructors?.case_freeze?.admin;
+      requireFact(
+        typeof governor === "string" && StrKey.isValidEd25519PublicKey(governor),
+        "invalid governor account",
+      );
       for (const [role, id] of Object.entries(d.contracts)) {
         if (!id) continue;
         const args = d.constructors?.[role];
+        requireFact(args?.admin === governor, "constructor governor mismatch");
         requireFact(
           digest(d.wasm_hashes?.[role]) &&
             digest(d.deployment_txs?.[role]) &&

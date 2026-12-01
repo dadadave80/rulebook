@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { test } from "node:test";
-import { checkPolicy, releaseBytes, signMock, verifyDeployment } from "./mock-signer.mjs";
+import { checkPolicy, releaseBytes, signMock, verifyDeployment, verifyGovernor } from "./mock-signer.mjs";
 const require = createRequire(new URL("../../packages/watcher/package.json", import.meta.url));
 const { Address, Keypair, Networks, hash } = require("@stellar/stellar-sdk");
 
@@ -56,11 +56,25 @@ test("signs only the matched active testnet view and labels the output", () => {
 
 test("deployment preflight requires the pinned policy, constructor and unique instance", () => {
   const digest = Buffer.alloc(32, 1);
-  const d = { admin: buyer, token, policy_hash: digest.toString("hex"), network_passphrase: Networks.TESTNET,
+  const governor = signer.publicKey();
+  const d = { admin: governor, token, policy_hash: digest.toString("hex"), network_passphrase: Networks.TESTNET,
     abi_version: 2, contracts: { p2p_escrow: contract }, wasm_hashes: { p2p_escrow: "1".repeat(64) },
-    constructors: { p2p_escrow: { admin: buyer, token, policy_hash: digest.toString("hex"), identity_enabled: true } } };
+    constructors: { p2p_escrow: { admin: governor, token, policy_hash: digest.toString("hex"), identity_enabled: true } } };
   assert.equal(verifyDeployment([d], contract, token, digest), d);
-  for (const entries of [[], [d, d], [{ ...d, policy_hash: "wrong" }], [{ ...d, token: contract }]]) {
+  const contractGovernor = { ...d, admin: buyer, constructors: {
+    p2p_escrow: { ...d.constructors.p2p_escrow, admin: buyer },
+  } };
+  for (const entries of [[], [d, d], [contractGovernor], [{ ...d, policy_hash: "wrong" }], [{ ...d, token: contract }]]) {
     assert.throws(() => verifyDeployment(entries, contract, token, digest));
   }
+});
+
+test("governor account requires two independent signers for every threshold", () => {
+  const ed = (weight) => ({ weight, key: { type: "signerKeyTypeEd25519" } });
+  const account = (thresholds, signers) => ({ thresholds: { value: Uint8Array.from(thresholds) }, signers });
+  verifyGovernor(account([1, 2, 2, 2], [ed(1), ed(1)]));
+  verifyGovernor(account([0, 2, 2, 2], [ed(1), ed(1), ed(1)]));
+  assert.throws(() => verifyGovernor(account([1, 1, 2, 2], [ed(1), ed(1)])), /2-of-3/);
+  assert.throws(() => verifyGovernor(account([1, 2, 2, 2], [ed(2), ed(1)])), /2-of-3/);
+  assert.throws(() => verifyGovernor(account([1, 2, 2, 2], [ed(1), { weight: 1, key: { type: "signerKeyTypePreAuthTx" } }])), /2-of-3/);
 });

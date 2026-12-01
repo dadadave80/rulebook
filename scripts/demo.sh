@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 
 RULES=${1:?usage: scripts/demo.sh rules/archive/<sha256>.json}
 RULES=$(node scripts/v1-policy.mjs "$RULES")
+AUTH=$(node scripts/v1-policy.mjs "$RULES" --demo-authorities)
+BOTH=$(jq -er .both <<<"$AUTH")
+FREEZE_ONLY=$(jq -er .freezeOnly <<<"$AUTH")
 export STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 export STELLAR_NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
 P=rb
@@ -33,8 +36,8 @@ balance() { call --id "$TOKEN" --source "$P-buyer" --send no -- balance --id "$1
 BASE=$(date +%s)   # case IDs BASE and BASE+1, so reruns don't collide
 REF=$(printf 'demo-order-%s' "$BASE" | shasum -a 256 | cut -c1-64)
 
-echo "Case A ($BASE, CourtOrder): open and freeze two accounts in one call, revoke both, claw back 100, unfreeze, close"
-officer open_case_and_freeze --officer "$OFFICER" --case_id "$BASE" --authority CourtOrder --reference_hash "$REF" \
+echo "Case A ($BASE, $BOTH): open and freeze two accounts in one call, revoke both, claw back 100, unfreeze, close"
+officer open_case_and_freeze --officer "$OFFICER" --case_id "$BASE" --authority "$BOTH" --reference_hash "$REF" \
   --accounts "[\"$TARGET\",\"$BUYER\"]"
 scripts/revoke.sh "$RULES" "$BASE" "$TARGET" "$BUYER"
 echo "  onboarding can't lift a case freeze:"
@@ -46,8 +49,8 @@ officer close_case --officer "$OFFICER" --case_id "$BASE"
 echo "  target balance: $(balance "$TARGET")"
 
 B=$((BASE + 1))
-echo "Case B ($B, FiuInstruction): freeze allowed, clawback refused"
-officer open_case --officer "$OFFICER" --case_id "$B" --authority FiuInstruction --reference_hash "$REF"
+echo "Case B ($B, $FREEZE_ONLY): freeze allowed, clawback refused"
+officer open_case --officer "$OFFICER" --case_id "$B" --authority "$FREEZE_ONLY" --reference_hash "$REF"
 officer freeze --officer "$OFFICER" --case_id "$B" --account "$TARGET"
 expect_fail 5 --id "$CF" --source "$P-officer" -- clawback --officer "$OFFICER" --case_id "$B" --account "$TARGET" --amount 1
 officer unfreeze --officer "$OFFICER" --case_id "$B" --account "$TARGET"
@@ -73,10 +76,10 @@ if [ "$ESCROW" != null ]; then
   echo "  trade $ID refunded; seller balance: $(balance "$SELLER")"
 
   C=$((BASE + 2))
-  echo "Trade 3 and case C ($C, CourtOrder): seize one escrowed trade without touching others"
+  echo "Trade 3 and case C ($C, $BOTH): seize one escrowed trade without touching others"
   EXP=$(( $(date +%s) + 3600 ))
   ID=$(call --id "$ESCROW" --source "$P-seller" -- open_trade --seller "$SELLER" --buyer "$BUYER" --amount 200000000 --expiry "$EXP" | tr -d '"')
-  officer open_case --officer "$OFFICER" --case_id "$C" --authority CourtOrder --reference_hash "$REF"
+  officer open_case --officer "$OFFICER" --case_id "$C" --authority "$BOTH" --reference_hash "$REF"
   officer seize --officer "$OFFICER" --case_id "$C" --escrow "$ESCROW" --trade_id "$ID"
   officer close_case --officer "$OFFICER" --case_id "$C"
   echo "  trade $ID seized; escrow balance: $(balance "$ESCROW")"

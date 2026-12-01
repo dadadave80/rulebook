@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { existsSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -250,4 +250,39 @@ test("v1 import preserves original decisions and receipts after the submission f
   } finally {
     store.close();
   }
+});
+
+test("audit database is private on creation and reopening", (t) => {
+  const p = temp(t);
+  const store = new Store(p.db);
+  store.close();
+  assert.equal(statSync(p.db).mode & 0o777, 0o600);
+  chmodSync(p.db, 0o644);
+  const reopened = new Store(p.db);
+  reopened.close();
+  assert.equal(statSync(p.db).mode & 0o777, 0o600);
+});
+
+test("a replacement database preserves previously published history pending restoration", async (t) => {
+  const p = temp(t);
+  const original = new Store(p.db);
+  const before = await tick(original, new FixtureChain(), config(), p);
+  original.close();
+  const empty = new Store(join(p.dir, "replacement.sqlite"));
+  t.after(() => empty.close());
+  await assert.rejects(tick(empty, new FixtureChain(), { deployments: [], policies: new Map() }, p), (err) => {
+    reportFailure(empty, err, p);
+    return /restore the watcher database/.test(String(err));
+  });
+  const blocked = read(p.feed);
+  assert.deepEqual(blocked.events, before.events);
+  assert.deepEqual(blocked.notices, before.notices);
+  assert.equal(blocked.watcher.complete, false);
+  assert.match(blocked.watcher.last_error, /restore the watcher database/);
+  assert.equal(blocked.watcher.last_ok_at, before.watcher.last_ok_at);
+  const restored = new Store(p.db);
+  t.after(() => restored.close());
+  const after = await tick(restored, new FixtureChain(), config(), p);
+  assert.deepEqual(after.notices, before.notices);
+  assert.equal(after.watcher.complete, true);
 });
