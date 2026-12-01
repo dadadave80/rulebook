@@ -12,3 +12,10 @@ node_modules/
 # Local runtime data and test snapshots
 data/
 **/test_snapshots/
+
+# Impeccable local state and review captures
+.impeccable/review/
+.impeccable/comps/
+.impeccable/questions/
+.impeccable/*.local.json
+.impeccable/hook.cache.json

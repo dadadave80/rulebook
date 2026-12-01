@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T19:59:53Z",
+  "title": "Design System: Rulebook",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Violet-Black Ink",
+        "canonical": "#19182A",
+        "tonalRamp": [
+          "oklch(15% 0.017 285.7)",
+          "oklch(26% 0.034 285.7)",
+          "oklch(37% 0.034 285.7)",
+          "oklch(48% 0.034 285.7)",
+          "oklch(60% 0.034 285.7)",
+          "oklch(72% 0.034 285.7)",
+          "oklch(84% 0.034 285.7)",
+          "oklch(95% 0.018 285.7)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Slate Body",
+        "canonical": "#393B4C",
+        "tonalRamp": [
+          "oklch(15% 0.007 279.5)",
+          "oklch(26% 0.019 279.5)",
+          "oklch(37% 0.029 279.5)",
+          "oklch(48% 0.029 279.5)",
+          "oklch(60% 0.029 279.5)",
+          "oklch(72% 0.029 279.5)",
+          "oklch(84% 0.025 279.5)",
+          "oklch(95% 0.007 279.5)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#57596B",
+        "tonalRamp": [
+          "oklch(15% 0.005 280.2)",
+          "oklch(26% 0.013 280.2)",
+          "oklch(37% 0.021 280.2)",
+          "oklch(48% 0.029 280.2)",
+          "oklch(60% 0.029 280.2)",
+          "oklch(72% 0.029 280.2)",
+          "oklch(84% 0.017 280.2)",
+          "oklch(95% 0.005 280.2)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Cool Canvas",
+        "canonical": "#F6F7FB",
+        "tonalRamp": [
+          "oklch(15% 0.005 275.0)",
+          "oklch(26% 0.005 275.0)",
+          "oklch(37% 0.005 275.0)",
+          "oklch(48% 0.005 275.0)",
+          "oklch(60% 0.005 275.0)",
+          "oklch(72% 0.005 275.0)",
+          "oklch(84% 0.005 275.0)",
+          "oklch(95% 0.005 275.0)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Record Sheet",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(60% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Lavender Well",
+        "canonical": "#EFF0F6",
+        "tonalRamp": [
+          "oklch(15% 0.008 278.6)",
+          "oklch(26% 0.008 278.6)",
+          "oklch(37% 0.008 278.6)",
+          "oklch(48% 0.008 278.6)",
+          "oklch(60% 0.008 278.6)",
+          "oklch(72% 0.008 278.6)",
+          "oklch(84% 0.008 278.6)",
+          "oklch(95% 0.008 278.6)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#DCDDE8",
+        "tonalRamp": [
+          "oklch(15% 0.006 281.9)",
+          "oklch(26% 0.014 281.9)",
+          "oklch(37% 0.014 281.9)",
+          "oklch(48% 0.014 281.9)",
+          "oklch(60% 0.014 281.9)",
+          "oklch(72% 0.014 281.9)",
+          "oklch(84% 0.014 281.9)",
+          "oklch(95% 0.007 281.9)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#777888",
+        "tonalRamp": [
+          "oklch(15% 0.003 282.8)",
+          "oklch(26% 0.009 282.8)",
+          "oklch(37% 0.015 282.8)",
+          "oklch(48% 0.021 282.8)",
+          "oklch(60% 0.024 282.8)",
+          "oklch(72% 0.022 282.8)",
+          "oklch(84% 0.013 282.8)",
+          "oklch(95% 0.004 282.8)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Deep Violet",
+        "canonical": "#43269D",
+        "tonalRamp": [
+          "oklch(15% 0.040 285.8)",
+          "oklch(26% 0.104 285.8)",
+          "oklch(37% 0.168 285.8)",
+          "oklch(48% 0.178 285.8)",
+          "oklch(60% 0.178 285.8)",
+          "oklch(72% 0.152 285.8)",
+          "oklch(84% 0.083 285.8)",
+          "oklch(95% 0.024 285.8)"
+        ]
+      },
+      "brand": {
+        "role": "secondary",
+        "displayName": "Citation Violet",
+        "canonical": "#6840DA",
+        "tonalRamp": [
+          "oklch(15% 0.035 287.9)",
+          "oklch(26% 0.091 287.9)",
+          "oklch(37% 0.147 287.9)",
+          "oklch(48% 0.203 287.9)",
+          "oklch(60% 0.219 287.9)",
+          "oklch(72% 0.154 287.9)",
+          "oklch(84% 0.084 287.9)",
+          "oklch(95% 0.025 287.9)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Night Rail",
+        "canonical": "#211938",
+        "tonalRamp": [
+          "oklch(15% 0.025 293.4)",
+          "oklch(26% 0.058 293.4)",
+          "oklch(37% 0.058 293.4)",
+          "oklch(48% 0.058 293.4)",
+          "oklch(60% 0.058 293.4)",
+          "oklch(72% 0.058 293.4)",
+          "oklch(84% 0.058 293.4)",
+          "oklch(95% 0.026 293.4)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected Lilac",
+        "canonical": "#EEEAFC",
+        "tonalRamp": [
+          "oklch(15% 0.020 296.1)",
+          "oklch(26% 0.024 296.1)",
+          "oklch(37% 0.024 296.1)",
+          "oklch(48% 0.024 296.1)",
+          "oklch(60% 0.024 296.1)",
+          "oklch(72% 0.024 296.1)",
+          "oklch(84% 0.024 296.1)",
+          "oklch(95% 0.022 296.1)"
+        ]
+      },
+      "rail-selected": {
+        "role": "neutral",
+        "displayName": "Rail Selected Plum",
+        "canonical": "#482E72",
+        "tonalRamp": [
+          "oklch(15% 0.027 298.3)",
+          "oklch(26% 0.070 298.3)",
+          "oklch(37% 0.113 298.3)",
+          "oklch(48% 0.113 298.3)",
+          "oklch(60% 0.113 298.3)",
+          "oklch(72% 0.113 298.3)",
+          "oklch(84% 0.091 298.3)",
+          "oklch(95% 0.027 298.3)"
+        ]
+      },
+      "rail-indicator": {
+        "role": "secondary",
+        "displayName": "Rail Indicator Lilac",
+        "canonical": "#C7AEFF",
+        "tonalRamp": [
+          "oklch(15% 0.027 297.9)",
+          "oklch(26% 0.069 297.9)",
+          "oklch(37% 0.112 297.9)",
+          "oklch(48% 0.115 297.9)",
+          "oklch(60% 0.115 297.9)",
+          "oklch(72% 0.115 297.9)",
+          "oklch(84% 0.091 297.9)",
+          "oklch(95% 0.027 297.9)"
+        ]
+      },
+      "hero-emphasis": {
+        "role": "secondary",
+        "displayName": "Hero Emphasis Lilac",
+        "canonical": "#CAB8FF",
+        "tonalRamp": [
+          "oklch(15% 0.026 295.8)",
+          "oklch(26% 0.067 295.8)",
+          "oklch(37% 0.099 295.8)",
+          "oklch(48% 0.099 295.8)",
+          "oklch(60% 0.099 295.8)",
+          "oklch(72% 0.099 295.8)",
+          "oklch(84% 0.089 295.8)",
+          "oklch(95% 0.026 295.8)"
+        ]
+      },
+      "frozen": {
+        "role": "tertiary",
+        "displayName": "Hold Blue",
+        "canonical": "#284E77",
+        "tonalRamp": [
+          "oklch(15% 0.016 251.9)",
+          "oklch(26% 0.043 251.9)",
+          "oklch(37% 0.070 251.9)",
+          "oklch(48% 0.081 251.9)",
+          "oklch(60% 0.081 251.9)",
+          "oklch(72% 0.081 251.9)",
+          "oklch(84% 0.058 251.9)",
+          "oklch(95% 0.018 251.9)"
+        ]
+      },
+      "frozen-wash": {
+        "role": "tertiary",
+        "displayName": "Hold Blue Wash",
+        "canonical": "#EAF1F8",
+        "tonalRamp": [
+          "oklch(15% 0.012 248.0)",
+          "oklch(26% 0.012 248.0)",
+          "oklch(37% 0.012 248.0)",
+          "oklch(48% 0.012 248.0)",
+          "oklch(60% 0.012 248.0)",
+          "oklch(72% 0.012 248.0)",
+          "oklch(84% 0.012 248.0)",
+          "oklch(95% 0.012 248.0)"
+        ]
+      },
+      "released": {
+        "role": "tertiary",
+        "displayName": "Release Green",
+        "canonical": "#185846",
+        "tonalRamp": [
+          "oklch(15% 0.014 170.4)",
+          "oklch(26% 0.038 170.4)",
+          "oklch(37% 0.061 170.4)",
+          "oklch(48% 0.070 170.4)",
+          "oklch(60% 0.070 170.4)",
+          "oklch(72% 0.070 170.4)",
+          "oklch(84% 0.050 170.4)",
+          "oklch(95% 0.015 170.4)"
+        ]
+      },
+      "released-wash": {
+        "role": "tertiary",
+        "displayName": "Release Green Wash",
+        "canonical": "#E7F3ED",
+        "tonalRamp": [
+          "oklch(15% 0.014 164.7)",
+          "oklch(26% 0.014 164.7)",
+          "oklch(37% 0.014 164.7)",
+          "oklch(48% 0.014 164.7)",
+          "oklch(60% 0.014 164.7)",
+          "oklch(72% 0.014 164.7)",
+          "oklch(84% 0.014 164.7)",
+          "oklch(95% 0.014 164.7)"
+        ]
+      },
+      "refused": {
+        "role": "tertiary",
+        "displayName": "Refusal Crimson",
+        "canonical": "#8D2839",
+        "tonalRamp": [
+          "oklch(15% 0.026 15.1)",
+          "oklch(26% 0.067 15.1)",
+          "oklch(37% 0.109 15.1)",
+          "oklch(48% 0.135 15.1)",
+          "oklch(60% 0.135 15.1)",
+          "oklch(72% 0.135 15.1)",
+          "oklch(84% 0.088 15.1)",
+          "oklch(95% 0.025 15.1)"
+        ]
+      },
+      "refused-wash": {
+        "role": "tertiary",
+        "displayName": "Refusal Crimson Wash",
+        "canonical": "#FAECEF",
+        "tonalRamp": [
+          "oklch(15% 0.015 2.7)",
+          "oklch(26% 0.015 2.7)",
+          "oklch(37% 0.015 2.7)",
+          "oklch(48% 0.015 2.7)",
+          "oklch(60% 0.015 2.7)",
+          "oklch(72% 0.015 2.7)",
+          "oklch(84% 0.015 2.7)",
+          "oklch(95% 0.015 2.7)"
+        ]
+      },
+      "pending": {
+        "role": "tertiary",
+        "displayName": "Pending Ochre",
+        "canonical": "#69501C",
+        "tonalRamp": [
+          "oklch(15% 0.014 82.6)",
+          "oklch(26% 0.037 82.6)",
+          "oklch(37% 0.060 82.6)",
+          "oklch(48% 0.075 82.6)",
+          "oklch(60% 0.075 82.6)",
+          "oklch(72% 0.075 82.6)",
+          "oklch(84% 0.049 82.6)",
+          "oklch(95% 0.015 82.6)"
+        ]
+      },
+      "pending-wash": {
+        "role": "tertiary",
+        "displayName": "Pending Ochre Wash",
+        "canonical": "#F8F1DE",
+        "tonalRamp": [
+          "oklch(15% 0.026 90.1)",
+          "oklch(26% 0.026 90.1)",
+          "oklch(37% 0.026 90.1)",
+          "oklch(48% 0.026 90.1)",
+          "oklch(60% 0.026 90.1)",
+          "oklch(72% 0.026 90.1)",
+          "oklch(84% 0.026 90.1)",
+          "oklch(95% 0.026 90.1)"
+        ]
+      },
+      "overdue": {
+        "role": "tertiary",
+        "displayName": "Overdue Rust",
+        "canonical": "#792C12",
+        "tonalRamp": [
+          "oklch(15% 0.024 38.1)",
+          "oklch(26% 0.063 38.1)",
+          "oklch(37% 0.102 38.1)",
+          "oklch(48% 0.113 38.1)",
+          "oklch(60% 0.113 38.1)",
+          "oklch(72% 0.113 38.1)",
+          "oklch(84% 0.085 38.1)",
+          "oklch(95% 0.025 38.1)"
+        ]
+      },
+      "overdue-wash": {
+        "role": "tertiary",
+        "displayName": "Overdue Rust Wash",
+        "canonical": "#FCEDE4",
+        "tonalRamp": [
+          "oklch(15% 0.020 53.3)",
+          "oklch(26% 0.020 53.3)",
+          "oklch(37% 0.020 53.3)",
+          "oklch(48% 0.020 53.3)",
+          "oklch(60% 0.020 53.3)",
+          "oklch(72% 0.020 53.3)",
+          "oklch(84% 0.020 53.3)",
+          "oklch(95% 0.020 53.3)"
+        ]
+      },
+      "rail-text": {
+        "role": "neutral",
+        "displayName": "Rail Text",
+        "canonical": "#EEE8F8",
+        "tonalRamp": [
+          "oklch(15% 0.017 302.9)",
+          "oklch(26% 0.022 302.9)",
+          "oklch(37% 0.022 302.9)",
+          "oklch(48% 0.022 302.9)",
+          "oklch(60% 0.022 302.9)",
+          "oklch(72% 0.022 302.9)",
+          "oklch(84% 0.022 302.9)",
+          "oklch(95% 0.018 302.9)"
+        ]
+      },
+      "rail-muted": {
+        "role": "neutral",
+        "displayName": "Rail Muted Lilac",
+        "canonical": "#C7BCD9",
+        "tonalRamp": [
+          "oklch(15% 0.010 302.7)",
+          "oklch(26% 0.026 302.7)",
+          "oklch(37% 0.041 302.7)",
+          "oklch(48% 0.041 302.7)",
+          "oklch(60% 0.041 302.7)",
+          "oklch(72% 0.041 302.7)",
+          "oklch(84% 0.035 302.7)",
+          "oklch(95% 0.011 302.7)"
+        ]
+      },
+      "rail-hover": {
+        "role": "neutral",
+        "displayName": "Rail Hover Plum",
+        "canonical": "#322841",
+        "tonalRamp": [
+          "oklch(15% 0.014 302.1)",
+          "oklch(26% 0.037 302.1)",
+          "oklch(37% 0.046 302.1)",
+          "oklch(48% 0.046 302.1)",
+          "oklch(60% 0.046 302.1)",
+          "oklch(72% 0.046 302.1)",
+          "oklch(84% 0.046 302.1)",
+          "oklch(95% 0.015 302.1)"
+        ]
+      },
+      "rail-line": {
+        "role": "neutral",
+        "displayName": "Rail Divider Plum",
+        "canonical": "#554762",
+        "tonalRamp": [
+          "oklch(15% 0.009 308.0)",
+          "oklch(26% 0.024 308.0)",
+          "oklch(37% 0.039 308.0)",
+          "oklch(48% 0.047 308.0)",
+          "oklch(60% 0.047 308.0)",
+          "oklch(72% 0.047 308.0)",
+          "oklch(84% 0.033 308.0)",
+          "oklch(95% 0.010 308.0)"
+        ]
+      },
+      "hero-end": {
+        "role": "neutral",
+        "displayName": "Hero Gradient Violet",
+        "canonical": "#453073",
+        "tonalRamp": [
+          "oklch(15% 0.026 294.8)",
+          "oklch(26% 0.068 294.8)",
+          "oklch(37% 0.110 294.8)",
+          "oklch(48% 0.110 294.8)",
+          "oklch(60% 0.110 294.8)",
+          "oklch(72% 0.110 294.8)",
+          "oklch(84% 0.088 294.8)",
+          "oklch(95% 0.026 294.8)"
+        ]
+      },
+      "hero-body": {
+        "role": "neutral",
+        "displayName": "Hero Body Lilac",
+        "canonical": "#E3DFF0",
+        "tonalRamp": [
+          "oklch(15% 0.012 296.7)",
+          "oklch(26% 0.023 296.7)",
+          "oklch(37% 0.023 296.7)",
+          "oklch(48% 0.023 296.7)",
+          "oklch(60% 0.023 296.7)",
+          "oklch(72% 0.023 296.7)",
+          "oklch(84% 0.023 296.7)",
+          "oklch(95% 0.013 296.7)"
+        ]
+      },
+      "hero-note": {
+        "role": "neutral",
+        "displayName": "Hero Note Lilac-Grey",
+        "canonical": "#D1CADE",
+        "tonalRamp": [
+          "oklch(15% 0.008 301.7)",
+          "oklch(26% 0.022 301.7)",
+          "oklch(37% 0.028 301.7)",
+          "oklch(48% 0.028 301.7)",
+          "oklch(60% 0.028 301.7)",
+          "oklch(72% 0.028 301.7)",
+          "oklch(84% 0.028 301.7)",
+          "oklch(95% 0.009 301.7)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Violet Hover",
+        "canonical": "#342078",
+        "tonalRamp": [
+          "oklch(15% 0.039 286.2)",
+          "oklch(26% 0.101 286.2)",
+          "oklch(37% 0.140 286.2)",
+          "oklch(48% 0.140 286.2)",
+          "oklch(60% 0.140 286.2)",
+          "oklch(72% 0.140 286.2)",
+          "oklch(84% 0.083 286.2)",
+          "oklch(95% 0.024 286.2)"
+        ]
+      },
+      "accent-pressed": {
+        "role": "primary",
+        "displayName": "Deep Violet Pressed",
+        "canonical": "#29185F",
+        "tonalRamp": [
+          "oklch(15% 0.041 287.1)",
+          "oklch(26% 0.105 287.1)",
+          "oklch(37% 0.118 287.1)",
+          "oklch(48% 0.118 287.1)",
+          "oklch(60% 0.118 287.1)",
+          "oklch(72% 0.118 287.1)",
+          "oklch(84% 0.083 287.1)",
+          "oklch(95% 0.025 287.1)"
+        ]
+      },
+      "destructive-hover": {
+        "role": "tertiary",
+        "displayName": "Refusal Crimson Hover",
+        "canonical": "#721C2C",
+        "tonalRamp": [
+          "oklch(15% 0.028 14.6)",
+          "oklch(26% 0.073 14.6)",
+          "oklch(37% 0.117 14.6)",
+          "oklch(48% 0.119 14.6)",
+          "oklch(60% 0.119 14.6)",
+          "oklch(72% 0.119 14.6)",
+          "oklch(84% 0.088 14.6)",
+          "oklch(95% 0.025 14.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only (Instrument Sans 620, clamp(48px, 5vw, 74px), line-height 1.02, -0.04em), max-width 10.8em, emphasised phrase in hero-emphasis. At 680px and below it becomes clamp(36px, 10.5vw, 52px), about 41px at 390px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section headings (.h2): authority check, case sequence, escrow, rule sets, contracts. Instrument Sans 620, clamp(30px, 3.2vw, 46px), line-height 1.08, -0.04em."
+      },
+      "app-title": {
+        "displayName": "App Title",
+        "purpose": "Workspace page title (Ledger, Escrow, Rule sets) with a muted one-line context below. 36px 650, -0.04em; 30px below 768px."
+      },
+      "panel": {
+        "displayName": "Panel Heading",
+        "purpose": "Work-panel h2 inside the app (Case activity, account panel, rule-set headings). 20px 650, -0.035em. The action-panel heading ships at 18px 600 and the notice-queue name at 16px 600."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text on landing and replay at 16px/1.55 (replay sets 1.6). The app shell drops its base to 15px. Ledes, hero copy and case introductions cap at the 34em measure."
+      },
+      "row": {
+        "displayName": "Record Row",
+        "purpose": "The outcome line of a case record (affected object and result first). 15px 650, line-height 1.45; 14px in the landing preview at phone width."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, chips and landing field labels: 14px 600, line-height 1.35. Compact row actions and app field labels drop to 13px."
+      },
+      "source": {
+        "displayName": "Source",
+        "purpose": "Authority lines, citation margins, hints, notes and footers: 13px 400, line-height 1.5, muted."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "IBM Plex Mono 400 only (one weight loaded, synthetic bold disabled in the replay), tabular figures. Addresses, transaction hashes, contract names and calls, rule-file ids, JSON. Set at 0.89em in running text and 0.91em for inline code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-gap",
+        "value": "0 0 0 2px var(--sheet)",
+        "purpose": "Not elevation. The 2px white separation paired with the 3px brand focus outline (offset 2px) on every :focus-visible; dropped on the filled primary action-panel toggle, which uses an inset sheet outline. The system casts no shadows: depth comes from white sheets on the cool canvas, 1px lines and the hero's change of surface."
+      },
+      {
+        "name": "selected-inset",
+        "value": "inset 0 0 0 1px var(--accent)",
+        "purpose": "Not elevation. Pressed choice and filter chips: doubles the 1px accent border into a full inset ring over the selected wash. Forced colours replace it with a 2px Highlight border and an underline."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-state",
+        "value": "background-color 120ms ease-out, border-color 120ms ease-out",
+        "purpose": "The only transition in the system, on buttons, chips and icon buttons. Rail tabs, panel toggles, links and the disclosure chevron change instantly. Transaction stages, receipts, refusals and notice urgency update in place without animation."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: no-preference) { .btn, .chip, .icon-btn { transition: background-color 120ms ease-out, border-color 120ms ease-out; } }",
+        "purpose": "Transitions are opt-in under no-preference, so reduced-motion users get immediate state changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "landing-rebalance",
+        "value": "max-width: 1100px"
+      },
+      {
+        "name": "landing-stack",
+        "value": "max-width: 900px"
+      },
+      {
+        "name": "landing-phone",
+        "value": "max-width: 680px"
+      },
+      {
+        "name": "landing-narrow",
+        "value": "max-width: 360px"
+      },
+      {
+        "name": "app-compact",
+        "value": "max-width: 1199px"
+      },
+      {
+        "name": "app-phone",
+        "value": "max-width: 767px"
+      },
+      {
+        "name": "app-record-stack",
+        "value": "max-width: 540px"
+      },
+      {
+        "name": "app-narrow",
+        "value": "max-width: 400px"
+      },
+      {
+        "name": "trades-reflow",
+        "value": "@container (max-width: 710px)"
+      },
+      {
+        "name": "replay-stack",
+        "value": "max-width: 800px"
+      },
+      {
+        "name": "replay-phone",
+        "value": "max-width: 500px"
+      },
+      {
+        "name": "replay-narrow",
+        "value": "max-width: 360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "primary",
+      "description": "Deep violet fill with white text (10.49:1) for the one write or wallet connection that answers the screen; submit labels name where they are signed. 44px minimum, 10px 16px padding, 6px radius; hover accent-hover, pressed accent-pressed, disabled is muted on well at full opacity. On the dark landing hero the same button inverts to a white fill with deep violet text and a selected-lilac hover.",
+      "html": "<div class=\"ds-primary-demo\"><button type=\"button\" class=\"ds-btn-primary\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h17v13H3z M3 7l13-4v4 M20 12h-5v4h5\"/></svg>Connect Freighter</button><button type=\"button\" class=\"ds-btn-primary\">Open case and freeze · sign in Freighter</button><button type=\"button\" class=\"ds-btn-primary\" disabled>Open case · sign in Freighter</button></div>",
+      "css": ".ds-primary-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-btn-primary { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 6px); font: 600 14px/1.35 var(--body, \"Instrument Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; } .ds-btn-primary svg { flex: none; } .ds-btn-primary { background: var(--accent, #43269d); color: var(--sheet, #fff); } .ds-btn-primary:hover { background: var(--accent-hover, #342078); } .ds-btn-primary:active { background: var(--accent-pressed, #29185f); } .ds-btn-primary:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }.ds-btn-primary:disabled, .ds-btn-primary:disabled:hover { background: var(--well, #eff0f6); border-color: var(--line, #dcdde8); color: var(--muted, #57596b); cursor: not-allowed; }@media (prefers-reduced-motion: no-preference) { .ds-btn-primary { transition: background-color 120ms ease-out, border-color 120ms ease-out; } }@media (forced-colors: active) { .ds-btn-primary:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "secondary",
+      "description": "White bordered control for secondary actions: ink text on sheet with the 1px control edge (4.35:1 non-text contrast), well on hover, no pressed shift. Used for holder authorization and the landing header's link into the app.",
+      "html": "<div class=\"ds-secondary-demo\"><button type=\"button\" class=\"ds-btn-secondary\">Authorize · sign in Freighter</button><a class=\"ds-btn-secondary\" href=\"#\">Open the app <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a><button type=\"button\" class=\"ds-btn-secondary\" disabled>Authorize · sign in Freighter</button></div>",
+      "css": ".ds-secondary-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-btn-secondary { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 6px); font: 600 14px/1.35 var(--body, \"Instrument Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; } .ds-btn-secondary svg { flex: none; } .ds-btn-secondary { background: var(--sheet, #fff); border-color: var(--edge, #777888); color: var(--ink, #19182a); } .ds-btn-secondary:hover { background: var(--well, #eff0f6); } .ds-btn-secondary:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }.ds-btn-secondary:disabled, .ds-btn-secondary:disabled:hover { background: var(--well, #eff0f6); border-color: var(--line, #dcdde8); color: var(--muted, #57596b); cursor: not-allowed; }@media (prefers-reduced-motion: no-preference) { .ds-btn-secondary { transition: background-color 120ms ease-out, border-color 120ms ease-out; } }@media (forced-colors: active) { .ds-btn-secondary:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "description": "Deep violet text on the containing surface with a transparent 1px border and a well hover. Its main use is the compact row action that stays with its record or trade (32px, 5px 10px, 13px on desktop; 44px on touch widths); Cancel in inline forms uses the full 44px size.",
+      "html": "<div class=\"ds-ghost-demo\"><button type=\"button\" class=\"ds-btn-ghost\">Release</button><button type=\"button\" class=\"ds-btn-ghost\">Claw back</button><button type=\"button\" class=\"ds-btn-ghost\">Close</button><button type=\"button\" class=\"ds-btn-ghost\" disabled>Release</button></div>",
+      "css": ".ds-ghost-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-btn-ghost { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; padding: 5px 10px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 6px); font: 600 13px/1.35 var(--body, \"Instrument Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; } .ds-btn-ghost svg { flex: none; } .ds-btn-ghost { background: transparent; color: var(--accent, #43269d); } .ds-btn-ghost:hover { background: var(--well, #eff0f6); } .ds-btn-ghost:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }.ds-btn-ghost:disabled, .ds-btn-ghost:disabled:hover { background: var(--well, #eff0f6); border-color: var(--line, #dcdde8); color: var(--muted, #57596b); cursor: not-allowed; }@media (prefers-reduced-motion: no-preference) { .ds-btn-ghost { transition: background-color 120ms ease-out, border-color 120ms ease-out; } }@media (max-width: 767px) { .ds-btn-ghost { min-height: 44px; } }@media (forced-colors: active) { .ds-btn-ghost:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "destructive",
+      "description": "Refusal crimson fill with white text (8.42:1), reserved for the submit that actually claws back or seizes; the label names the operation. Hover and press both show destructive-hover; disabled matches the other variants.",
+      "html": "<div class=\"ds-destructive-demo\"><button type=\"button\" class=\"ds-btn-destructive\">Claw back · sign in Freighter</button><button type=\"button\" class=\"ds-btn-destructive\">Seize</button><button type=\"button\" class=\"ds-btn-destructive\" disabled>Seize</button></div>",
+      "css": ".ds-destructive-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-btn-destructive { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 6px); font: 600 14px/1.35 var(--body, \"Instrument Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; } .ds-btn-destructive svg { flex: none; } .ds-btn-destructive { background: var(--refused, #8d2839); color: var(--sheet, #fff); } .ds-btn-destructive:hover { background: var(--destructive-hover, #721c2c); } .ds-btn-destructive:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }.ds-btn-destructive:disabled, .ds-btn-destructive:disabled:hover { background: var(--well, #eff0f6); border-color: var(--line, #dcdde8); color: var(--muted, #57596b); cursor: not-allowed; }@media (prefers-reduced-motion: no-preference) { .ds-btn-destructive { transition: background-color 120ms ease-out, border-color 120ms ease-out; } }@media (forced-colors: active) { .ds-btn-destructive:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Visible label, native control, persistent hint. 42px minimum on white with the 1px control edge and a 5px radius; 15px text (16px on phones), mono for addresses. Focus is the shared 3px brand outline with a white gap. Validation appears as 14px crimson text inside the form, under the field it concerns, not as a red border.",
+      "html": "<div class=\"ds-field-demo\"><label class=\"ds-field\"><span class=\"ds-field-label\">Reference document</span><input class=\"ds-input\" placeholder=\"Order or directive number\"><span class=\"ds-field-hint\">Only its SHA-256 goes on chain.</span></label><label class=\"ds-field\"><span class=\"ds-field-label\">Authorize a holder</span><input class=\"ds-input ds-input-mono\" value=\"GATP\" aria-invalid=\"true\" aria-describedby=\"ds-holder-error\" spellcheck=\"false\"><span class=\"ds-field-hint\">The account needs a trustline first. Frozen accounts are refused.</span></label><p id=\"ds-holder-error\" class=\"ds-field-error\">Enter a G… account to authorize.</p></div>",
+      "css": ".ds-field-demo { display: grid; gap: 15px; max-width: 360px; color: var(--ink, #19182a); font: 400 15px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); } .ds-field { display: grid; gap: 5px; min-width: 0; align-content: start; } .ds-field-label { font-size: 13px; font-weight: 600; color: var(--body-color, #393b4c); } .ds-input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; border: var(--rule-line, 1px) solid var(--edge, #777888); border-radius: var(--radius-input, 5px); background: var(--sheet, #fff); color: var(--ink, #19182a); font: 400 15px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); } .ds-input::placeholder { opacity: 1; color: var(--muted, #57596b); } .ds-input-mono { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-variant-numeric: tabular-nums; } .ds-input:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); } .ds-field-hint { font-size: 13px; line-height: 1.5; color: var(--muted, #57596b); } .ds-field-error { margin: 0; color: var(--refused, #8d2839); font-size: 14px; } @media (max-width: 767px) { .ds-input { font-size: 16px; } } @media (forced-colors: active) { .ds-input:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Status Badge",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "Status word plus a 14px outlined glyph on its matched wash: 12px 650, 3px 7px, 4px radius, tabular figures. Frozen (pause bars), released (check), refused (barred circle), pending (clock), overdue (alert) and neutral (source page, body on well) for recorded dispositions such as Clawed back or Seized. Forced colours add a currentColor border. The overdue tone exists in the Status API, but no current surface renders it as a badge.",
+      "html": "<div class=\"ds-status-demo\"><span class=\"ds-status ds-status-frozen\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5v14 M16 5v14\"/></svg>Hold in force</span><span class=\"ds-status ds-status-released\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Released</span><span class=\"ds-status ds-status-refused\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 18 18 6\"/></svg>Refused</span><span class=\"ds-status ds-status-pending\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2\"/></svg>Rule pending</span><span class=\"ds-status ds-status-overdue\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 10 17H2z M12 9v4m0 3v.1\"/></svg>Overdue</span><span class=\"ds-status\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"/></svg>Clawed back</span></div>",
+      "css": ".ds-status-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-status { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 7px; border-radius: var(--radius-status, 4px); font: 650 12px/1.4 var(--body, \"Instrument Sans\", system-ui, sans-serif); font-variant-numeric: tabular-nums; color: var(--body-color, #393b4c); background: var(--well, #eff0f6); } .ds-status svg { flex: none; } .ds-status-frozen { color: var(--frozen, #284e77); background: var(--frozen-wash, #eaf1f8); } .ds-status-released { color: var(--released, #185846); background: var(--released-wash, #e7f3ed); } .ds-status-refused { color: var(--refused, #8d2839); background: var(--refused-wash, #faecef); } .ds-status-pending { color: var(--pending, #69501c); background: var(--pending-wash, #f8f1de); } .ds-status-overdue { color: var(--overdue, #792c12); background: var(--overdue-wash, #fcede4); } @media (forced-colors: active) { .ds-status { border: var(--rule-line, 1px) solid currentColor; } }"
+    },
+    {
+      "name": "Case Record",
+      "kind": "card",
+      "refersTo": "evidence",
+      "description": "Signature component: the two-column record. Outcome first (status, 15px 650 title, 13px authority line), then the citation margin: a 2px brand rule with a 12px inset that names the evidence kind (ledger event, opening record, rule-set evidence, simulation refusal, or a write re-read from chain) and links the real transaction as six leading and four trailing characters. Row actions stay with their row. Below 540px the margin moves under the outcome and keeps its rule.",
+      "html": "<section class=\"ds-records\" aria-labelledby=\"ds-records-heading\"><div class=\"ds-records-title\"><h2 class=\"ds-records-heading\" id=\"ds-records-heading\">Case activity</h2><span class=\"ds-records-count\">12 deployment events</span></div><div class=\"ds-records-source\"><svg aria-hidden=\"true\" width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"/></svg><span>Watcher read · Ledger 6,002,077 · <span class=\"ds-record-measure\">4m ago</span></span></div><ul class=\"ds-records-rows\"><li class=\"ds-record-row\"><div class=\"ds-record\"><div class=\"ds-record-decision\"><span class=\"ds-record-status ds-record-frozen\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5v14 M16 5v14\"/></svg>Hold in force</span><div class=\"ds-record-title\"><a class=\"ds-record-mono\" href=\"#\">GATP…H4YG</a> frozen under case 1796033914 · 900&nbsp;RBK held</div><div class=\"ds-record-authority\">FIU instruction · Notice · To regulator · <span class=\"ds-record-measure\">due in 21h 40m</span></div></div><div class=\"ds-record-margin\"><strong>Ledger 6,002,077</strong><span class=\"ds-record-measure\">4m ago</span><a class=\"ds-record-mono\" href=\"#\">tx 85b4c4…7225 <svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13 4h7v7 M20 4l-9 9 M10 6H5v13h13v-5\"/></svg></a></div></div><div class=\"ds-record-acts\"><button type=\"button\" class=\"ds-record-act\">Release</button><button type=\"button\" class=\"ds-record-act\">Claw back</button></div></li><li class=\"ds-record-row\"><div class=\"ds-record\"><div class=\"ds-record-decision\"><span class=\"ds-record-status ds-record-refused\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 18 18 6\"/></svg>Refused</span><div class=\"ds-record-title\">Claw back 900&nbsp;RBK from GATP…H4YG under case 1796033914</div><div class=\"ds-record-authority\">FIU instruction may not claw back under the deployed rule set · <code class=\"ds-record-code\">rules/&lt;id&gt;.json</code> · <code class=\"ds-record-code\">case_authorities</code></div></div><div class=\"ds-record-margin\"><strong>Simulation refusal</strong><span>The case’s authority doesn’t permit this action under the rule set.</span><span>Never signed. <code class=\"ds-record-code\">Error(Contract, #5)</code></span></div></div></li></ul></section>",
+      "css": ".ds-records { max-width: 760px; background: var(--sheet, #fff); border: var(--rule-line, 1px) solid var(--line, #dcdde8); border-radius: var(--radius-panel, 8px); color: var(--ink, #19182a); font: 400 15px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } .ds-records a { color: var(--accent, #43269d); text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-records a:hover { text-decoration-thickness: 2px; } .ds-records a:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); } .ds-records-title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; padding: 17px 20px 3px; } .ds-records-heading { margin: 0; font-size: 20px; font-weight: 650; line-height: 1.2; letter-spacing: -.035em; } .ds-records-count { color: var(--muted, #57596b); font-size: 13px; white-space: nowrap; } .ds-records-source { display: flex; align-items: center; gap: 6px; padding: 0 20px 14px; color: var(--muted, #57596b); font-size: 13px; } .ds-records-source svg { flex: none; } .ds-records-rows { margin: 0; padding: 0; list-style: none; } .ds-record-row { border-top: var(--rule-line, 1px) solid var(--line, #dcdde8); } .ds-record { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 20px; } .ds-record-decision { min-width: 0; } .ds-record-status { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 7px; border-radius: var(--radius-status, 4px); font-size: 12px; font-weight: 650; line-height: 1.4; } .ds-record-status svg { flex: none; } .ds-record-frozen { color: var(--frozen, #284e77); background: var(--frozen-wash, #eaf1f8); } .ds-record-refused { color: var(--refused, #8d2839); background: var(--refused-wash, #faecef); } .ds-record-title { font-size: 15px; font-weight: 650; line-height: 1.45; } .ds-record-authority { font-size: 13px; line-height: 1.5; color: var(--muted, #57596b); } .ds-record-margin { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding-inline-start: 12px; border-inline-start: var(--rule-evidence, 2px) solid var(--brand, #6840da); font-size: 13px; line-height: 1.5; color: var(--muted, #57596b); } .ds-record-margin a { display: inline-flex; align-items: center; gap: 3px; min-height: 24px; } .ds-record-margin svg { flex: none; } .ds-record-mono { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: .89em; } .ds-record-code { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: .91em; } .ds-record-measure { white-space: nowrap; } .ds-record-acts { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 12px; } .ds-record-act { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 5px 10px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 6px); background: transparent; color: var(--accent, #43269d); font: 600 13px/1.35 var(--body, \"Instrument Sans\", system-ui, sans-serif); cursor: pointer; } .ds-record-act:hover { background: var(--well, #eff0f6); } .ds-record-act:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }@media (prefers-reduced-motion: no-preference) { .ds-record-act { transition: background-color 120ms ease-out, border-color 120ms ease-out; } } @media (max-width: 767px) { .ds-record { padding: 12px; } .ds-records-title { padding: 14px 12px 4px; } .ds-records-source, .ds-record-acts { padding-inline: 12px; } .ds-record-act { min-height: 44px; } } @media (max-width: 540px) { .ds-record { grid-template-columns: minmax(0, 1fr); gap: 8px; } .ds-record-margin { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 10px; } } @media (forced-colors: active) { .ds-record-margin { border-color: CanvasText; } .ds-record-status { border: var(--rule-line, 1px) solid currentColor; } .ds-records a:focus-visible, .ds-record-act:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "The persistent 208px night rail (180px below 1200px): brand mark and wordmark, the Stellar Testnet badge (deep violet on selected lilac, 4px radius, no dot), a rail label and one arrow-key tablist for Ledger, Escrow and Rule sets. The selected tab gets the rail-selected fill, 650 text and a 3px rail-indicator bar (5.72:1 against its fill). Rail focus uses a rail-text outline. Below 768px the rail becomes a two-line masthead with the bar under the tab.",
+      "html": "<aside class=\"ds-rail\" aria-label=\"Issuer workspace\"><a class=\"ds-rail-brand\" href=\"#\" aria-label=\"Rulebook home\"><svg class=\"ds-rail-mark\" width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect class=\"ds-rail-mark-bg\" width=\"32\" height=\"32\" rx=\"7\"/><path class=\"ds-rail-mark-lines\" d=\"M6.5 10h11m-11 6h11m-11 6h7m8-15v18m0-15h4\"/></svg><b class=\"ds-rail-wordmark\">Rulebook</b></a><div class=\"ds-rail-env\">Stellar Testnet</div><div class=\"ds-rail-nav\"><span class=\"ds-rail-label\">Issuer workspace</span><div class=\"ds-rail-tabs\" role=\"tablist\" aria-label=\"Workspace sections\"><button type=\"button\" role=\"tab\" class=\"ds-rail-tab\" aria-selected=\"true\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v16H4z M8 4v16 M11 9h6 M11 14h6\"/></svg><span>Ledger</span></button><button type=\"button\" role=\"tab\" class=\"ds-rail-tab\" aria-selected=\"false\" tabindex=\"-1\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 8 5-4 5 4 M8 4v12 M21 16l-5 4-5-4 M16 20V8\"/></svg><span>Escrow</span></button><button type=\"button\" role=\"tab\" class=\"ds-rail-tab\" aria-selected=\"false\" tabindex=\"-1\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5h6c2 0 3 1 3 2 0-1 1-2 3-2h6v14h-6c-2 0-3 1-3 2 0-1-1-2-3-2H3z M12 7v14\"/></svg><span>Rule sets</span></button></div></div></aside>",
+      "css": ".ds-rail { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; width: 208px; min-height: 340px; padding: 24px 16px 20px; background: var(--rail, #211938); color: var(--rail-text, #eee8f8); font: 400 15px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); } .ds-rail-brand { display: inline-flex; align-items: center; gap: 9px; margin-inline: 8px; color: var(--rail-text, #eee8f8); text-decoration: none; } .ds-rail-mark { flex: none; } .ds-rail-mark-bg { fill: var(--brand, #6840da); } .ds-rail-mark-lines { fill: none; stroke: var(--sheet, #fff); stroke-width: 2.2; stroke-linecap: square; } .ds-rail-wordmark { white-space: nowrap; font-size: 24px; line-height: 1.1; font-weight: 650; letter-spacing: -.04em; } .ds-rail-env { display: inline-flex; align-items: center; width: fit-content; margin: 20px 8px 0; padding: 3px 7px; border-radius: var(--radius-status, 4px); background: var(--selected, #eeeafc); color: var(--accent, #43269d); font: 650 12px/1.4 var(--body, \"Instrument Sans\", system-ui, sans-serif); white-space: nowrap; } .ds-rail-nav { box-sizing: border-box; width: 100%; padding-top: 42px; } .ds-rail-label { display: block; margin: 0 12px 10px; font-size: 12px; font-weight: 600; color: var(--rail-muted, #c7bcd9); } .ds-rail-tabs { display: flex; flex-direction: column; gap: 4px; } .ds-rail-tab { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 13px; border: 0; border-radius: var(--radius-button, 6px); background: transparent; color: var(--rail-text, #eee8f8); font: 500 15px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); text-align: left; cursor: pointer; } .ds-rail-tab svg { flex: none; } .ds-rail-tab:hover { background: var(--rail-hover, #322841); } .ds-rail-tab[aria-selected=\"true\"] { background: var(--rail-selected, #482e72); font-weight: 650; } .ds-rail-tab[aria-selected=\"true\"]::before { content: \"\"; position: absolute; inset: 9px auto 9px 0; width: var(--rule-indicator, 3px); background: var(--rail-indicator, #c7aeff); border-radius: var(--radius-status, 4px); } .ds-rail-brand:focus-visible { outline: var(--rule-indicator, 3px) solid var(--rail-text, #eee8f8); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }.ds-rail-tab:focus-visible { outline: var(--rule-indicator, 3px) solid var(--rail-text, #eee8f8); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); } @media (forced-colors: active) { .ds-rail-tab[aria-selected=\"true\"] { outline: var(--rule-evidence, 2px) solid Highlight; outline-offset: -3px; } .ds-rail-tab::before { display: none; } .ds-rail-env { border: var(--rule-line, 1px) solid currentColor; } .ds-rail-brand:focus-visible, .ds-rail-tab:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Notice Queue",
+      "kind": "custom",
+      "description": "Watcher-drafted regulator notices, earliest deadline first. The heading row keeps the clock glyph, count, next deadline and disclosure chevron together (the whole row toggles). Each item keeps case, recipients (conditional ones marked “if relevant”), relative and absolute UTC deadline and the copy-draft icon button in one row. State words use pending ochre; overdue switches to rust. Above five drafts the list says “Showing 5 of N, earliest first.” A copied draft still needs officer review and filing.",
+      "html": "<section class=\"ds-queue\" aria-labelledby=\"ds-notices-heading\"><div class=\"ds-queue-head\"><h2 class=\"ds-queue-name\" id=\"ds-notices-heading\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2\"/></svg>Notices due <b class=\"ds-queue-count\">2</b></h2><span class=\"ds-queue-next\" id=\"ds-next-notice\">Next · <span class=\"ds-queue-late\">overdue by 2h 5m</span> · <time datetime=\"2026-11-30T08:15:30Z\">Mon, 30 Nov 2026 08:15:30 UTC</time></span><button class=\"ds-queue-toggle\" type=\"button\" aria-expanded=\"true\" aria-controls=\"ds-notice-list\" aria-labelledby=\"ds-notices-heading\" aria-describedby=\"ds-next-notice\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"/></svg></button></div><div class=\"ds-notice-list\" id=\"ds-notice-list\"><div class=\"ds-notice-item\"><div><strong>clawed back · Case 1796033902</strong><p class=\"ds-notice-meta\">To regulator · <a class=\"ds-notice-mono\" href=\"#\">GATP…H4YG</a></p></div><div class=\"ds-notice-time\"><strong class=\"ds-notice-state ds-notice-late\">Overdue</strong><span><span class=\"ds-notice-late\">overdue by 2h 5m</span> · <time class=\"ds-notice-utc\" datetime=\"2026-11-30T08:15:30Z\">Mon, 30 Nov 2026 08:15:30 UTC</time></span></div><button type=\"button\" class=\"ds-notice-copy\" aria-label=\"Copy notice draft for case 1796033902\" title=\"Copy notice draft for case 1796033902\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h12v13H8z M5 16H3V3h12v2\"/></svg></button></div><div class=\"ds-notice-item\"><div><strong>frozen · Case 1796033914</strong><p class=\"ds-notice-meta\">To regulator · FIU if relevant · <a class=\"ds-notice-mono\" href=\"#\">GATP…H4YG</a></p></div><div class=\"ds-notice-time\"><strong class=\"ds-notice-state\">Draft</strong><span>due in 21h 40m · <time class=\"ds-notice-utc\" datetime=\"2026-12-01T10:20:30Z\">Tue, 01 Dec 2026 10:20:30 UTC</time></span></div><button type=\"button\" class=\"ds-notice-copy\" aria-label=\"Copy notice draft for case 1796033914\" title=\"Copy notice draft for case 1796033914\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h12v13H8z M5 16H3V3h12v2\"/></svg></button></div></div></section>",
+      "css": ".ds-queue { max-width: 760px; background: var(--sheet, #fff); border: var(--rule-line, 1px) solid var(--line, #dcdde8); border-radius: var(--radius-panel, 8px); color: var(--ink, #19182a); font: 400 15px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); font-variant-numeric: tabular-nums; } .ds-queue a { color: var(--accent, #43269d); text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-queue a:hover { text-decoration-thickness: 2px; } .ds-queue a:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); } .ds-queue-head { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 52px; padding: 4px 12px 4px 18px; } .ds-queue-name { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -.015em; color: var(--ink, #19182a); } .ds-queue-name svg { flex: none; color: var(--accent, #43269d); } .ds-queue-count { padding: 1px 6px; border-radius: var(--radius-status, 4px); background: var(--well, #eff0f6); color: var(--body-color, #393b4c); font-size: 12px; } .ds-queue-next { color: var(--muted, #57596b); font-size: 13px; } .ds-queue-late { color: var(--overdue, #792c12); } .ds-queue-toggle { display: inline-grid; place-items: center; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: var(--radius-button, 6px); background: transparent; color: var(--muted, #57596b); cursor: pointer; } .ds-queue-toggle::after { content: \"\"; position: absolute; inset: 0; border-radius: var(--radius-panel, 8px); } .ds-queue-toggle:hover { background: var(--well, #eff0f6); color: var(--ink, #19182a); } .ds-queue-toggle[aria-expanded=\"true\"] svg { transform: rotate(180deg); } .ds-queue-toggle:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); } .ds-notice-list { padding: 0 18px 8px; } .ds-notice-item { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; border-top: var(--rule-line, 1px) solid var(--line, #dcdde8); font-size: 13px; } .ds-notice-meta { margin: 3px 0 0; color: var(--muted, #57596b); } .ds-notice-mono { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: .89em; } .ds-notice-time { display: grid; } .ds-notice-state { color: var(--pending, #69501c); } .ds-notice-time .ds-notice-late { color: var(--overdue, #792c12); } .ds-notice-utc { color: var(--muted, #57596b); } .ds-notice-copy { display: inline-flex; align-items: center; justify-content: center; width: 36px; min-height: 36px; padding: 4px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-status, 4px); background: transparent; color: var(--accent, #43269d); cursor: pointer; } .ds-notice-copy:hover { background: var(--well, #eff0f6); } .ds-notice-copy:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); }@media (prefers-reduced-motion: no-preference) { .ds-notice-copy { transition: background-color 120ms ease-out, border-color 120ms ease-out; } } @media (max-width: 767px) { .ds-queue-head { padding-inline: 12px 6px; } .ds-notice-list { padding: 0 12px 8px; } .ds-notice-item { grid-template-columns: minmax(0, 1fr) auto; } .ds-notice-time { grid-column: 1; } .ds-notice-copy { grid-column: 2; grid-row: 1 / 3; } } @media (max-width: 680px) { .ds-notice-copy { width: 44px; min-height: 44px; } } @media (forced-colors: active) { .ds-queue a:focus-visible, .ds-queue-toggle:focus-visible, .ds-notice-copy:focus-visible { outline-color: Highlight; } }"
+    },
+    {
+      "name": "Authority Check Verdict",
+      "kind": "custom",
+      "description": "The landing rule-set check: pressed choice chips (selected lilac fill, accent text, full inset accent ring; 40px, 44px on phones) above a verdict on the same white sheet. Permitted (released, check), Refused (refused, barred circle) and Rule pending (pending, clock) share one layout: status and contract call, one sentence of consequence, then the rule-set citation against the 2px brand rule. A pending rule never shows an affirmative verdict. The rule-set name and file id come from data; this snippet uses neutral placeholders.",
+      "html": "<div class=\"ds-check\"><fieldset class=\"ds-check-set\"><legend class=\"ds-check-legend\">Authority on the case</legend><div class=\"ds-check-choices\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Court order</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Regulatory directive</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">FIU instruction</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Sanctions designation</button></div></fieldset><fieldset class=\"ds-check-set\"><legend class=\"ds-check-legend\">Action</legend><div class=\"ds-check-choices\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Freeze an account</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">Claw back funds</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Seize an escrow trade</button></div></fieldset><div class=\"ds-verdict\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"><div class=\"ds-verdict-head\"><span class=\"ds-verdict-status ds-verdict-refused\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 18 18 6\"/></svg>Refused</span><code class=\"ds-verdict-call\">clawback</code></div><p class=\"ds-verdict-text\">FIU instruction may not order this under the deployed rule set. The contract returns <code class=\"ds-verdict-code\">AuthorityNotPermitted</code> (<code class=\"ds-verdict-code\">Error(Contract, #5)</code>) and nothing moves.</p><div class=\"ds-verdict-margin\"><strong>Rule-set evidence</strong><span><code class=\"ds-verdict-code\">rules/&lt;id&gt;.json</code> · <code class=\"ds-verdict-code\">case_authorities</code></span></div></div></div>",
+      "css": ".ds-check { box-sizing: border-box; display: grid; gap: 18px; max-width: 560px; padding: 24px; background: var(--sheet, #fff); border: var(--rule-line, 1px) solid var(--line, #dcdde8); border-radius: var(--radius-panel, 8px); color: var(--ink, #19182a); font: 400 16px/1.55 var(--body, \"Instrument Sans\", system-ui, sans-serif); } .ds-check-set { min-width: 0; margin: 0; padding: 0; border: 0; } .ds-check-legend { padding: 0 0 8px; font-size: 14px; font-weight: 600; } .ds-check-choices { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: var(--rule-line, 1px) solid var(--edge, #777888); border-radius: var(--radius-input, 5px); background: var(--sheet, #fff); color: var(--body-color, #393b4c); font: 600 14px/1.35 var(--body, \"Instrument Sans\", system-ui, sans-serif); cursor: pointer; } .ds-chip:hover { background: var(--well, #eff0f6); } .ds-chip:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #6840da); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #fff); } .ds-chip[aria-pressed=\"true\"] { background: var(--selected, #eeeafc); color: var(--accent, #43269d); border-color: var(--accent, #43269d); box-shadow: inset 0 0 0 var(--rule-line, 1px) var(--accent, #43269d); } @media (prefers-reduced-motion: no-preference) { .ds-chip { transition: background-color 120ms ease-out, border-color 120ms ease-out; } } .ds-verdict { display: grid; gap: 12px; padding-top: 18px; border-top: var(--rule-line, 1px) solid var(--line, #dcdde8); } .ds-verdict-head { display: flex; gap: 10px; align-items: center; } .ds-verdict-status { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 7px; border-radius: var(--radius-status, 4px); font-size: 12px; font-weight: 650; line-height: 1.4; } .ds-verdict-status svg { flex: none; } .ds-verdict-refused { color: var(--refused, #8d2839); background: var(--refused-wash, #faecef); } .ds-verdict-call { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: 13px; color: var(--muted, #57596b); } .ds-verdict-text { margin: 0; font-weight: 500; } .ds-verdict-code { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: .91em; overflow-wrap: anywhere; } .ds-verdict-margin { display: grid; gap: 2px; align-content: center; padding-inline-start: 12px; border-inline-start: var(--rule-evidence, 2px) solid var(--brand, #6840da); font-size: 13px; line-height: 1.5; color: var(--muted, #57596b); overflow-wrap: anywhere; } @media (max-width: 680px) { .ds-check { padding: 16px; } .ds-chip { min-height: 44px; } } @media (forced-colors: active) { .ds-chip[aria-pressed=\"true\"] { border: var(--rule-evidence, 2px) solid Highlight; text-decoration: underline; } .ds-chip:focus-visible { outline-color: Highlight; } .ds-verdict-margin { border-color: CanvasText; } .ds-verdict-status { border: var(--rule-line, 1px) solid currentColor; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The citation margin",
+    "overview": "Rulebook connects an issuer’s exercise of contract powers to the case and legal authority behind it. The landing page leads with the same two-column record the officer reads in the app. A short violet rule attaches a transaction, simulation result or rule citation to its outcome. The replay applies the same treatment to one recorded case.\n\nThe brand mark compresses this layout into a violet square with three white lines and a citation margin. Keep environment, signer, authority and freshness legible. All surfaces refer to Stellar Testnet. Jurisdiction names and codes appear in case and rule-set content.",
+    "keyCharacteristics": [],
+    "rules": [],
+    "dos": [
+      "Put authority and provenance within the same reading unit as the decision.",
+      "Keep the visible distinction between contract events, simulations and watcher output in print and forced colours.",
+      "Preserve each action, rule reference, external destination, raw exhibit and testnet limitation.",
+      "Use the footer text “Testnet demo. Nothing here is production-ready.”"
+    ],
+    "donts": [
+      "Avoid fake workspace destinations, invented metrics, sign-off badges and implied regulator filing.",
+      "Keep national emblems and country names out of product chrome. Keep legal source titles intact within records.",
+      "Keep status textures, oversized stamps and ornamental dividers out of reading and working surfaces."
+    ]
+  }
+}

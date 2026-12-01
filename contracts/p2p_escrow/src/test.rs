@@ -39,6 +39,7 @@ struct Setup {
     sac: StellarAssetClient<'static>,
     seller: Address,
     buyer: Address,
+    case_freeze: Address,
 }
 
 fn setup() -> Setup {
@@ -53,16 +54,17 @@ fn setup() -> Setup {
     sac.mint(&seller, &1000);
 
     let pk = BytesN::from_array(&env, &hex::<32>(PK_HEX));
+    let case_freeze = Address::generate(&env);
     let id = env.register_at(
         &Address::from_str(&env, ESCROW_C),
         P2pEscrow,
-        (Address::generate(&env), sac_c.address(), pk),
+        (case_freeze.clone(), sac_c.address(), pk),
     );
     let esc = P2pEscrowClient::new(&env, &id);
     let buyer = Address::from_str(&env, BUYER_C);
     let token = TokenClient::new(&env, &sac_c.address());
     esc.open_trade(&seller, &buyer, &500, &EXPIRY);
-    Setup { env, esc, token, sac, seller, buyer }
+    Setup { env, esc, token, sac, seller, buyer, case_freeze }
 }
 
 fn attestation(s: &Setup) -> (Bytes, BytesN<64>) {
@@ -171,4 +173,30 @@ fn open_validation_and_ids() {
     );
     assert_eq!(s.esc.open_trade(&s.seller, &s.buyer, &1, &EXPIRY), 2);
     assert_eq!(s.token.balance(&s.esc.address), 501);
+}
+
+#[test]
+fn seize_burns_only_that_trade_and_needs_case_freeze() {
+    let s = setup();
+    s.sac.mint(&s.seller, &300);
+    let second = s.esc.open_trade(&s.seller, &s.buyer, &300, &EXPIRY);
+    s.env.mock_auths(&[]);
+    assert!(s.esc.try_seize(&1).is_err());
+    s.env.mock_auths(&[soroban_sdk::testutils::MockAuth {
+        address: &s.case_freeze,
+        invoke: &soroban_sdk::testutils::MockAuthInvoke {
+            contract: &s.esc.address,
+            fn_name: "seize",
+            args: (1u64,).into_val(&s.env),
+            sub_invokes: &[],
+        },
+    }]);
+    assert_eq!(s.esc.seize(&1), (s.seller.clone(), 500));
+    assert_eq!(s.esc.get_trade(&1).unwrap().status, TradeStatus::Seized);
+    assert_eq!(s.token.balance(&s.esc.address), 300);
+    s.env.mock_all_auths();
+    assert_eq!(s.esc.try_seize(&1), Err(Ok(Error::TradeNotOpen)));
+    s.env.ledger().set_timestamp(EXPIRY);
+    s.esc.refund(&second);
+    assert_eq!(s.token.balance(&s.seller), 1000 - 500 + 300 - 300 + 300);
 }

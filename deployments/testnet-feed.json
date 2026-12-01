@@ -1,8 +1,17 @@
 {
-  "generated_at": "2026-11-29T23:40:12.417Z",
+  "generated_at": "2026-11-30T10:23:50.869Z",
   "network": "testnet",
-  "cursor": "0025745726189338623-4294967295",
-  "last_ledger": 5994393,
+  "cursor": "0025778896221765631-4294967295",
+  "last_ledger": 6002116,
+  "watcher": {
+    "last_ok_at": "2026-11-30T10:23:50.869Z",
+    "last_error": null,
+    "consecutive_failures": 0,
+    "scanned_to": 6002116,
+    "tip": 6002116,
+    "lag_ledgers": 0,
+    "gaps": []
+  },
   "rule_sets": [
     {
       "jurisdiction": "GH",
@@ -155,113 +164,285 @@
   "cases": [
     {
       "jurisdiction": "NG",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
-      "case_id": "1795989769",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "case_id": "1796033913",
       "authority": "CourtOrder",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
       "status": "closed",
-      "opened_at": "2026-11-29T22:02:55Z",
-      "tx": "d0682a437d702349b3353da34b59e072089eab070df11252128a61047dd473a8"
+      "opened_at": "2026-11-30T10:18:40Z",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885"
     },
     {
       "jurisdiction": "NG",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
-      "case_id": "1795989770",
-      "authority": "FiuInstruction",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "case_id": "1796033916",
+      "authority": "RegulatoryDirective",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
       "status": "closed",
-      "opened_at": "2026-11-29T22:03:45Z",
-      "tx": "7d8abcd914c69b06bfe1520ac637474389515ded45d187e5dfb3f10283d8a676"
+      "opened_at": "2026-11-30T10:19:20Z",
+      "tx": "1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b"
+    },
+    {
+      "jurisdiction": "NG",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "case_id": "1796033914",
+      "authority": "FiuInstruction",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "status": "closed",
+      "opened_at": "2026-11-30T10:20:20Z",
+      "tx": "f596ecb9d9dd8abc9b2918aa2627c463501995b42a9aeeb7c143654a0ffe73cd"
+    },
+    {
+      "jurisdiction": "NG",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "case_id": "1796033915",
+      "authority": "CourtOrder",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "status": "closed",
+      "opened_at": "2026-11-30T10:23:15Z",
+      "tx": "bb8c084c02b524935f17ea1b20bfd5afb829470579e9261ecfd9ff158a10696d"
     }
   ],
   "actions": [
     {
-      "id": "0025740718257528832-0000000001",
+      "id": "0025778539739619328-0000000001",
+      "jurisdiction": "NG",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "reference_hash": null,
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002034,
+      "at": "2026-11-30T10:16:55Z",
+      "tx": "9ae53f58de7daffd43ece56a768f759e1eae842cbc620b0f8dacb42c3b7d1045"
+    },
+    {
+      "id": "0025778561214390272-0000000001",
+      "jurisdiction": "NG",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "reference_hash": null,
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002039,
+      "at": "2026-11-30T10:17:20Z",
+      "tx": "d5246010ec91374d00a8bf5bd5fbead64d1aa93a5c7c556f595bddb75f424ac3"
+    },
+    {
+      "id": "0025778578394243072-0000000001",
+      "jurisdiction": "NG",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "reference_hash": null,
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002043,
+      "at": "2026-11-30T10:17:40Z",
+      "tx": "15e388d8626fc0a7a5b46510b909b5f9b4e3b8162f68ae08c937e99e79ba0b5d"
+    },
+    {
+      "id": "0025778591279128576-0000000001",
+      "jurisdiction": "NG",
+      "kind": "authorized",
+      "case_id": null,
+      "account": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": null,
+      "reference_hash": null,
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002046,
+      "at": "2026-11-30T10:17:55Z",
+      "tx": "3e353495a6661b7c1514489e6aab163679020b846939672b5c55db6328e3922e"
+    },
+    {
+      "id": "0025778629933862912-0000000002",
       "jurisdiction": "NG",
       "kind": "frozen",
-      "case_id": "1795989769",
+      "case_id": "1796033913",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
       "amount": null,
       "balance": "10000000000",
       "authority": "CourtOrder",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-      "ledger": 5993228,
-      "at": "2026-11-29T22:03:05Z",
-      "tx": "4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c"
+      "ledger": 6002055,
+      "at": "2026-11-30T10:18:40Z",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885"
     },
     {
-      "id": "0025740726847442944-0000000001",
+      "id": "0025778629933862912-0000000004",
+      "jurisdiction": "NG",
+      "kind": "frozen",
+      "case_id": "1796033913",
+      "account": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+      "trade_id": null,
+      "amount": null,
+      "balance": "10000000000",
+      "authority": "CourtOrder",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002055,
+      "at": "2026-11-30T10:18:40Z",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885"
+    },
+    {
+      "id": "0025778655703687168-0000000001",
       "jurisdiction": "NG",
       "kind": "clawed_back",
-      "case_id": "1795989769",
+      "case_id": "1796033913",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
       "amount": "1000000000",
       "balance": null,
       "authority": "CourtOrder",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-      "ledger": 5993230,
-      "at": "2026-11-29T22:03:15Z",
-      "tx": "a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0"
+      "ledger": 6002061,
+      "at": "2026-11-30T10:19:10Z",
+      "tx": "0d961724d50ee61c666894c965f1371e7cd67da3acff8b25a65dbb9974cb827d"
     },
     {
-      "id": "0025740735437385728-0000000001",
+      "id": "0025778664293613568-0000000001",
       "jurisdiction": "NG",
-      "kind": "unfrozen",
-      "case_id": "1795989769",
+      "kind": "frozen",
+      "case_id": "1796033916",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
+      "amount": null,
+      "balance": "9000000000",
+      "authority": "RegulatoryDirective",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002063,
+      "at": "2026-11-30T10:19:20Z",
+      "tx": "1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b"
+    },
+    {
+      "id": "0025778672883535872-0000000000",
+      "jurisdiction": "NG",
+      "kind": "hold_released",
+      "case_id": "1796033913",
+      "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
       "amount": null,
       "balance": null,
       "authority": "CourtOrder",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-      "ledger": 5993232,
-      "at": "2026-11-29T22:03:25Z",
-      "tx": "c380b455d24c8268ea0ff5d2077c8c123bf1ec21b38358cd3cccd47d2463fd9f"
+      "ledger": 6002065,
+      "at": "2026-11-30T10:19:30Z",
+      "tx": "3b0b417b93dbd4527cb3e6d2599617960f4f81ca93094abb4275fb421c211c64",
+      "remaining_holds": 1
     },
     {
-      "id": "0025740761207275520-0000000001",
+      "id": "0025778681473470464-0000000001",
+      "jurisdiction": "NG",
+      "kind": "unfrozen",
+      "case_id": "1796033916",
+      "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": "RegulatoryDirective",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002067,
+      "at": "2026-11-30T10:19:40Z",
+      "tx": "b51e3bb18e1d7debd9cc4bac3a8ee3948ad18c5a9c8b0849cf0e6dfdd2a27404"
+    },
+    {
+      "id": "0025778698653372416-0000000001",
+      "jurisdiction": "NG",
+      "kind": "unfrozen",
+      "case_id": "1796033913",
+      "account": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+      "trade_id": null,
+      "amount": null,
+      "balance": null,
+      "authority": "CourtOrder",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002071,
+      "at": "2026-11-30T10:20:00Z",
+      "tx": "21ab138e7bd14bedade9305f14a62a2a064a34e0916e8fdad86508e59bea1569"
+    },
+    {
+      "id": "0025778724423135232-0000000001",
       "jurisdiction": "NG",
       "kind": "frozen",
-      "case_id": "1795989770",
+      "case_id": "1796033914",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
       "amount": null,
       "balance": "9000000000",
       "authority": "FiuInstruction",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-      "ledger": 5993238,
-      "at": "2026-11-29T22:03:55Z",
-      "tx": "93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9"
+      "ledger": 6002077,
+      "at": "2026-11-30T10:20:30Z",
+      "tx": "85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225"
     },
     {
-      "id": "0025740769797152768-0000000001",
+      "id": "0025778741602996224-0000000001",
       "jurisdiction": "NG",
       "kind": "unfrozen",
-      "case_id": "1795989770",
+      "case_id": "1796033914",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "trade_id": null,
       "amount": null,
       "balance": null,
       "authority": "FiuInstruction",
-      "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
       "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-      "ledger": 5993240,
-      "at": "2026-11-29T22:04:05Z",
-      "tx": "c05d964b266680e926593ced21267404469a52012ade4a0d10b5743ed0ca30da"
+      "ledger": 6002081,
+      "at": "2026-11-30T10:20:50Z",
+      "tx": "54abd5b044f5800a397a39b9c996b03211a4cddc677e63bd7793f650bcf39b36"
+    },
+    {
+      "id": "0025778874747035648-0000000002",
+      "jurisdiction": "NG",
+      "kind": "seized",
+      "case_id": "1796033915",
+      "account": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
+      "trade_id": "3",
+      "amount": "200000000",
+      "balance": null,
+      "authority": "CourtOrder",
+      "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+      "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+      "ledger": 6002112,
+      "at": "2026-11-30T10:23:25Z",
+      "tx": "af7dfff529eea25b078ea3fe3e30a33ccd1ce508d1b9bf5711bc127b3a78b2fa"
     }
   ],
   "notices": [
     {
-      "id": "0025740718257528832-0000000001",
+      "id": "0025778629933862912-0000000002",
       "jurisdiction": "NG",
       "action": "frozen",
-      "case_id": "1795989769",
+      "case_id": "1796033913",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
-      "occurred_at": "2026-11-29T22:03:05Z",
-      "deadline": "2026-11-30T22:03:05.000Z",
+      "occurred_at": "2026-11-30T10:18:40Z",
+      "deadline": "2026-12-01T10:18:40.000Z",
       "without_delay": false,
       "to": [
         "CBN"
@@ -279,17 +460,51 @@
         "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
       },
       "status": "draft",
-      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989769 (CourtOrder; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), balance 10000000000 at 2026-11-29T22:03:05Z, tx 4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c. Rule: Nigeria 26.18.4; Schedule 7.",
-      "tx": "4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c"
+      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1796033913 (CourtOrder; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), balance 1000 at 2026-11-30T10:18:40Z, tx 70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885. Rule: Nigeria 26.18.4; Schedule 7.",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885",
+      "detected_at": "2026-11-30T10:20:51.549Z",
+      "submission": null,
+      "stage": "open"
     },
     {
-      "id": "0025740726847442944-0000000001",
+      "id": "0025778629933862912-0000000004",
+      "jurisdiction": "NG",
+      "action": "frozen",
+      "case_id": "1796033913",
+      "account": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+      "occurred_at": "2026-11-30T10:18:40Z",
+      "deadline": "2026-12-01T10:18:40.000Z",
+      "without_delay": false,
+      "to": [
+        "CBN"
+      ],
+      "to_if_relevant": [
+        "NFIU"
+      ],
+      "rule_ref": "26.18.4; Schedule 7",
+      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
+      "rule_source": {
+        "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+        "issuer": "Central Bank of Nigeria",
+        "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+        "in_force": "2026-11-05",
+        "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
+      },
+      "status": "draft",
+      "body": "frozen of GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7 under case 1796033913 (CourtOrder; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), balance 1000 at 2026-11-30T10:18:40Z, tx 70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885. Rule: Nigeria 26.18.4; Schedule 7.",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885",
+      "detected_at": "2026-11-30T10:20:51.549Z",
+      "submission": null,
+      "stage": "open"
+    },
+    {
+      "id": "0025778655703687168-0000000001",
       "jurisdiction": "NG",
       "action": "clawed_back",
-      "case_id": "1795989769",
+      "case_id": "1796033913",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
-      "occurred_at": "2026-11-29T22:03:15Z",
-      "deadline": "2026-11-30T22:03:15.000Z",
+      "occurred_at": "2026-11-30T10:19:10Z",
+      "deadline": "2026-12-01T10:19:10.000Z",
       "without_delay": false,
       "to": [
         "CBN"
@@ -307,17 +522,51 @@
         "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
       },
       "status": "draft",
-      "body": "clawed_back of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989769 (CourtOrder; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), amount 1000000000 at 2026-11-29T22:03:15Z, tx a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0. Rule: Nigeria 26.18.4; Schedule 7.",
-      "tx": "a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0"
+      "body": "clawed_back of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1796033913 (CourtOrder; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), amount 100 at 2026-11-30T10:19:10Z, tx 0d961724d50ee61c666894c965f1371e7cd67da3acff8b25a65dbb9974cb827d. Rule: Nigeria 26.18.4; Schedule 7.",
+      "tx": "0d961724d50ee61c666894c965f1371e7cd67da3acff8b25a65dbb9974cb827d",
+      "detected_at": "2026-11-30T10:20:51.549Z",
+      "submission": null,
+      "stage": "open"
     },
     {
-      "id": "0025740761207275520-0000000001",
+      "id": "0025778664293613568-0000000001",
       "jurisdiction": "NG",
       "action": "frozen",
-      "case_id": "1795989770",
+      "case_id": "1796033916",
       "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
-      "occurred_at": "2026-11-29T22:03:55Z",
-      "deadline": "2026-11-30T22:03:55.000Z",
+      "occurred_at": "2026-11-30T10:19:20Z",
+      "deadline": "2026-12-01T10:19:20.000Z",
+      "without_delay": false,
+      "to": [
+        "CBN"
+      ],
+      "to_if_relevant": [
+        "NFIU"
+      ],
+      "rule_ref": "26.18.4; Schedule 7",
+      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
+      "rule_source": {
+        "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+        "issuer": "Central Bank of Nigeria",
+        "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+        "in_force": "2026-11-05",
+        "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
+      },
+      "status": "draft",
+      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1796033916 (RegulatoryDirective; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), balance 900 at 2026-11-30T10:19:20Z, tx 1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b. Rule: Nigeria 26.18.4; Schedule 7.",
+      "tx": "1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b",
+      "detected_at": "2026-11-30T10:20:51.549Z",
+      "submission": null,
+      "stage": "open"
+    },
+    {
+      "id": "0025778724423135232-0000000001",
+      "jurisdiction": "NG",
+      "action": "frozen",
+      "case_id": "1796033914",
+      "account": "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+      "occurred_at": "2026-11-30T10:20:30Z",
+      "deadline": "2026-12-01T10:20:30.000Z",
       "without_delay": false,
       "to": [
         "CBN",
@@ -334,40 +583,86 @@
         "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
       },
       "status": "draft",
-      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1795989770 (FiuInstruction; ref hash f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3), balance 9000000000 at 2026-11-29T22:03:55Z, tx 93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9. Rule: Nigeria 26.18.4; Schedule 7.",
-      "tx": "93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9"
+      "body": "frozen of GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG under case 1796033914 (FiuInstruction; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), balance 900 at 2026-11-30T10:20:30Z, tx 85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225. Rule: Nigeria 26.18.4; Schedule 7.",
+      "tx": "85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225",
+      "detected_at": "2026-11-30T10:20:51.549Z",
+      "submission": null,
+      "stage": "open"
+    },
+    {
+      "id": "0025778874747035648-0000000002",
+      "jurisdiction": "NG",
+      "action": "seized",
+      "case_id": "1796033915",
+      "account": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
+      "occurred_at": "2026-11-30T10:23:25Z",
+      "deadline": "2026-12-01T10:23:25.000Z",
+      "without_delay": false,
+      "to": [
+        "CBN"
+      ],
+      "to_if_relevant": [
+        "NFIU"
+      ],
+      "rule_ref": "26.18.4; Schedule 7",
+      "rule_note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU.",
+      "rule_source": {
+        "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+        "issuer": "Central Bank of Nigeria",
+        "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+        "in_force": "2026-11-05",
+        "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
+      },
+      "status": "draft",
+      "body": "seized of GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H under case 1796033915 (CourtOrder; ref hash 8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328), escrow trade 3, amount 20 at 2026-11-30T10:23:25Z, tx af7dfff529eea25b078ea3fe3e30a33ccd1ce508d1b9bf5711bc127b3a78b2fa. Rule: Nigeria 26.18.4; Schedule 7.",
+      "tx": "af7dfff529eea25b078ea3fe3e30a33ccd1ce508d1b9bf5711bc127b3a78b2fa",
+      "detected_at": "2026-11-30T10:23:50.869Z",
+      "submission": null,
+      "stage": "open"
     }
   ],
   "trades": [
     {
       "jurisdiction": "NG",
-      "contract": "CCPVPIHFPZJT4EMPQPK2MMQZQV3XOIHC4Q6ZU3DRKA6S6G5BWOSGYABM",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
       "trade_id": "1",
       "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
       "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
       "amount": "500000000",
-      "expiry": "1795993458",
+      "expiry": "1796037662",
       "status": "released",
-      "updated_at": "2026-11-29T22:04:35Z",
-      "tx": "95ee29c1e33a28e8cabca68b522033b3a693cdbd8adf809fede9ec94034be751"
+      "updated_at": "2026-11-30T10:21:20Z",
+      "tx": "12b64e23ebe5abf6055452b0f3d6c874dcfebe4ef81cd3befb1b94db562ca5a2"
     },
     {
       "jurisdiction": "NG",
-      "contract": "CCPVPIHFPZJT4EMPQPK2MMQZQV3XOIHC4Q6ZU3DRKA6S6G5BWOSGYABM",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
       "trade_id": "2",
       "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
       "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
       "amount": "100000000",
-      "expiry": "1795989940",
+      "expiry": "1796034145",
       "status": "refunded",
-      "updated_at": "2026-11-29T22:06:10Z",
-      "tx": "f2838ee12f8cddacc0cbbcfe93f6fd5620e197b7e40270a3b2d1ba27489cd228"
+      "updated_at": "2026-11-30T10:22:55Z",
+      "tx": "ad5704a66743f6998c3bbd1f5027aeadc54a8b207577f1e17cfe506a6c81377c"
+    },
+    {
+      "jurisdiction": "NG",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
+      "trade_id": "3",
+      "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
+      "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+      "amount": "200000000",
+      "expiry": "1796037780",
+      "status": "seized",
+      "updated_at": "2026-11-30T10:23:25Z",
+      "tx": "af7dfff529eea25b078ea3fe3e30a33ccd1ce508d1b9bf5711bc127b3a78b2fa"
     }
   ],
   "events": [
     {
-      "id": "0025740696782675968-0000000000",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778522559688704-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "officer_set",
       "topics": [
         "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7"
@@ -375,165 +670,324 @@
       "data": {
         "enabled": true
       },
-      "ledger": 5993223,
-      "at": "2026-11-29T22:02:40Z",
-      "tx": "50bef82c1b508a3fa043f0a0870d2052a51e14ce98378c1cc2553538bb60ece4"
+      "ledger": 6002030,
+      "at": "2026-11-30T10:16:35Z",
+      "tx": "0eb037dcab07975136273d04764e3462cff268f66f6134486f789f8179f85088"
     },
     {
-      "id": "0025740709667561472-0000000000",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778539739619328-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "authorized",
+      "topics": [
+        "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
+      ],
+      "data": {
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7"
+      },
+      "ledger": 6002034,
+      "at": "2026-11-30T10:16:55Z",
+      "tx": "9ae53f58de7daffd43ece56a768f759e1eae842cbc620b0f8dacb42c3b7d1045"
+    },
+    {
+      "id": "0025778561214390272-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "authorized",
+      "topics": [
+        "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7"
+      ],
+      "data": {
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7"
+      },
+      "ledger": 6002039,
+      "at": "2026-11-30T10:17:20Z",
+      "tx": "d5246010ec91374d00a8bf5bd5fbead64d1aa93a5c7c556f595bddb75f424ac3"
+    },
+    {
+      "id": "0025778578394243072-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "authorized",
+      "topics": [
+        "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
+      ],
+      "data": {
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7"
+      },
+      "ledger": 6002043,
+      "at": "2026-11-30T10:17:40Z",
+      "tx": "15e388d8626fc0a7a5b46510b909b5f9b4e3b8162f68ae08c937e99e79ba0b5d"
+    },
+    {
+      "id": "0025778591279128576-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "authorized",
+      "topics": [
+        "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW"
+      ],
+      "data": {
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7"
+      },
+      "ledger": 6002046,
+      "at": "2026-11-30T10:17:55Z",
+      "tx": "3e353495a6661b7c1514489e6aab163679020b846939672b5c55db6328e3922e"
+    },
+    {
+      "id": "0025778629933862912-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "case_opened",
       "topics": [
-        "1795989769"
+        "1796033913"
       ],
       "data": {
         "authority": "CourtOrder",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993226,
-      "at": "2026-11-29T22:02:55Z",
-      "tx": "d0682a437d702349b3353da34b59e072089eab070df11252128a61047dd473a8"
+      "ledger": 6002055,
+      "at": "2026-11-30T10:18:40Z",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885"
     },
     {
-      "id": "0025740718257528832-0000000001",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778629933862912-0000000002",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "frozen",
       "topics": [
-        "1795989769",
+        "1796033913",
         "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
       ],
       "data": {
         "authority": "CourtOrder",
         "balance": "10000000000",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993228,
-      "at": "2026-11-29T22:03:05Z",
-      "tx": "4506c2a8abf148282e5db381d18e5a626d65d4fe3667864a725fa041dbebcd2c"
+      "ledger": 6002055,
+      "at": "2026-11-30T10:18:40Z",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885"
     },
     {
-      "id": "0025740726847442944-0000000001",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778629933862912-0000000004",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "frozen",
+      "topics": [
+        "1796033913",
+        "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7"
+      ],
+      "data": {
+        "authority": "CourtOrder",
+        "balance": "10000000000",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002055,
+      "at": "2026-11-30T10:18:40Z",
+      "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885"
+    },
+    {
+      "id": "0025778655703687168-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "clawed_back",
       "topics": [
-        "1795989769",
+        "1796033913",
         "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
       ],
       "data": {
         "amount": "1000000000",
         "authority": "CourtOrder",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993230,
-      "at": "2026-11-29T22:03:15Z",
-      "tx": "a3e78d4dbf90ec6b9b1c1a1da78247935cd9aacf2926ea4c8b9443acaa6728d0"
+      "ledger": 6002061,
+      "at": "2026-11-30T10:19:10Z",
+      "tx": "0d961724d50ee61c666894c965f1371e7cd67da3acff8b25a65dbb9974cb827d"
     },
     {
-      "id": "0025740735437385728-0000000001",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
-      "name": "unfrozen",
+      "id": "0025778664293613568-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "case_opened",
       "topics": [
-        "1795989769",
+        "1796033916"
+      ],
+      "data": {
+        "authority": "RegulatoryDirective",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002063,
+      "at": "2026-11-30T10:19:20Z",
+      "tx": "1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b"
+    },
+    {
+      "id": "0025778664293613568-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "frozen",
+      "topics": [
+        "1796033916",
+        "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
+      ],
+      "data": {
+        "authority": "RegulatoryDirective",
+        "balance": "9000000000",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002063,
+      "at": "2026-11-30T10:19:20Z",
+      "tx": "1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b"
+    },
+    {
+      "id": "0025778672883535872-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "hold_released",
+      "topics": [
+        "1796033913",
         "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
       ],
       "data": {
         "authority": "CourtOrder",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+        "remaining": 1
       },
-      "ledger": 5993232,
-      "at": "2026-11-29T22:03:25Z",
-      "tx": "c380b455d24c8268ea0ff5d2077c8c123bf1ec21b38358cd3cccd47d2463fd9f"
+      "ledger": 6002065,
+      "at": "2026-11-30T10:19:30Z",
+      "tx": "3b0b417b93dbd4527cb3e6d2599617960f4f81ca93094abb4275fb421c211c64"
     },
     {
-      "id": "0025740744027316224-0000000000",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778681473470464-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "unfrozen",
+      "topics": [
+        "1796033916",
+        "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
+      ],
+      "data": {
+        "authority": "RegulatoryDirective",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002067,
+      "at": "2026-11-30T10:19:40Z",
+      "tx": "b51e3bb18e1d7debd9cc4bac3a8ee3948ad18c5a9c8b0849cf0e6dfdd2a27404"
+    },
+    {
+      "id": "0025778690063421440-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "case_closed",
       "topics": [
-        "1795989769"
+        "1796033916"
+      ],
+      "data": {
+        "authority": "RegulatoryDirective",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002069,
+      "at": "2026-11-30T10:19:50Z",
+      "tx": "eb905fe33fb5391eeb6b094691ee04c7809c248639e3e35b0f64bc4f6bcb0698"
+    },
+    {
+      "id": "0025778698653372416-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "unfrozen",
+      "topics": [
+        "1796033913",
+        "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7"
       ],
       "data": {
         "authority": "CourtOrder",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993234,
-      "at": "2026-11-29T22:03:35Z",
-      "tx": "33c858f5b63dcfffc0da098a9b4caea5f561148c4aa65880ccf10adcc1fda1cc"
+      "ledger": 6002071,
+      "at": "2026-11-30T10:20:00Z",
+      "tx": "21ab138e7bd14bedade9305f14a62a2a064a34e0916e8fdad86508e59bea1569"
     },
     {
-      "id": "0025740752617271296-0000000000",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778707243257856-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "case_closed",
+      "topics": [
+        "1796033913"
+      ],
+      "data": {
+        "authority": "CourtOrder",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002073,
+      "at": "2026-11-30T10:20:10Z",
+      "tx": "861140fb341c7b479634c291c6f5f19ed378c1c132136ceafdd3e29dc6b1b0c0"
+    },
+    {
+      "id": "0025778715833204736-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "case_opened",
       "topics": [
-        "1795989770"
+        "1796033914"
       ],
       "data": {
         "authority": "FiuInstruction",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993236,
-      "at": "2026-11-29T22:03:45Z",
-      "tx": "7d8abcd914c69b06bfe1520ac637474389515ded45d187e5dfb3f10283d8a676"
+      "ledger": 6002075,
+      "at": "2026-11-30T10:20:20Z",
+      "tx": "f596ecb9d9dd8abc9b2918aa2627c463501995b42a9aeeb7c143654a0ffe73cd"
     },
     {
-      "id": "0025740761207275520-0000000001",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778724423135232-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "frozen",
       "topics": [
-        "1795989770",
+        "1796033914",
         "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
       ],
       "data": {
         "authority": "FiuInstruction",
         "balance": "9000000000",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993238,
-      "at": "2026-11-29T22:03:55Z",
-      "tx": "93282d8bddbdbf30bcc41644f2bac2c8eefe5f766cc973c5b066129297b93dc9"
+      "ledger": 6002077,
+      "at": "2026-11-30T10:20:30Z",
+      "tx": "85b4c4d4feb6b7287fa3dc9b0a147edfb1188206f2df46f899177f6986347225"
     },
     {
-      "id": "0025740769797152768-0000000001",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778741602996224-0000000001",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "unfrozen",
       "topics": [
-        "1795989770",
+        "1796033914",
         "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG"
       ],
       "data": {
         "authority": "FiuInstruction",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993240,
-      "at": "2026-11-29T22:04:05Z",
-      "tx": "c05d964b266680e926593ced21267404469a52012ade4a0d10b5743ed0ca30da"
+      "ledger": 6002081,
+      "at": "2026-11-30T10:20:50Z",
+      "tx": "54abd5b044f5800a397a39b9c996b03211a4cddc677e63bd7793f650bcf39b36"
     },
     {
-      "id": "0025740778387066880-0000000000",
-      "contract": "CALZ7N2QYYF3HD7R6KUHEVKKUBM4JPEBZRGOUNVY37TEUEPPXESLEWS5",
+      "id": "0025778750192930816-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
       "name": "case_closed",
       "topics": [
-        "1795989770"
+        "1796033914"
       ],
       "data": {
         "authority": "FiuInstruction",
         "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
-        "reference_hash": "f4cddefa007c0095e3f702fe6825c6767e5f03249ba5f996b0674f772afcdff3"
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
       },
-      "ledger": 5993242,
-      "at": "2026-11-29T22:04:15Z",
-      "tx": "6b6bf5dd726abf2441e2cb5bbb0a31ede2dacc600b1ef8c9876a2ec5ac77f66c"
+      "ledger": 6002083,
+      "at": "2026-11-30T10:21:00Z",
+      "tx": "a7fccaa471a647688643ad48844c7f6c5d52192ecad1a97981c9e0ed729e4067"
     },
     {
-      "id": "0025740786976989184-0000000001",
-      "contract": "CCPVPIHFPZJT4EMPQPK2MMQZQV3XOIHC4Q6ZU3DRKA6S6G5BWOSGYABM",
+      "id": "0025778758782857216-0000000001",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
       "name": "trade_opened",
       "topics": [
         "1"
@@ -541,16 +995,16 @@
       "data": {
         "amount": "500000000",
         "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
-        "expiry": "1795993458",
+        "expiry": "1796037662",
         "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
       },
-      "ledger": 5993244,
-      "at": "2026-11-29T22:04:25Z",
-      "tx": "fac0c128c942e8bbae33d570c9f500f2d38f99260fddfd296693466325b836b8"
+      "ledger": 6002085,
+      "at": "2026-11-30T10:21:10Z",
+      "tx": "b239f11df383ec181e25f52366e5887c1e086b9b2008260f33d1a30d37ff2c6d"
     },
     {
-      "id": "0025740795566956544-0000000001",
-      "contract": "CCPVPIHFPZJT4EMPQPK2MMQZQV3XOIHC4Q6ZU3DRKA6S6G5BWOSGYABM",
+      "id": "0025778767372832768-0000000001",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
       "name": "trade_released",
       "topics": [
         "1"
@@ -559,13 +1013,13 @@
         "amount": "500000000",
         "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7"
       },
-      "ledger": 5993246,
-      "at": "2026-11-29T22:04:35Z",
-      "tx": "95ee29c1e33a28e8cabca68b522033b3a693cdbd8adf809fede9ec94034be751"
+      "ledger": 6002087,
+      "at": "2026-11-30T10:21:20Z",
+      "tx": "12b64e23ebe5abf6055452b0f3d6c874dcfebe4ef81cd3befb1b94db562ca5a2"
     },
     {
-      "id": "0025740804156837888-0000000001",
-      "contract": "CCPVPIHFPZJT4EMPQPK2MMQZQV3XOIHC4Q6ZU3DRKA6S6G5BWOSGYABM",
+      "id": "0025778775962750976-0000000001",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
       "name": "trade_opened",
       "topics": [
         "2"
@@ -573,16 +1027,16 @@
       "data": {
         "amount": "100000000",
         "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
-        "expiry": "1795989940",
+        "expiry": "1796034145",
         "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
       },
-      "ledger": 5993248,
-      "at": "2026-11-29T22:04:45Z",
-      "tx": "9ad4cf2cd1e9e21bcd4a667c41d02802e50fb39c426968649a4de7ab29c3fc80"
+      "ledger": 6002089,
+      "at": "2026-11-30T10:21:30Z",
+      "tx": "5b9a8841cb1f66d27fca368e5ba7f59d57b4d9605eb97fbc24bb4137cdf43cd0"
     },
     {
-      "id": "0025740877171298304-0000000001",
-      "contract": "CCPVPIHFPZJT4EMPQPK2MMQZQV3XOIHC4Q6ZU3DRKA6S6G5BWOSGYABM",
+      "id": "0025778848977166336-0000000001",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
       "name": "trade_refunded",
       "topics": [
         "2"
@@ -591,9 +1045,93 @@
         "amount": "100000000",
         "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
       },
-      "ledger": 5993265,
-      "at": "2026-11-29T22:06:10Z",
-      "tx": "f2838ee12f8cddacc0cbbcfe93f6fd5620e197b7e40270a3b2d1ba27489cd228"
+      "ledger": 6002106,
+      "at": "2026-11-30T10:22:55Z",
+      "tx": "ad5704a66743f6998c3bbd1f5027aeadc54a8b207577f1e17cfe506a6c81377c"
+    },
+    {
+      "id": "0025778857567109120-0000000001",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
+      "name": "trade_opened",
+      "topics": [
+        "3"
+      ],
+      "data": {
+        "amount": "200000000",
+        "buyer": "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+        "expiry": "1796037780",
+        "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
+      },
+      "ledger": 6002108,
+      "at": "2026-11-30T10:23:05Z",
+      "tx": "b6b7ea72f3e2ae0aabe666814d7bafcde5234158236b189f7b99f7aae8f67777"
+    },
+    {
+      "id": "0025778866157031424-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "case_opened",
+      "topics": [
+        "1796033915"
+      ],
+      "data": {
+        "authority": "CourtOrder",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002110,
+      "at": "2026-11-30T10:23:15Z",
+      "tx": "bb8c084c02b524935f17ea1b20bfd5afb829470579e9261ecfd9ff158a10696d"
+    },
+    {
+      "id": "0025778874747035648-0000000001",
+      "contract": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
+      "name": "trade_seized",
+      "topics": [
+        "3"
+      ],
+      "data": {
+        "amount": "200000000",
+        "seller": "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
+      },
+      "ledger": 6002112,
+      "at": "2026-11-30T10:23:25Z",
+      "tx": "af7dfff529eea25b078ea3fe3e30a33ccd1ce508d1b9bf5711bc127b3a78b2fa"
+    },
+    {
+      "id": "0025778874747035648-0000000002",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "seized",
+      "topics": [
+        "1796033915",
+        "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H"
+      ],
+      "data": {
+        "amount": "200000000",
+        "authority": "CourtOrder",
+        "escrow": "CCGCF2JR6TOZZMLN2OFKUHSXT7KGUGOZ5IAXB7EJLS7CB6MSLKSACBNW",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328",
+        "trade_id": "3"
+      },
+      "ledger": 6002112,
+      "at": "2026-11-30T10:23:25Z",
+      "tx": "af7dfff529eea25b078ea3fe3e30a33ccd1ce508d1b9bf5711bc127b3a78b2fa"
+    },
+    {
+      "id": "0025778883336912896-0000000000",
+      "contract": "CABJJNNYVND26VOKULBA6IC4WGNNXWR3TDLACFE5TKHC66E4C7E6UXV7",
+      "name": "case_closed",
+      "topics": [
+        "1796033915"
+      ],
+      "data": {
+        "authority": "CourtOrder",
+        "officer": "GAPS3ROJ32LHDVUXNWGPGG5XZV66CR33B6QXMQHSCYQSXP7PNKLZ7IH7",
+        "reference_hash": "8fc5f4ba1636892baa5156e8851e46bb5db5b8f294da8c103a61c1f03b424328"
+      },
+      "ledger": 6002114,
+      "at": "2026-11-30T10:23:35Z",
+      "tx": "bcd70fde8004d89911d040a47b7e94d8249ad7765f3daffe626a6e164ea57a90"
     }
   ]
 }

@@ -17,7 +17,7 @@ const plain = AUTHORITIES.find((x) => !v.by_authority?.[x])!;
 
 const action = (kind: string, rs: RuleSet, authority = plain): Action => ({
   id: "1", jurisdiction: rs.jurisdiction, kind, case_id: "7", account: "GACCOUNT", amount: "100",
-  balance: "1000", authority, reference_hash: "ab", officer: "GOFFICER",
+  balance: "10000000000", authority, reference_hash: "ab", officer: "GOFFICER", trade_id: "4",
   ledger: 1, at: "2026-11-30T10:00:00.000Z", tx: "tx",
 });
 
@@ -28,7 +28,7 @@ test("default authority uses the rule set's deadline and recipients", () => {
   assert.deepEqual(n.to_if_relevant, v.to_if_relevant ?? []);
   assert.equal(n.rule_ref, withValue.freeze_notice.ref);
   assert.equal(n.status, "draft");
-  assert.match(n.body, /balance 1000/);
+  assert.match(n.body, /balance 1000\b/);
 });
 
 test("per-authority entries replace the default recipients and timing", () => {
@@ -43,8 +43,10 @@ test("per-authority entries replace the default recipients and timing", () => {
   }
 });
 
-test("clawback notice includes the amount", () => {
-  assert.match(draft(action("clawed_back", withValue), withValue)!.body, /amount 100/);
+test("clawback and seizure notices give the amount in asset units", () => {
+  const a = { ...action("clawed_back", withValue), amount: "1005000000" };
+  assert.match(draft(a, withValue)!.body, /amount 100\.5\b/);
+  assert.match(draft({ ...a, kind: "seized" }, withValue)!.body, /escrow trade 4, amount 100\.5\b/);
 });
 
 test("null rule value gives a pending notice", () => {

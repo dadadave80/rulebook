@@ -24,6 +24,8 @@ export type Action = {
   authority: string | null;
   reference_hash: string | null;
   officer: string | null;
+  trade_id?: string | null;
+  remaining_holds?: number;
   ledger: number;
   at: string;
   tx: string;
@@ -49,7 +51,15 @@ export type Notice = {
 };
 
 // Actions that get a notice. A neutral default, not a claim about any one jurisdiction.
-export const NOTICE_ACTIONS = ["frozen", "clawed_back"];
+export const NOTICE_ACTIONS = ["frozen", "clawed_back", "seized"];
+
+// Stellar amounts are integers with 7 decimal places.
+export const units = (v: string | null) => {
+  if (v === null) return "unknown";
+  const n = BigInt(v), neg = n < 0n, a = neg ? -n : n;
+  const frac = (a % 10_000_000n).toString().padStart(7, "0").replace(/0+$/, "");
+  return `${neg ? "-" : ""}${a / 10_000_000n}${frac ? `.${frac}` : ""}`;
+};
 
 type Recipients = { within_hours?: number; without_delay?: boolean; to: string[]; to_if_relevant?: string[]; ref?: string };
 type NoticeRule = Recipients & { within_hours: number; by_authority?: Record<string, Recipients> };
@@ -63,7 +73,10 @@ export function draft(a: Action, rs: RuleSet): Notice | null {
   const value: Recipients | null = base && (override ?? base);
   const ref = value?.ref ?? rule.ref ?? null;
   const hours = value?.within_hours ?? base?.within_hours;
-  const detail = a.kind === "clawed_back" ? `, amount ${a.amount}` : `, balance ${a.balance}`;
+  const detail =
+    a.kind === "frozen" ? `, balance ${units(a.balance)}`
+    : a.kind === "seized" ? `, escrow trade ${a.trade_id}, amount ${units(a.amount)}`
+    : `, amount ${units(a.amount)}`;
   return {
     id: a.id,
     jurisdiction: a.jurisdiction,

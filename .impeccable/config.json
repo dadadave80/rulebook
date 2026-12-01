@@ -1,0 +1,30 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "createdAt": "2026-11-30T17:55:28.327Z",
+        "reason": "Agent: SFMono-Regular is a system monospace fallback after ui-monospace in replay.html, which loads no web fonts; not a brand face"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "apps/dashboard/public/replay.html"
+        ],
+        "createdAt": "2026-12-01T04:43:08.368Z",
+        "reason": "Agent: false positive. Measured in Chrome at 1440/768/390/320: plate text sits 16-37px inside every plate edge (padding lives on .plate-body and .docket), and .record text sits 24-44px from its left rule (padding-inline-start), 20px below its top rule on phones."
+      }
+    ]
+  }
+}

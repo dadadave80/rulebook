@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "1796033913",
+    "authority": "CourtOrder",
+    "kind": "frozen",
+    "tx": "70a7b6113943e1ce189e58a5cc30731fc3cf533e60a1bf6c1aa3f936bc1d6885",
+    "ledger": 6002055,
+    "at": "2026-11-30T10:18:40Z"
+  },
+  {
+    "case_id": "1796033916",
+    "authority": "RegulatoryDirective",
+    "kind": "frozen",
+    "tx": "1e6a6ea3799844289b3388c60a7b7334085650e559f9342caf6e6a781128e68b",
+    "ledger": 6002063,
+    "at": "2026-11-30T10:19:20Z"
+  },
+  {
+    "case_id": "1796033913",
+    "authority": "CourtOrder",
+    "kind": "hold_released",
+    "tx": "3b0b417b93dbd4527cb3e6d2599617960f4f81ca93094abb4275fb421c211c64",
+    "ledger": 6002065,
+    "at": "2026-11-30T10:19:30Z"
+  },
+  {
+    "case_id": "1796033916",
+    "authority": "RegulatoryDirective",
+    "kind": "unfrozen",
+    "tx": "b51e3bb18e1d7debd9cc4bac3a8ee3948ad18c5a9c8b0849cf0e6dfdd2a27404",
+    "ledger": 6002067,
+    "at": "2026-11-30T10:19:40Z"
+  }
+]

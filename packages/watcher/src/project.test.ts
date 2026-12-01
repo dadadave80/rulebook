@@ -55,3 +55,25 @@ test("every rule set is listed and undeployed ones are marked", () => {
   assert.equal(f.rule_sets.length, rules.length);
   for (const r of f.rule_sets) assert.equal(r.deployed, r.jurisdiction === dep.jurisdiction);
 });
+
+test("a seizure counts only when its escrow belongs to the same deployment", () => {
+  const events = [
+    ev("CESC", "trade_opened", ["3"], { amount: "5" }),
+    ev("CCF", "seized", ["1", "GSELLER"], { escrow: "CESC", trade_id: "3", amount: "5", authority: "CourtOrder" }),
+    ev("CESC", "trade_seized", ["3"]),
+    ev("CCF", "seized", ["1", "GSELLER"], { escrow: "COTHER", trade_id: "9", amount: "5", authority: "CourtOrder" }),
+    ev("CCF", "seized", ["1", "GSELLER"], { escrow: "CCF", trade_id: "10", amount: "5", authority: "CourtOrder" }),
+  ];
+  const f = project(events, [dep], rules);
+  assert.deepEqual(f.actions.map((a) => [a.kind, a.trade_id]), [["seized", "3"]]);
+  assert.equal(f.notices.length, 1);
+  assert.equal(f.trades[0].status, "seized");
+});
+
+test("lifting one of several holds is recorded separately from unfreezing", () => {
+  const event = ev("CCF", "hold_released", ["1", "GA"], { authority: "CourtOrder", remaining: 1 });
+  const feed = project([event], [dep], rules);
+  assert.deepEqual(feed.actions.map(a => [a.kind, a.case_id, a.account]), [["hold_released", "1", "GA"]]);
+  assert.equal(feed.notices.length, 0);
+  assert.equal(feed.actions[0].remaining_holds, 1);
+});

@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T17:41:03Z",
+  "title": "Design System: Rulebook",
+  "extensions": {
+    "colorMeta": {
+      "zinc": {
+        "role": "neutral",
+        "displayName": "Galvanized Zinc",
+        "canonical": "#e4e6e1",
+        "tonalRamp": [
+          "oklch(15% 0.003 124.5)",
+          "oklch(26% 0.004 124.5)",
+          "oklch(37% 0.005 124.5)",
+          "oklch(48% 0.006 124.5)",
+          "oklch(60% 0.006 124.5)",
+          "oklch(72% 0.005 124.5)",
+          "oklch(84% 0.004 124.5)",
+          "oklch(95% 0.003 124.5)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Recessed Panel",
+        "canonical": "#d5d8d2",
+        "tonalRamp": [
+          "oklch(15% 0.003 128.6)",
+          "oklch(26% 0.005 128.6)",
+          "oklch(37% 0.006 128.6)",
+          "oklch(48% 0.007 128.6)",
+          "oklch(60% 0.008 128.6)",
+          "oklch(72% 0.006 128.6)",
+          "oklch(84% 0.005 128.6)",
+          "oklch(95% 0.003 128.6)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Row Paper",
+        "canonical": "#f3f4f1",
+        "tonalRamp": [
+          "oklch(15% 0.001 121.6)",
+          "oklch(26% 0.002 121.6)",
+          "oklch(37% 0.003 121.6)",
+          "oklch(48% 0.003 121.6)",
+          "oklch(60% 0.003 121.6)",
+          "oklch(72% 0.003 121.6)",
+          "oklch(84% 0.002 121.6)",
+          "oklch(95% 0.001 121.6)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c9cdc6",
+        "tonalRamp": [
+          "oklch(15% 0.004 131.4)",
+          "oklch(26% 0.006 131.4)",
+          "oklch(37% 0.007 131.4)",
+          "oklch(48% 0.009 131.4)",
+          "oklch(60% 0.009 131.4)",
+          "oklch(72% 0.008 131.4)",
+          "oklch(84% 0.006 131.4)",
+          "oklch(95% 0.004 131.4)"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Rule Two",
+        "canonical": "#b8bdb6",
+        "tonalRamp": [
+          "oklch(15% 0.005 136.6)",
+          "oklch(26% 0.006 136.6)",
+          "oklch(37% 0.008 136.6)",
+          "oklch(48% 0.010 136.6)",
+          "oklch(60% 0.010 136.6)",
+          "oklch(72% 0.008 136.6)",
+          "oklch(84% 0.006 136.6)",
+          "oklch(95% 0.005 136.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "#1c2023",
+        "tonalRamp": [
+          "oklch(15% 0.003 240.2)",
+          "oklch(26% 0.004 240.2)",
+          "oklch(37% 0.006 240.2)",
+          "oklch(48% 0.007 240.2)",
+          "oklch(60% 0.007 240.2)",
+          "oklch(72% 0.006 240.2)",
+          "oklch(84% 0.004 240.2)",
+          "oklch(95% 0.003 240.2)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Two",
+        "canonical": "#3c4442",
+        "tonalRamp": [
+          "oklch(15% 0.005 179.0)",
+          "oklch(26% 0.006 179.0)",
+          "oklch(37% 0.008 179.0)",
+          "oklch(48% 0.009 179.0)",
+          "oklch(60% 0.010 179.0)",
+          "oklch(72% 0.008 179.0)",
+          "oklch(84% 0.006 179.0)",
+          "oklch(95% 0.005 179.0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#4a5250",
+        "tonalRamp": [
+          "oklch(15% 0.004 179.1)",
+          "oklch(26% 0.006 179.1)",
+          "oklch(37% 0.008 179.1)",
+          "oklch(48% 0.009 179.1)",
+          "oklch(60% 0.010 179.1)",
+          "oklch(72% 0.008 179.1)",
+          "oklch(84% 0.006 179.1)",
+          "oklch(95% 0.004 179.1)"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#5f6866",
+        "tonalRamp": [
+          "oklch(15% 0.005 181.1)",
+          "oklch(26% 0.006 181.1)",
+          "oklch(37% 0.008 181.1)",
+          "oklch(48% 0.010 181.1)",
+          "oklch(60% 0.010 181.1)",
+          "oklch(72% 0.008 181.1)",
+          "oklch(84% 0.006 181.1)",
+          "oklch(95% 0.005 181.1)"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Seal Orange",
+        "canonical": "#ff5b1f",
+        "tonalRamp": [
+          "oklch(15% 0.051 38.0)",
+          "oklch(26% 0.085 38.0)",
+          "oklch(37% 0.121 38.0)",
+          "oklch(48% 0.157 38.0)",
+          "oklch(60% 0.195 38.0)",
+          "oklch(72% 0.161 38.0)",
+          "oklch(84% 0.090 38.0)",
+          "oklch(95% 0.025 38.0)"
+        ]
+      },
+      "orange-ink": {
+        "role": "primary",
+        "displayName": "Seal Orange Ink",
+        "canonical": "#c2410c",
+        "tonalRamp": [
+          "oklch(15% 0.050 38.4)",
+          "oklch(26% 0.085 38.4)",
+          "oklch(37% 0.120 38.4)",
+          "oklch(48% 0.155 38.4)",
+          "oklch(60% 0.162 38.4)",
+          "oklch(72% 0.133 38.4)",
+          "oklch(84% 0.090 38.4)",
+          "oklch(95% 0.025 38.4)"
+        ]
+      },
+      "orange-wash": {
+        "role": "primary",
+        "displayName": "Orange Wash",
+        "canonical": "#fff3ec",
+        "tonalRamp": [
+          "oklch(15% 0.007 52.6)",
+          "oklch(26% 0.009 52.6)",
+          "oklch(37% 0.012 52.6)",
+          "oklch(48% 0.014 52.6)",
+          "oklch(60% 0.014 52.6)",
+          "oklch(72% 0.012 52.6)",
+          "oklch(84% 0.009 52.6)",
+          "oklch(95% 0.007 52.6)"
+        ]
+      },
+      "void": {
+        "role": "secondary",
+        "displayName": "Void Red",
+        "canonical": "#b0142a",
+        "tonalRamp": [
+          "oklch(15% 0.061 22.1)",
+          "oklch(26% 0.105 22.1)",
+          "oklch(37% 0.139 22.1)",
+          "oklch(48% 0.167 22.1)",
+          "oklch(60% 0.172 22.1)",
+          "oklch(72% 0.142 22.1)",
+          "oklch(84% 0.087 22.1)",
+          "oklch(95% 0.024 22.1)"
+        ]
+      },
+      "dark": {
+        "role": "neutral",
+        "displayName": "Graphite Surface",
+        "canonical": "#1c2023",
+        "tonalRamp": [
+          "oklch(15% 0.003 240.2)",
+          "oklch(26% 0.004 240.2)",
+          "oklch(37% 0.006 240.2)",
+          "oklch(48% 0.007 240.2)",
+          "oklch(60% 0.007 240.2)",
+          "oklch(72% 0.006 240.2)",
+          "oklch(84% 0.004 240.2)",
+          "oklch(95% 0.003 240.2)"
+        ]
+      },
+      "dark-2": {
+        "role": "neutral",
+        "displayName": "Graphite Two",
+        "canonical": "#2a3033",
+        "tonalRamp": [
+          "oklch(15% 0.004 229.2)",
+          "oklch(26% 0.006 229.2)",
+          "oklch(37% 0.007 229.2)",
+          "oklch(48% 0.009 229.2)",
+          "oklch(60% 0.009 229.2)",
+          "oklch(72% 0.007 229.2)",
+          "oklch(84% 0.006 229.2)",
+          "oklch(95% 0.004 229.2)"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Dark Rule",
+        "canonical": "#4a5250",
+        "tonalRamp": [
+          "oklch(15% 0.004 179.1)",
+          "oklch(26% 0.006 179.1)",
+          "oklch(37% 0.008 179.1)",
+          "oklch(48% 0.009 179.1)",
+          "oklch(60% 0.010 179.1)",
+          "oklch(72% 0.008 179.1)",
+          "oklch(84% 0.006 179.1)",
+          "oklch(95% 0.004 179.1)"
+        ]
+      },
+      "on-dark": {
+        "role": "neutral",
+        "displayName": "On Graphite",
+        "canonical": "#e4e6e1",
+        "tonalRamp": [
+          "oklch(15% 0.003 124.5)",
+          "oklch(26% 0.004 124.5)",
+          "oklch(37% 0.005 124.5)",
+          "oklch(48% 0.006 124.5)",
+          "oklch(60% 0.006 124.5)",
+          "oklch(72% 0.005 124.5)",
+          "oklch(84% 0.004 124.5)",
+          "oklch(95% 0.003 124.5)"
+        ]
+      },
+      "on-dark-2": {
+        "role": "neutral",
+        "displayName": "On Graphite Two",
+        "canonical": "#b8bdb6",
+        "tonalRamp": [
+          "oklch(15% 0.005 136.6)",
+          "oklch(26% 0.006 136.6)",
+          "oklch(37% 0.008 136.6)",
+          "oklch(48% 0.010 136.6)",
+          "oklch(60% 0.010 136.6)",
+          "oklch(72% 0.008 136.6)",
+          "oklch(84% 0.006 136.6)",
+          "oklch(95% 0.005 136.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Barlow Condensed 800, clamp(48px, 7vw, 92px), uppercase. The one hero headline printed across the account tag."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Barlow Condensed 800, clamp(40px, 5vw, 56px), uppercase. Section heads on landing bands."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Barlow Condensed 800, 34px, uppercase. Screen and panel names in the app and rule-set names; 30px in the dock, 22px for Notices due."
+      },
+      "kind": {
+        "displayName": "Event kind",
+        "purpose": "Barlow Condensed 800, 20px, 0.03em, uppercase. The first column of every ledger row."
+      },
+      "serial": {
+        "displayName": "Serial",
+        "purpose": "Barlow Condensed 700, 22px, 0.03em, tabular figures. The Nº serial on a seal strip; the state stamp beside it is Barlow Condensed 700 15px at 0.08em."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Barlow 400, 16px/1.55. Running text; ledes cap at 30em; controls, tables and rule-set copy run at 15px."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Barlow 600, 15px. Button labels; chips use Barlow 500 15px, ghost buttons 14px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Barlow 600, 13px. Field labels; legends are Barlow 600 14px, table headers Barlow 500 13px in muted."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Barlow 400, 13px. Hints, row sub-lines, network status; small notes, notices, errors and pills use 13.5px."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Martian Mono (variable, set at 400), 0.8em of context, tabular figures. Addresses, hashes, contract and call names, rule-set file references, address inputs."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Martian Mono 400, 12.5px/1.75. JSON and code blocks on the recessed panel."
+      }
+    },
+    "shadows": [
+      {
+        "name": "seal-drop",
+        "value": "0 6px 14px -6px rgb(0 0 0 / 0.5)",
+        "purpose": "Under a sealed strip on the account tag and under the checker's verdict seal (sealed or void). Cut and pending seals drop it. The only cast shadow in the system."
+      },
+      {
+        "name": "eyelet-rim",
+        "value": "0 0 0 7px var(--rule-2)",
+        "purpose": "Solid ring around the tag's punched eyelet; reads as its metal rim, not as lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "snap",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "--snap on :root. The exponential ease-out for both choreographed motions."
+      },
+      {
+        "name": "pull",
+        "value": "@keyframes pull { from { translate: -14px 0; } } 520ms var(--snap) both",
+        "purpose": "Seal strips arriving on the account tag, 70ms apart."
+      },
+      {
+        "name": "pull-row",
+        "value": "pull 420ms var(--snap) both",
+        "purpose": "A new ledger row and the checker's sealed verdict, once on arrival."
+      },
+      {
+        "name": "wipe",
+        "value": "@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } } 480ms var(--snap) both",
+        "purpose": "VOID tamper film wiping across a refused seal or row, left to right."
+      },
+      {
+        "name": "state-feedback",
+        "value": "background-color 120ms, scale 120ms",
+        "purpose": "Buttons. Chips transition background-color and color over 120ms; the stub, call to action and copy-icon swap use 150ms."
+      },
+      {
+        "name": "press",
+        "value": "scale: 0.96",
+        "purpose": "Button :active, not when disabled."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }",
+        "purpose": "Every animation and transition stops."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "min-width: 1181px"
+      },
+      {
+        "name": "desk",
+        "value": "max-width: 1180px"
+      },
+      {
+        "name": "tablet",
+        "value": "min-width: 761px and max-width: 1180px"
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Seal orange with a graphite label for the action that answers the screen, naming where it is signed. 44px; the wide variant is 48px.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn\">Open case · sign in Freighter</button><button class=\"ds-btn\" disabled>Open case</button></div>",
+      "css": ".ds-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; font: 600 15px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); white-space: nowrap; cursor: pointer; background: var(--orange, #ff5b1f); color: var(--ink, #1c2023); transition: background-color 120ms, scale 120ms; } .ds-btn:hover:not(:disabled) { background: #ff7440; } .ds-btn:active:not(:disabled) { scale: 0.96; } .ds-btn:focus-visible { outline: 3px solid var(--ink, #1c2023); outline-offset: 2px; } .ds-btn:disabled { background: var(--rule, #c9cdc6); color: var(--faint, #5f6866); cursor: not-allowed; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Graphite button with zinc text for a secondary entry, such as Open the app in the landing header.",
+      "html": "<button class=\"ds-btn-ink\">Open the app</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; border: 0; font: 600 15px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); cursor: pointer; background: var(--ink, #1c2023); color: var(--on-dark, #e4e6e1); transition: background-color 120ms, scale 120ms; } .ds-btn-ink:hover { background: #000; } .ds-btn-ink:active { scale: 0.96; } .ds-btn-ink:focus-visible { outline: 3px solid var(--ink, #1c2023); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Transparent with a 1.5px current-colour border. Row actions and dock secondaries.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-btn-ghost\">Release</button><button class=\"ds-btn-ghost\">Close</button><button class=\"ds-btn-ghost\" disabled>Seize</button></div>",
+      "css": ".ds-row { display: flex; gap: 8px; flex-wrap: wrap; } .ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid currentColor; background: transparent; color: var(--ink, #1c2023); font: 600 14px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); cursor: pointer; transition: background-color 120ms, scale 120ms; } .ds-btn-ghost:hover:not(:disabled) { background: rgb(28 32 35 / 0.06); } .ds-btn-ghost:active:not(:disabled) { scale: 0.96; } .ds-btn-ghost:focus-visible { outline: 3px solid var(--ink, #1c2023); outline-offset: 2px; } .ds-btn-ghost:disabled { color: var(--faint, #5f6866); cursor: not-allowed; }"
+    },
+    {
+      "name": "Toggle Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Outlined toggle in a fieldset; aria-pressed fills it graphite. The small variant filters ledger events.",
+      "html": "<fieldset class=\"ds-chips\"><legend>Authority on the case</legend><div><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">Court order</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">Regulatory directive</button><button type=\"button\" class=\"ds-chip ds-chip-small\" aria-pressed=\"false\">Frozen</button></div></fieldset>",
+      "css": ".ds-chips { border: 0; padding: 0; margin: 0; font-family: var(--body, \"Barlow\", system-ui, sans-serif); color: var(--ink, #1c2023); } .ds-chips legend { font-weight: 600; font-size: 14px; padding: 0 0 10px; } .ds-chips > div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-chip { min-height: 44px; padding: 10px 14px; border-radius: 8px; text-align: left; border: 1.5px solid var(--ink, #1c2023); background: transparent; color: var(--ink, #1c2023); font: 500 15px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); cursor: pointer; transition: background-color 120ms, color 120ms; } .ds-chip:hover { background: rgb(28 32 35 / 0.06); } .ds-chip[aria-pressed=\"true\"] { background: var(--ink, #1c2023); color: var(--on-dark, #e4e6e1); } .ds-chip:focus-visible { outline: 3px solid var(--ink, #1c2023); outline-offset: 2px; } .ds-chip-small { min-height: 34px; padding: 5px 10px; font-size: 13px; border-radius: 6px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Paper field with a 1.5px rule-two border; focus draws a 3px orange outline and turns the border graphite.",
+      "html": "<label class=\"ds-field\"><span>Reference document</span><input class=\"ds-input\" placeholder=\"Order or directive number\"/><span class=\"ds-hint\">Only its SHA-256 goes on chain.</span></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--body, \"Barlow\", system-ui, sans-serif); color: var(--ink, #1c2023); max-width: 400px; } .ds-field > span:first-child { font-size: 13px; font-weight: 600; } .ds-input { width: 100%; box-sizing: border-box; min-height: 42px; padding: 9px 11px; border-radius: 8px; background: var(--paper, #f3f4f1); border: 1.5px solid var(--rule-2, #b8bdb6); font: 400 16px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); color: var(--ink, #1c2023); } .ds-input::placeholder { color: var(--faint, #5f6866); } .ds-input:focus-visible { outline: 3px solid var(--orange, #ff5b1f); outline-offset: 0; border-color: var(--ink, #1c2023); } .ds-hint { font-size: 13px; color: var(--muted, #4a5250); }"
+    },
+    {
+      "name": "App Top Bar",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "6px graphite rule, wordmark, tabs with a 3px orange underline on the selected one, network status and the wallet chip with its role badge.",
+      "html": "<header class=\"ds-bar\"><div><span class=\"ds-mark\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"3\" y=\"9\" width=\"17\" height=\"14\" rx=\"3\" fill=\"#1c2023\"/><path d=\"M20 16h6a3 3 0 0 1 3 3v6\" fill=\"none\" stroke=\"#ff5b1f\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"7\" y=\"14\" width=\"9\" height=\"4\" rx=\"1\" fill=\"#ff5b1f\"/></svg><b>RULEBOOK</b></span><nav class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Ledger</button><button role=\"tab\" aria-selected=\"false\">Escrow</button><button role=\"tab\" aria-selected=\"false\">Rule sets</button></nav><span class=\"ds-spacer\"></span><span class=\"ds-net\">Stellar Testnet · ledger <span class=\"ds-num\">1,024,512</span></span><span class=\"ds-wallet\"><span class=\"ds-mono\">GABC…WXYZ</span><span class=\"ds-role ds-role-officer\">Officer</span></span></div></header>",
+      "css": ".ds-bar { border-top: 6px solid var(--ink, #1c2023); border-bottom: 1px solid var(--rule, #c9cdc6); background: var(--zinc, #e4e6e1); color: var(--ink, #1c2023); font: 400 16px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); } .ds-bar > div { display: flex; align-items: center; gap: 10px 24px; padding: 10px 24px; flex-wrap: wrap; } .ds-mark { display: inline-flex; align-items: center; gap: 10px; } .ds-mark b { font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 800; font-size: 24px; letter-spacing: 0.04em; } .ds-tabs { display: flex; gap: 22px; } .ds-tabs button { border: 0; background: none; padding: 8px 0; font-family: inherit; font-size: 16px; font-weight: 500; color: inherit; cursor: pointer; border-bottom: 3px solid transparent; } .ds-tabs button[aria-selected=\"true\"] { border-color: var(--orange, #ff5b1f); } .ds-tabs button:focus-visible { outline: 3px solid var(--ink, #1c2023); outline-offset: 2px; } .ds-spacer { flex: 1; } .ds-net { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted, #4a5250); } .ds-net::before { content: \"\"; width: 8px; height: 8px; border-radius: 50%; background: var(--ink, #1c2023); } .ds-num { font-variant-numeric: tabular-nums; } .ds-wallet { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule-2, #b8bdb6); border-radius: 6px; padding: 5px 10px; font-size: 13px; } .ds-mono { font-family: var(--mono, \"Martian Mono\", ui-monospace, monospace); font-size: 0.8em; font-variant-numeric: tabular-nums; text-decoration: underline; text-underline-offset: 3px; } .ds-role { border-radius: 4px; padding: 1px 6px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--ink, #1c2023); } .ds-role-officer { background: var(--ink, #1c2023); color: var(--on-dark, #e4e6e1); }"
+    },
+    {
+      "name": "Seal Strip",
+      "kind": "custom",
+      "refersTo": "seal",
+      "description": "Signature component: one case's hold on one account. Sealed, cut, void (with tamper film) and pending states.",
+      "html": "<div class=\"ds-seals\"><div class=\"ds-seal\"><div><div class=\"ds-serial\">Nº 1043</div><div class=\"ds-auth\">Court order</div></div><span class=\"ds-state\">SEALED</span></div><div class=\"ds-seal ds-seal-cut\"><div><div class=\"ds-serial\">Nº 1041</div><div class=\"ds-auth\">Regulatory directive</div></div><span class=\"ds-state\">CUT</span></div><div class=\"ds-seal ds-seal-void ds-film\"><div><div class=\"ds-serial\">Nº — · clawback</div><div class=\"ds-auth\">Regulatory directive</div></div><span class=\"ds-state\">VOID</span></div><div class=\"ds-seal ds-seal-pending\"><div><div class=\"ds-serial\">Nº — · freeze</div><div class=\"ds-auth\">Court order</div></div><span class=\"ds-state\">NO RULE</span></div></div>",
+      "css": ".ds-seals { display: flex; flex-direction: column; gap: 12px; max-width: 400px; } .ds-seal { position: relative; display: flex; align-items: center; gap: 12px; background: var(--ink, #1c2023); color: var(--on-dark, #e4e6e1); border-radius: 8px; padding: 10px 14px; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.5); font-family: var(--body, \"Barlow\", system-ui, sans-serif); animation: ds-pull 520ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)) both; } .ds-serial { white-space: nowrap; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 22px; letter-spacing: 0.03em; font-variant-numeric: tabular-nums; } .ds-auth { font-size: 13px; color: var(--on-dark-2, #b8bdb6); } .ds-state { margin-left: auto; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 700; font-size: 15px; letter-spacing: 0.08em; color: var(--orange, #ff5b1f); } .ds-seal-cut { background: var(--rule, #c9cdc6); color: var(--ink, #1c2023); box-shadow: none; margin-left: 24px; } .ds-seal-cut .ds-serial { text-decoration: line-through; text-decoration-thickness: 2px; } .ds-seal-cut .ds-auth { color: var(--ink-2, #3c4442); } .ds-seal-cut .ds-state { color: var(--ink, #1c2023); } .ds-seal-void { background: var(--void, #b0142a); color: #fff; } .ds-seal-void .ds-auth { color: #ffe1dc; } .ds-seal-void .ds-state { color: #fff; } .ds-seal-pending { background: transparent; color: var(--ink, #1c2023); border: 2px dashed var(--ink, #1c2023); box-shadow: none; animation: none; } .ds-seal-pending .ds-auth { color: var(--ink-2, #3c4442); } .ds-seal-pending .ds-state { color: var(--ink, #1c2023); } @keyframes ds-pull { from { translate: -14px 0; } } @media (prefers-reduced-motion: reduce) { .ds-seal { animation: none; } } .ds-film { position: relative; overflow: hidden; } .ds-film::before { content: \"VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID\" / \"\"; position: absolute; inset: -60% -10%; pointer-events: none; rotate: -14deg; font: 800 30px/1.3 var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.12em; word-spacing: 0.5em; color: rgb(255 255 255 / 0.07); animation: ds-wipe 480ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)) both; } @keyframes ds-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } } @media (prefers-reduced-motion: reduce) { .ds-film::before { animation: none; } }"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "Signature component: one chain event and its action. Live hold, a write in progress with its stage track, and a refusal printed as a VOID row.",
+      "html": "<ul class=\"ds-rows\"><li class=\"ds-r ds-r-live\"><span class=\"ds-k\">FROZEN</span><div><div class=\"ds-what\">GABC…WXYZ frozen under Nº 1043</div><div class=\"ds-sub\">Court order · 4m ago · <a class=\"ds-tx\" href=\"#\">tx 9e8754… <svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3.5h6.5V10M12.5 3.5 4 12\"/></svg></a></div></div><div class=\"ds-acts\"><button class=\"ds-ghost\">Release</button><button class=\"ds-ghost\">Claw back</button></div></li><li class=\"ds-r ds-r-pending\"><span class=\"ds-k\">PENDING</span><div><div class=\"ds-what\">Release GABC…WXYZ from Nº 1043</div><div class=\"ds-stages\"><span class=\"ds-done\">Simulate</span><span class=\"ds-now\">Sign in Freighter</span><span>Submit</span><span>Confirm</span></div></div><span></span></li><li class=\"ds-r ds-r-void ds-film\"><span class=\"ds-k\">VOID</span><div><div class=\"ds-what\">Claw back 5 RBK under Nº 1042</div><div class=\"ds-sub\">The case’s authority doesn’t permit this action under the rule set. Refused in simulation, never signed. Error(Contract, #5).</div><div class=\"ds-sub\">rules/&lt;id&gt;.json · case_authorities</div></div><span></span></li></ul>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; font: 400 16px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); color: var(--ink, #1c2023); } .ds-r { position: relative; overflow: hidden; display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--panel, #d5d8d2); background: var(--paper, #f3f4f1); animation: ds-pull 420ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)) both; } .ds-k { font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 800; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; } .ds-what { font-weight: 600; overflow-wrap: anywhere; } .ds-sub { font-size: 13px; color: var(--muted, #4a5250); overflow-wrap: anywhere; } .ds-tx { font-family: var(--mono, \"Martian Mono\", ui-monospace, monospace); font-size: 0.8em; color: inherit; text-underline-offset: 3px; white-space: nowrap; } .ds-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; } .ds-ghost { min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1.5px solid currentColor; background: transparent; color: inherit; font: 600 14px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); cursor: pointer; transition: background-color 120ms; } .ds-ghost:hover { background: rgb(28 32 35 / 0.06); } .ds-ghost:focus-visible { outline: 3px solid var(--ink, #1c2023); outline-offset: 2px; } .ds-r-live .ds-k { color: var(--orange-ink, #c2410c); } .ds-r-pending { background: var(--orange-wash, #fff3ec); } .ds-stages { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: 12.5px; } .ds-stages span { padding: 3px 8px; border-radius: 5px; background: var(--panel, #d5d8d2); } .ds-stages span.ds-done { background: var(--ink, #1c2023); color: var(--on-dark, #e4e6e1); } .ds-stages span.ds-now { background: var(--orange, #ff5b1f); font-weight: 600; } .ds-r-void { background: var(--void, #b0142a); color: #fff; } .ds-r-void .ds-sub { color: #ffe1dc; } @keyframes ds-pull { from { translate: -14px 0; } } @media (prefers-reduced-motion: reduce) { .ds-r { animation: none; } } .ds-film { position: relative; overflow: hidden; } .ds-film::before { content: \"VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID VOID\" / \"\"; position: absolute; inset: -60% -10%; pointer-events: none; rotate: -14deg; font: 800 30px/1.3 var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.12em; word-spacing: 0.5em; color: rgb(255 255 255 / 0.07); animation: ds-wipe 480ms var(--snap, cubic-bezier(0.16, 1, 0.3, 1)) both; } @keyframes ds-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } } @media (prefers-reduced-motion: reduce) { .ds-film::before { animation: none; } }"
+    },
+    {
+      "name": "Rule-set Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Status label for a rule set: outlined while pending, filled graphite once deployed on testnet.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill\">Pending operating rules</span><span class=\"ds-pill ds-pill-live\">Deployed on testnet</span></div>",
+      "css": ".ds-pills { display: flex; gap: 8px; flex-wrap: wrap; } .ds-pill { font: 600 13.5px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); padding: 3px 10px; border-radius: 6px; border: 1.5px solid var(--ink, #1c2023); color: var(--ink, #1c2023); white-space: nowrap; } .ds-pill-live { background: var(--ink, #1c2023); border-color: var(--ink, #1c2023); color: var(--on-dark, #e4e6e1); }"
+    },
+    {
+      "name": "Case Dock",
+      "kind": "card",
+      "refersTo": "dock",
+      "description": "The graphite panel docked beside the ledger where the next case is opened. Fields invert; the wide primary button names the signing wallet.",
+      "html": "<aside class=\"ds-dock\"><h2>Open a case</h2><label class=\"ds-dfield\"><span>Authority</span><input class=\"ds-dinput\" value=\"Court order\"/><span class=\"ds-dhint\">May freeze and claw back under the deployed rule set.</span></label><p class=\"ds-dhint ds-sep\">Freezing starts the rule set’s notice clock at the ledger time.</p><button class=\"ds-wide\">Open case · sign in Freighter</button></aside>",
+      "css": ".ds-dock { background: var(--dark, #1c2023); color: var(--on-dark, #e4e6e1); padding: 24px; display: flex; flex-direction: column; gap: 16px; max-width: 400px; box-sizing: border-box; font: 400 16px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); } .ds-dock h2 { margin: 0; font-family: var(--display, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 800; font-size: 30px; line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; } .ds-dfield { display: flex; flex-direction: column; gap: 6px; } .ds-dfield > span:first-child { font-size: 13px; font-weight: 600; } .ds-dinput { min-height: 42px; padding: 9px 11px; border-radius: 8px; background: var(--dark-2, #2a3033); border: 1.5px solid var(--dark-rule, #4a5250); color: var(--on-dark, #e4e6e1); font: inherit; } .ds-dinput:focus-visible { outline: 3px solid var(--orange, #ff5b1f); outline-offset: 0; border-color: var(--orange, #ff5b1f); } .ds-dhint { margin: 0; font-size: 13px; color: var(--on-dark-2, #b8bdb6); } .ds-sep { border-top: 1px solid var(--dark-rule, #4a5250); padding-top: 16px; } .ds-wide { width: 100%; min-height: 48px; padding: 10px 16px; border-radius: 8px; border: 0; background: var(--orange, #ff5b1f); color: var(--ink, #1c2023); font: 600 15px/1.55 var(--body, \"Barlow\", system-ui, sans-serif); cursor: pointer; transition: background-color 120ms, scale 120ms; } .ds-wide:hover { background: #ff7440; } .ds-wide:active { scale: 0.96; } .ds-wide:focus-visible { outline: 3px solid var(--orange, #ff5b1f); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Seal Register",
+    "overview": "Rulebook is printed like a customs detention register on galvanized zinc. Every hold is a numbered seal threaded through an account's tag. Releasing one case cuts that case's seal and leaves the others in force. The landing page shows this literally, with one account tag carrying its live seals. The app at `/app` (the \"Case ledger\" surface inside this world) turns the same material into a single ledger of chain events, each row carrying the action that answers it, with a graphite panel docked beside it for the next case. The materials are industrial and printed: a zinc ground, recessed zinc panels, paper rows, graphite ink, heavy rules, die-cut tags, perforated stubs and condensed stamped capitals.\n\nColour is scarce and semantic. Neutrals carry nearly everything. Seal orange marks what is live, current or next, and the primary action. Void red marks what was refused, failed or ran out of time. A refused contract call does not disappear into a toast: it is printed into the record as a VOID strip or row with the contract error and the rule it breaks. The type does the shouting: poster-scale condensed caps on the landing page and operator density in the app (16px body, 16px by 20px row padding, a three-column desk). The system is light only. Graphite appears as a docked panel or a full-width band, never as a theme.\n\nThe world rejects blended gradients, glass, blur and glow. Both surfaces built so far were also set against the dApp defaults of a dark glass hero over a feature grid and stat tiles over a table, and lead with the record instead. Jurisdictions are data: authority names, citations and rule-set names come from `rules/*.json`, and the chrome is identical for every jurisdiction. Network status is printed in every header, because this is a Stellar Testnet demo and says so.",
+    "keyCharacteristics": [
+      "Zinc, paper and graphite neutrals, with exactly two signal colours: seal orange and void red.",
+      "Barlow Condensed caps for anything stamped, Barlow for anything read, Martian Mono for anything the chain or the code produced.",
+      "Depth comes from tone and 1px hairlines. The only cast shadow sits under seal strips.",
+      "A 6px graphite rule opens every header and every register.",
+      "Refusals are printed, not hidden: VOID tamper film wiped across the refused strip or row.",
+      "Two choreographed motions, both on the `--snap` easing `cubic-bezier(0.16, 1, 0.3, 1)`: a pull-tight slide for an arriving seal or row, and the VOID wipe. All other motion is 120 to 150ms state feedback, and all of it stops under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Seal Orange Rule",
+        "body": "Orange means live, current or next: a hold in force, the step running now, the next step to take, the selected tab, the focused field, a stale watcher's status dot, and the primary action. Its one emblematic use is the strap in the wordmark. Text on orange is always graphite ink, never white.",
+        "section": "colors"
+      },
+      {
+        "name": "The Void Rule",
+        "body": "Void red means refused, failed or out of time. It never decorates, brands or emphasises. The VOID tamper film goes only on a contract refusal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Surface Alias Rule",
+        "body": "The graphite-side tokens (`dark`, `on-dark`, `on-dark-2`, `dark-rule`) deliberately share values with ink, zinc, rule-2 and muted. Choose the token by the surface you are on, so the dock and the dark band invert by role rather than by adding colours.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp Rule",
+        "body": "Condensed capitals are for what is stamped: the wordmark, headlines, event kinds, states and serials. Anything read as a sentence is Barlow in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Machine Voice Rule",
+        "body": "Martian Mono is for what the chain or the code produced: addresses, hashes, contract and function names, rule-set file references and JSON. A case serial on a seal stays in condensed figures, and a serial inside a sentence stays in Barlow.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every serial, ledger number, amount and mono string sets tabular figures, so numbers line up in columns and do not jitter as they update.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Register Rule",
+        "body": "Surfaces are separated by tone and hairlines. The seal drop is the only shadow in the system, and it belongs to seals.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Heavy Rule",
+        "body": "A 6px graphite rule opens every header bar and every register (the landing header, the app top bar, the case steps and the rule-set list). Hairlines inside them are 1px.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Die-Cut Rule",
+        "body": "Chamfers, eyelets and perforations belong to tag objects, meaning the account tag and its stub. Panels, cards and rows are plain rectangles with the standard radii.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do set every label on seal orange in graphite ink.",
+      "Do print a refused call where its success would have appeared: a VOID strip or row carrying the contract error code and the rule-set citation (file, entry, legal reference, source title).",
+      "Do pair every state colour with a word or a mark: Sealed, Cut and Void stamps, a struck-through serial, a dashed outline for pending, and a check on done steps. Colour alone never carries state.",
+      "Do keep the built target heights: 44px for primary and ink buttons and standard chips, 40px for ghost buttons, 36px for escrow-grid buttons and 34px for small filter chips. Give 32px icon buttons a 6px invisible hit extension.",
+      "Do print the network and ledger number in every header, turning the dot orange when the watcher is stale, and keep \"Testnet demo. Nothing here is production-ready.\" in the footer.",
+      "Do take jurisdiction names, authorities and citations from the rule-set data, so every jurisdiction gets the same chrome.",
+      "Do limit motion to the pull and the VOID wipe on `--snap`, plus 120 to 150ms colour and press feedback, and switch all of it off under `prefers-reduced-motion`."
+    ],
+    "donts": [
+      "Don't use blended gradients, glass, blur or glow. The one linear-gradient in the build is a hard 400px colour stop that paints the dock column flat.",
+      "Don't put white text on seal orange, or spend orange outside the roles listed under Seal Orange in Colors.",
+      "Don't use void red or the VOID film as brand colour, decoration or emphasis. Void red is for refusals, failures and missed deadlines, and the film is for refusals only.",
+      "Don't add a dark mode. The system is light only, and graphite is a surface (the dock, a band), not a theme.",
+      "Don't represent a jurisdiction with flags, map outlines or national colours, or let one country's name into chrome, taglines or component labels.",
+      "Don't add eyebrow labels above headlines. Sections open on the condensed headline itself.",
+      "Don't add drop shadows to cards, panels or buttons. The seal drop belongs to seals."
+    ]
+  }
+}

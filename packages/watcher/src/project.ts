@@ -68,18 +68,26 @@ export function project(events: Ev[], deps: Deployment[], rules: RuleSet[]): Fee
         if (c) c.status = "closed";
         break;
       }
+      case "seized":
+        // Only an escrow listed in the same deployment counts; any other contract could report anything.
+        if (!d.escrow || d.escrow !== byContract.get(e.contract)!.contracts.p2p_escrow) break;
+      // falls through
       case "frozen":
       case "unfrozen":
+      case "hold_released":
       case "clawed_back":
+      case "authorized":
       case "token_admin_set": {
         const a: Action = {
           id: e.id, jurisdiction: j, kind: e.name,
-          case_id: e.name === "token_admin_set" ? null : str(e.topics[0]),
-          account: e.name === "token_admin_set" ? str(d.new_admin) : str(e.topics[1]),
+          case_id: e.name === "token_admin_set" || e.name === "authorized" ? null : str(e.topics[0]),
+          account: e.name === "token_admin_set" ? str(d.new_admin) : e.name === "authorized" ? str(e.topics[0]) : str(e.topics[1]),
+          trade_id: str(d.trade_id),
           amount: str(d.amount), balance: str(d.balance), authority: str(d.authority),
           reference_hash: str(d.reference_hash), officer: str(d.officer),
           ledger: e.ledger, at: e.at, tx: e.tx,
         };
+        if (e.name === "hold_released" && typeof d.remaining === "number") a.remaining_holds = d.remaining;
         actions.push(a);
         const rs = rulesFor.get(j);
         const n = rs && draft(a, rs);
@@ -93,9 +101,10 @@ export function project(events: Ev[], deps: Deployment[], rules: RuleSet[]): Fee
         });
         break;
       case "trade_released":
-      case "trade_refunded": {
+      case "trade_refunded":
+      case "trade_seized": {
         const t = trades.get(key);
-        if (t) Object.assign(t, { status: e.name === "trade_released" ? "released" : "refunded", updated_at: e.at, tx: e.tx });
+        if (t) Object.assign(t, { status: e.name.slice("trade_".length), updated_at: e.at, tx: e.tx });
         break;
       }
     }
