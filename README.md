@@ -1,6 +1,10 @@
 # Rulebook
 
-![Rulebook — Regulatory controls for digital assets](brand/workspace/identity/readme-header.png)
+![Rulebook — Regulatory controls for digital assets](brand/workspace/identity/readme-banner.webp)
+
+[![CI status on main](https://github.com/dadadave80/rulebook/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/dadadave80/rulebook/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![Stellar Testnet](https://img.shields.io/badge/Stellar-Testnet-454cbd?labelColor=172033)](docs/GETTING_STARTED.md)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-454cbd?labelColor=172033)](LICENSE)
 
 Rulebook lets a fintech officer freeze a Stellar wallet under a recorded order and trace the resulting notice through to a filing receipt. Its payment escrow releases tokens to the stored buyer after a trusted provider signs a match. Operators deploy the same case and escrow binaries for each jurisdiction with settings from its cited rule set.
 
@@ -48,10 +52,12 @@ Use the manifest for **your run** when configuring a client. The November build-
 - An officer investigating a filing can open the actual Q4 export or follow the case from a wallet signature to its indexed notice. [Officer evidence](apps/dashboard/evidence/testnet-v2/README.md)
 - A developer wiring a bank-match provider into escrow can compare its signed bytes with the Rust and JavaScript vector. [Mock signer](contracts/p2p_escrow/README.md) · [Signing format](docs/SPEC.md#signing-bytes)
 - An operator restoring a watcher can recover the SQLite archive and inspect the last complete ledger. A retention gap suspends that stream. [Watcher operations](packages/watcher/README.md)
-- For build, lint and test commands, use the contributor guide and PR workflow. [Working on Rulebook](CLAUDE.md) · [CI](.github/workflows/ci.yml)
+- To propose a change, run the relevant checks and open a pull request, start with the [contributing guide](CONTRIBUTING.md).
 
 The [original design notes](docs/design.md) describe the build-week prototype. Use the v2 specification and integration guide above for current behavior.
 
 ## Team and license
 
 David Dada built Rulebook across smart contracts, backend, frontend and design. [GitHub](https://github.com/dadadave80) · [X](https://x.com/dadadave80) · [Apache 2.0 license](LICENSE)
+
+[Code of conduct](CODE_OF_CONDUCT.md) · [Report a security vulnerability](SECURITY.md)
