@@ -1,0 +1,82 @@
+:root {
+  --pdf-body: Helvetica;
+  --pdf-bold: Helvetica-Bold;
+  --pdf-heading: Times-Roman;
+  --ink: #1b2334;
+  --body: #354058;
+  --muted: #586478;
+  --faint: #647084;
+  --accent: #454cbd;
+  --accent-text: #353b9e;
+  --focus: #555bcb;
+  --wash: #efeffc;
+  --canvas: #f6f7fa;
+  --sheet: #fff;
+  --line: #d9dee8;
+  --soft-line: #e7eaf0;
+  --nav: #172033;
+  --nav-text: #f2f4fb;
+  --nav-muted: #b8c0d2;
+  --nav-line: #354058;
+  --nav-active: #303b54;
+  --plate: #141e37;
+  --plate-text: #f7f7fc;
+  --plate-muted: #c9d3ef;
+  --plate-line: #56607b;
+  --amber: #7b4614;
+  --amber-bg: #fbf0de;
+  --good: #1c6751;
+  --good-bg: #e4f2eb;
+  --rose: #913e51;
+  --rose-bg: #fae9ee;
+  --shadow: 0 1px 2px #19253e0a, 0 6px 15px -13px #19253e40;
+  --ring: 0 0 0 3px #676bcd4a;
+  --font-ui: "DM Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-report: Baskervville, Georgia, serif;
+  --nav-indicator: #a7abff;
+  --avatar-fill: #303c54;
+  --avatar-border: #626e89;
+  --avatar-text: #edf0f9;
+  --avatar-title: #f5f6fa;
+  --plate-lower: #0f1938cc;
+  --plate-shade: #10193173;
+  --plate-left: #131d32;
+  --plate-mid: #141d32e6;
+  --plate-right: #141d3220;
+  --plate-caption: #e9eafd;
+  --chart-first: #505bc1;
+  --chart-second: #8d94c3;
+  --chart-third: #c5c8d7;
+  --tab-edge: #dddff6;
+  --table-head: #f8f9fc;
+  --selected: #f4f4fe;
+  --disabled: #a6adbd;
+  --print-ink: #131722;
+  --print-muted: #333;
+  --print-mark: #171a25;
+  --print-meta: #303646;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(/brand/fonts/dm-sans-latin-400-normal.woff2);
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 600;
+  src: url(/brand/fonts/dm-sans-latin-600-normal.woff2);
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 700;
+  src: url(/brand/fonts/dm-sans-latin-700-normal.woff2);
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  src: url(/brand/fonts/ibm-plex-mono-latin-500-normal.woff2);
+}
+@font-face {
+  font-family: Baskervville;
+  src: url(/brand/fonts/baskervville-latin-400-normal.woff2);
+}

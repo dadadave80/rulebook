@@ -1,99 +1,101 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-
-export type Source = { title: string; url: string } | null;
-export type Entry = { value: unknown; ref: string | null; note: string; source: Source };
-
-export type RuleSet = {
-  jurisdiction: string;
-  name: string;
-  checked: string;
-  deployed: boolean;
-  entries: Record<string, Entry>;
-};
-
-export type Case = {
-  jurisdiction: string;
-  case_id: string;
-  authority: string;
-  reference_hash: string;
-  officer: string;
-  status: "open" | "closed";
-  opened_at: string;
-  tx: string;
-};
-
-export type Action = {
-  id: string;
-  jurisdiction: string;
-  kind: string;
-  case_id: string | null;
-  account: string | null;
-  amount: string | null;
-  balance: string | null;
-  authority: string | null;
-  at: string;
-  tx: string;
-};
-
-export type Notice = {
-  id: string;
-  jurisdiction: string;
-  action: string;
-  case_id: string | null;
-  account: string | null;
-  occurred_at: string;
-  deadline: string | null;
-  without_delay?: boolean;
-  to: string[];
-  to_if_relevant?: string[];
-  rule_ref: string | null;
-  rule_note: string;
-  rule_source: Source;
-  status: "draft" | "rule_pending";
-  stage?: string; // from the watcher: open, T-12h, T-2h, overdue, submitted, submitted_late, rule_pending
-  body: string;
-  tx: string;
-};
-
-export type Trade = {
-  jurisdiction: string;
-  trade_id: string;
-  seller: string;
-  buyer: string;
-  amount: string;
-  expiry: string;
-  status: "open" | "released" | "refunded" | "seized";
-  updated_at: string;
-  tx: string;
-};
-
-export type Feed = {
-  read_at: number; // when this request read the feed, for overdue checks
-  generated_at: string | null;
-  last_ledger: number | null;
-  rule_sets: RuleSet[];
-  cases: Case[];
-  actions: Action[];
-  notices: Notice[];
-  trades: Trade[];
-};
-
-const EMPTY: Omit<Feed, "read_at"> = { generated_at: null, last_ledger: null, rule_sets: [], cases: [], actions: [], notices: [], trades: [] };
-
-// Watcher output, falling back to the committed snapshot of the last demo run.
+import type { Feed } from "./records";
+const arrays = [
+  "rule_sets",
+  "cases",
+  "actions",
+  "notices",
+  "trades",
+  "events",
+  "reserves",
+] as const;
+function failure(message: string): Feed {
+  return {
+    mode: "error",
+    problem: message,
+    network: "testnet",
+    generated_at: null,
+    read_at: Date.now(),
+    last_ledger: null,
+    rule_sets: [],
+    cases: [],
+    actions: [],
+    notices: [],
+    trades: [],
+    events: [],
+    reserves: [],
+  };
+}
 export async function getFeed(): Promise<Feed> {
-  const candidates = [
-    process.env.RULEBOOK_FEED,
-    path.join(process.cwd(), "../../data/feed.json"),
-    path.join(process.cwd(), "../../deployments/testnet-feed.json"),
-  ].filter((p): p is string => !!p);
-  for (const p of candidates) {
+  const base = path.resolve(process.cwd(), "../..");
+  const configured = process.env.RULEBOOK_FEED;
+  const paths = configured
+    ? [configured]
+    : [
+        path.join(base, "data/feed.json"),
+        path.join(base, "deployments/testnet-feed.json"),
+      ];
+  for (const [index, file] of paths.entries()) {
     try {
-      return { ...EMPTY, ...JSON.parse(await readFile(/*turbopackIgnore: true*/ p, "utf8")), read_at: Date.now() };
-    } catch (err) {
-      if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
+      const data = JSON.parse(
+        await readFile(/*turbopackIgnore: true*/ file, "utf8"),
+      );
+      if (
+        data.network !== "testnet" ||
+        !Number.isFinite(Date.parse(data.generated_at)) ||
+        arrays.some(
+          (k) =>
+            !Array.isArray(data[k]) &&
+            (k !== "reserves" || data.schema_version === 2),
+        )
+      )
+        throw new Error("invalid projection");
+      for (const n of data.notices)
+        if (
+          !n ||
+          typeof n.id !== "string" ||
+          !Number.isFinite(Date.parse(n.occurred_at)) ||
+          !Array.isArray(n.to)
+        )
+          throw new Error("invalid notice");
+      const replay = index === 1 || process.env.RULEBOOK_REPLAY === "1";
+      const watcher = data.watcher;
+      const freshness = Number(process.env.RULEBOOK_STALE_SECONDS ?? 900);
+      const stale =
+        !replay &&
+        (!Number.isFinite(Date.parse(watcher?.last_ok_at)) ||
+          Date.now() - Date.parse(watcher.last_ok_at) >
+            1000 *
+              (Number.isFinite(freshness) && freshness > 0 ? freshness : 900));
+      const issues = [
+        watcher?.last_error ? "Watcher error · last available history" : null,
+        watcher?.complete === false || watcher?.gaps?.length
+          ? "Incomplete history · coverage gaps"
+          : null,
+        stale ? "Watcher stale · last available snapshot" : null,
+      ].filter(Boolean);
+      const problem = issues.join(" / ") || null;
+      return {
+        ...data,
+        reserves: data.reserves ?? [],
+        mode: replay ? "replay" : "live",
+        read_at: replay ? Date.parse(data.generated_at) : Date.now(),
+        problem,
+      };
+    } catch (e) {
+      if (
+        (e as NodeJS.ErrnoException).code === "ENOENT" &&
+        !configured &&
+        index === 0
+      )
+        continue;
+      return failure(
+        (e as NodeJS.ErrnoException).code === "ENOENT"
+          ? "Watcher disconnected · feed unavailable"
+          : "Watcher feed unreadable · check the projection",
+      );
     }
   }
-  return { ...EMPTY, read_at: Date.now() };
+  return failure("No watcher feed available");
 }

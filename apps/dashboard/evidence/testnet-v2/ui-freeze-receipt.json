@@ -1,0 +1,11 @@
+{
+  "case_id": "2001",
+  "network": "testnet",
+  "contract": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO",
+  "officer": "GCOFRMLH4KRBU57YZRVC32JRZT57RJHYNM2C6TBIOXYDSOEJSX3KSXYD",
+  "subject": "GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB",
+  "authority": "CourtOrder",
+  "reference_hash": "015102d6bd17b828ee6e9130e7496ed6c0da7874bd47da0722c42afcb109a47c",
+  "tx": "e359fb01b5466651567c5192f2a52515ed3b96dca0c96e8b7dfb00932a475c0e",
+  "confirmation": "Confirmed at ledger 6026790. Refresh history after the watcher indexes the notice."
+}
