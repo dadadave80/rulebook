@@ -48,7 +48,6 @@ button:disabled {
   cursor: default;
 }
 .shell {
-  max-width: 1900px;
   min-height: 100vh;
   margin: auto;
   display: grid;
@@ -1102,4 +1101,8 @@ aside {
   .plate-foot {
     color: var(--print-muted);
   }
+}
+.paper-card:target {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "../landing.css";
 import "./pitch.css";
+import Keys from "./keys";
 
 export const metadata: Metadata = {
   title: "Rulebook · Pitch",
@@ -151,6 +152,7 @@ function Slide({
 export default function Pitch() {
   return (
     <div className="landing pitch">
+      <Keys />
       <header className="landing-header">
         <div className="landing-width">
           <Link className="brand" href="/" aria-label="Rulebook home">
@@ -194,6 +196,9 @@ export default function Pitch() {
             <p className="cover-note">
               Stellar testnet · Orders, identity provider and custodian are
               mocks
+            </p>
+            <p className="cover-note keys-hint">
+              Use ← and → to move between slides
             </p>
           </div>
         </div>

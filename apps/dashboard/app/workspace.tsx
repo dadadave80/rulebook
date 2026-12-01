@@ -1,5 +1,10 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -343,6 +348,10 @@ function History({
     </>
   );
 }
+const onHash = (cb: () => void) => {
+  addEventListener("hashchange", cb);
+  return () => removeEventListener("hashchange", cb);
+};
 export default function Workspace({
   feed,
   deployments,
@@ -359,6 +368,11 @@ export default function Workspace({
     [selected, setSelected] = useState(""),
     [menu, setMenu] = useState(false);
   const [tick, setTick] = useState(0);
+  const section = useSyncExternalStore(
+    onHash,
+    () => location.hash.slice(1) || "overview",
+    () => "overview",
+  );
   useEffect(() => {
     if (feed.mode !== "live") return;
     const timer = setInterval(() => {
@@ -404,10 +418,10 @@ export default function Workspace({
     target: string,
     name: string,
     icon: keyof typeof paths,
-    active = false,
   ) => (
     <a
-      className={active ? "active" : ""}
+      className={section === target ? "active" : ""}
+      aria-current={section === target ? "location" : undefined}
       href={"#" + target}
       onClick={() => setMenu(false)}
     >
@@ -417,7 +431,7 @@ export default function Workspace({
   );
   const navLinks = (
     <>
-      {nav("overview", "Overview", "overview", true)}
+      {nav("overview", "Overview", "overview")}
       {nav("queue", "Notice queue", "queue")}
       {nav("cases", "Case log", "evidence")}
       {nav("trades", "P2P settlements", "trade")}
@@ -453,7 +467,11 @@ export default function Workspace({
         <nav aria-label="Workspace">{navLinks}</nav>
         <hr />
         <div className="eyebrow">Reports</div>
-        <a className="export" href="#reports">
+        <a
+          className={"export" + (section === "reports" ? " active" : "")}
+          aria-current={section === "reports" ? "location" : undefined}
+          href="#reports"
+        >
           <Icon name="report" />
           Filing register
         </a>
