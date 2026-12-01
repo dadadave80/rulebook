@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Runs the Rulebook demo on testnet against the deployment from scripts/deploy.sh.
-# Usage: scripts/demo.sh rules/<cc>.json
+# Usage: scripts/demo.sh rules/archive/<sha256>.json
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-RULES=${1:?usage: scripts/demo.sh rules/<cc>.json}
+RULES=${1:?usage: scripts/demo.sh rules/archive/<sha256>.json}
+RULES=$(node scripts/v1-policy.mjs "$RULES")
 export STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 export STELLAR_NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
 P=rb
 J=$(jq -r .jurisdiction "$RULES")
-DEP=$(jq -c --arg j "$J" '.[] | select(.jurisdiction == $j)' deployments/testnet.json)
+DEP=$(jq -c --arg j "$J" '[.[] | select(.jurisdiction == $j and ((.abi_version // 1) == 1))] | last // empty' deployments/testnet.json)
 [ -n "$DEP" ] || { echo "no $J deployment; run scripts/deploy.sh $RULES first" >&2; exit 1; }
 CF=$(jq -r .contracts.case_freeze <<<"$DEP")
 ESCROW=$(jq -r .contracts.p2p_escrow <<<"$DEP")

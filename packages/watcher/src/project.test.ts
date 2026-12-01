@@ -6,7 +6,7 @@ import type { Deployment, Ev } from "./project.ts";
 import type { RuleSet } from "./notice.ts";
 
 const dir = new URL("../../../rules/", import.meta.url);
-const rules: RuleSet[] = readdirSync(dir).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+const rules: RuleSet[] = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
 const rs = rules.find((r) => r.case_authorities.value !== null)!;
 
 const dep: Deployment = {

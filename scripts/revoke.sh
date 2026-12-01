@@ -3,11 +3,12 @@
 # signers, after case_freeze has frozen them under an open case. A contract freeze leaves
 # "authorized to maintain liabilities", so existing DEX offers can still fill; a full revoke
 # pulls those offers and redeems pool shares into claimable balances the holder can't claim.
-# Usage: scripts/revoke.sh rules/<cc>.json <case_id> <account>...
+# Usage: scripts/revoke.sh rules/archive/<sha256>.json <case_id> <account>...
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-RULES=${1:?usage: scripts/revoke.sh rules/<cc>.json <case_id> <account>...}
+RULES=${1:?usage: scripts/revoke.sh rules/archive/<sha256>.json <case_id> <account>...}
+RULES=$(node scripts/v1-policy.mjs "$RULES")
 CASE=${2:?case id}
 shift 2
 [ $# -gt 0 ] || { echo "no accounts" >&2; exit 1; }
@@ -16,7 +17,8 @@ export STELLAR_NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
 HORIZON=https://horizon-testnet.stellar.org
 P=rb
 J=$(jq -r .jurisdiction "$RULES")
-DEP=$(jq -c --arg j "$J" '.[] | select(.jurisdiction == $j)' deployments/testnet.json)
+DEP=$(jq -c --arg j "$J" '[.[] | select(.jurisdiction == $j and ((.abi_version // 1) == 1))] | last // empty' deployments/testnet.json)
+[ -n "$DEP" ] || { echo "No v1 deployment for $J" >&2; exit 1; }
 CF=$(jq -r .contracts.case_freeze <<<"$DEP")
 ISSUER=$(jq -r .issuer <<<"$DEP")
 ASSET=$(jq -r .asset <<<"$DEP")

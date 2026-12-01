@@ -1,0 +1,77 @@
+{
+  "jurisdiction": "NG",
+  "name": "Nigeria",
+  "checked": "2026-11-21",
+  "sources": {
+    "cbn-nsva": {
+      "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
+      "issuer": "Central Bank of Nigeria",
+      "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+      "in_force": "2026-11-05",
+      "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
+    }
+  },
+  "case_authorities": {
+    "value": {
+      "freeze": [
+        "CourtOrder",
+        "RegulatoryDirective",
+        "FiuInstruction",
+        "SanctionsDesignation"
+      ],
+      "clawback": [
+        "CourtOrder",
+        "RegulatoryDirective"
+      ]
+    },
+    "source": "cbn-nsva",
+    "ref": "37.3(a)-(b), 26.8.2",
+    "note": "FiuInstruction is an NFIU instruction. Burning frozen tokens needs a court order or regulatory directive. SanctionsDesignation covers section 26.8.2, which requires freezing without delay when assets of a sanctions-designated person are found."
+  },
+  "freeze_notice": {
+    "value": {
+      "within_hours": 24,
+      "to": [
+        "CBN"
+      ],
+      "to_if_relevant": [
+        "NFIU"
+      ],
+      "by_authority": {
+        "FiuInstruction": {
+          "to": [
+            "CBN",
+            "NFIU"
+          ]
+        },
+        "SanctionsDesignation": {
+          "without_delay": true,
+          "to": [
+            "Nigeria Sanctions Committee",
+            "NFIU",
+            "CBN"
+          ],
+          "ref": "26.8.2(c), 26.18.4"
+        }
+      }
+    },
+    "source": "cbn-nsva",
+    "ref": "26.18.4; Schedule 7",
+    "note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU."
+  },
+  "p2p_identity_check": {
+    "value": [
+      "account_name",
+      "bvn"
+    ],
+    "source": "cbn-nsva",
+    "ref": "10.3.3",
+    "note": "The name and BVN on the bank account the naira payment came from, or went to, must match the verified customer before the token is released."
+  },
+  "min_reserve_bps": {
+    "value": 10200,
+    "source": "cbn-nsva",
+    "ref": "24.2, 24.4, 24.52",
+    "note": "Full 1:1 backing plus overcollateralisation of at least 2%."
+  }
+}

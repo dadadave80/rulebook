@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Deploys Rulebook to Stellar testnet for one jurisdiction's rule set.
-# Usage: scripts/deploy.sh rules/<cc>.json
+# Usage: scripts/deploy.sh rules/archive/<sha256>.json
 # Not idempotent: each run issues a fresh demo asset. Rerun after a testnet reset.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-RULES=${1:?usage: scripts/deploy.sh rules/<cc>.json}
+RULES=${1:?usage: scripts/deploy.sh rules/archive/<sha256>.json}
+RULES=$(node scripts/v1-policy.mjs "$RULES")
 export STELLAR_RPC_URL=https://soroban-testnet.stellar.org
 export STELLAR_NETWORK_PASSPHRASE="Test SDF Network ; September 2015"
 HORIZON=https://horizon-testnet.stellar.org
@@ -24,8 +25,12 @@ CLAWBACK=$(jq -c '.case_authorities.value.clawback' "$RULES")
 [ "$(jq length <<<"$CLAWBACK")" -gt 0 ] || echo "warning: $J has no clawback authorities; clawback disabled" >&2
 P2P=$(jq -c '.p2p_identity_check.value' "$RULES")
 
-# 2. Build.
-stellar contract build
+# Use the Rust code that implements the archived ABI, even after a v2 checkout.
+V1_SOURCE=$(mktemp -d)
+trap 'rm -rf "$V1_SOURCE"' EXIT
+git archive 1c58d516bacb90017c2a2e5bf8012b9f56125234 Cargo.toml Cargo.lock contracts | tar -x -C "$V1_SOURCE"
+V1_WASM="$V1_SOURCE/wasm"
+CARGO_TARGET_DIR="$PWD/target/build-week" stellar contract build --manifest-path "$V1_SOURCE/Cargo.toml" --locked --out-dir "$V1_WASM"
 
 pub() { stellar keys public-key "$P-$1"; }
 
@@ -63,7 +68,7 @@ stellar contract asset deploy --asset "$ASSET" --source "$ADMIN_NAME" --alias "$
 TOKEN=$(stellar contract id asset --asset "$ASSET")
 
 # 10. case_freeze, configured from the rule set.
-CASE_FREEZE=$(stellar contract deploy --wasm target/wasm32v1-none/release/case_freeze.wasm \
+CASE_FREEZE=$(stellar contract deploy --wasm "$V1_WASM/case_freeze.wasm" \
   --source "$ADMIN_NAME" --alias "$P-case_freeze" -- \
   --admin "$ADMIN" --token "$TOKEN" --freeze_authorities "$FREEZE" --clawback_authorities "$CLAWBACK")
 
@@ -72,7 +77,7 @@ P2P_ESCROW=null
 if [ "$P2P" != null ]; then
   ATTESTER_HEX=$(stellar strkey decode "$(pub attester)" | jq -r .public_key_ed25519)
   [ "${#ATTESTER_HEX}" -eq 64 ] || { echo "bad attester key" >&2; exit 1; }
-  P2P_ESCROW=$(stellar contract deploy --wasm target/wasm32v1-none/release/p2p_escrow.wasm \
+  P2P_ESCROW=$(stellar contract deploy --wasm "$V1_WASM/p2p_escrow.wasm" \
     --source "$ADMIN_NAME" --alias "$P-p2p_escrow" -- \
     --case_freeze "$CASE_FREEZE" --token "$TOKEN" --attester_public_key "$ATTESTER_HEX")
 fi
@@ -115,14 +120,13 @@ curl -s "$HORIZON/accounts/$ISSUER" | jq -e '
   and .flags.auth_required and .flags.auth_revocable and .flags.auth_clawback_enabled' >/dev/null \
   || { echo "issuer lock check failed" >&2; exit 1; }
 
-# 16. Record public deployment data. The watcher keeps its own state, so notices already drafted
-# for an earlier deployment survive this entry being replaced.
+# 16. Append the public deployment. Older addresses and their policy remain available for replay.
 mkdir -p deployments
 OUT=deployments/testnet.json
 [ -f "$OUT" ] || echo '[]' >"$OUT"
 jq --arg j "$J" --arg rules "$RULES" --argjson ledger "$LEDGER" --arg asset "$ASSET" \
    --arg issuer "$ISSUER" --arg admin "$ADMIN" --arg token "$TOKEN" --arg cf "$CASE_FREEZE" --arg esc "$P2P_ESCROW" \
-  'map(select(.jurisdiction != $j)) + [{jurisdiction: $j, rules: $rules, ledger: $ledger, asset: $asset,
+  '. + [{jurisdiction: $j, abi_version: 1, rules: $rules, ledger: $ledger, asset: $asset,
     issuer: $issuer, admin: $admin, token: $token,
     contracts: {case_freeze: $cf, p2p_escrow: (if $esc == "null" then null else $esc end)}}]' \
   "$OUT" >"$OUT.tmp" && mv "$OUT.tmp" "$OUT"

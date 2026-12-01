@@ -15,16 +15,16 @@ Rulebook is an open-source toolkit that turns the compliance controls virtual-as
 | Reserve guard | The crate builds and its constructor test passes. | The two operations are stubs. There is no deployed guard, reserve attester or mint check. |
 | Watcher | The committed feed contains 46 events and 12 draft notices. The watcher saves events, notices and its cursor locally. | It skips unfreeze notices and resumes past expired RPC history with a recorded gap. A draft is distinct from a filing. |
 | Dashboard | A server-rendered, read-only page shows rules, drafts, cases and trades from a local feed or the committed snapshot. | Wallet signing, reserve reporting, CSV/PDF export and a visible replay label are pending on main. |
-| Rules | Two cited JSON files. One jurisdiction appears in the deployment manifest. | The Ghana file has four pending values. The files use the build-week format. The field-by-field legal source review is pending. |
+| Rules | Both v2 policies cite their primary sources and record a 1 December review. SHA-256 archives retain the exact build-week inputs. | Ghanaian filing rules, P2P bank-field matching, the reserve percentage and issuer burn powers remain pending. Nigeria’s general unfreeze filing remains pending. |
 
 The recorded snapshot ends at ledger 6,001,190. A running watcher produces a newer feed. The [interface specification](docs/SPEC.md) describes the approved next version, including governed contract upgrades and the rules for adding a jurisdiction. [Recorded feed](deployments/testnet-feed.json)
 
 ## Regulatory sources
 
-The policy inputs and their citations live in [the Nigeria rule set](rules/ng.json) and [the Ghana rule set](rules/gh.json). The build-week research points to the following primary documents.
+The officer briefs explain which orders can authorise an action, when to report it and which questions still require human review. The accompanying JSON records the source, section and date checked for every rule. [Nigeria brief](rules/ng.md) · [Nigeria policy](rules/ng.json) · [Ghana brief](rules/gh.md) · [Ghana policy](rules/gh.json)
 
 - Nigeria's [CBN regulations](https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf).
-- Ghana's VASP Act and operating framework. [Bank of Ghana virtual assets page](https://www.bog.gov.gh/virtual-assets/) · [FAQ](https://www.bog.gov.gh/wp-content/uploads/2026/03/VASP-Act-FAQs.pdf) · [Joint notice](https://www.bog.gov.gh/wp-content/uploads/2026/02/PRESS-RELEASE-PUBLIC-NOTICE-ON-UNAUTHORISED-ADVERTISING-OF-VIRTUAL-ASSET-AND-STABLECOIN-PRODUCTS-200226.pdf) · [SEC sandbox guidelines](https://sec.gov.gh/wp-content/uploads/Final-Regulatory-Laws/Guidelines/Guidelines_Regulatory_Sandbox%20Licensing_2026.pdf) · [Governor's remarks](https://www.bog.gov.gh/wp-content/uploads/2026/08/Opening-Remarks-by-Governor-Dr-Johnson-Pandit-Asiama-at-the-Inauguration-of-the-Virtual-Assets-Coordinating-Committee-.pdf).
+- Ghana's legislation and operating framework. [Act 1154](https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7) · [Act 1044](https://osp.gov.gh/media/Resources/AntiMoneyLaunderingACT2020.pdf) · [Bank of Ghana virtual assets page](https://www.bog.gov.gh/virtual-assets/) · [FAQ](https://www.bog.gov.gh/wp-content/uploads/2026/03/VASP-Act-FAQs.pdf) · [Joint notice](https://www.bog.gov.gh/wp-content/uploads/2026/02/PRESS-RELEASE-PUBLIC-NOTICE-ON-UNAUTHORISED-ADVERTISING-OF-VIRTUAL-ASSET-AND-STABLECOIN-PRODUCTS-200226.pdf) · [SEC sandbox guidelines](https://sec.gov.gh/wp-content/uploads/Final-Regulatory-Laws/Guidelines/Guidelines_Regulatory_Sandbox%20Licensing_2026.pdf) · [Governor's remarks](https://www.bog.gov.gh/wp-content/uploads/2026/08/Opening-Remarks-by-Governor-Dr-Johnson-Pandit-Asiama-at-the-Inauguration-of-the-Virtual-Assets-Coordinating-Committee-.pdf).
 
 ## How it works
 
@@ -66,6 +66,8 @@ apps/
 rules/
   ng.json
   gh.json
+  ng.md, gh.md   officer briefs and outstanding questions
+  archive/       previous policies by SHA-256
 scripts/        deploy.sh, demo.sh, revoke.sh
 deployments/    public testnet addresses and the last demo's feed
 docs/           interface spec, rule schema and historical build notes
@@ -80,8 +82,10 @@ cargo test                                  # contract unit tests
 stellar contract build                      # builds the contracts to wasm
 
 npm --prefix packages/watcher ci             # installs the signer used by demo.sh
-scripts/deploy.sh rules/ng.json             # issues a demo asset and deploys the contracts
-scripts/demo.sh rules/ng.json               # three cases: freeze and revoke, a refused clawback, an escrow seizure
+# Reproduce the build-week Nigerian demo using its exact policy and v1 contracts.
+v1_policy=rules/archive/f4f150b34db29c9ae6d17a743245da20e89ff648243acb4ed7b1577322401210.json
+scripts/deploy.sh "$v1_policy"
+scripts/demo.sh "$v1_policy"
 
 npm --prefix packages/watcher run once      # writes data/feed.json from contract events
 
@@ -89,13 +93,13 @@ npm --prefix apps/dashboard ci
 npm --prefix apps/dashboard run build && npm --prefix apps/dashboard start
 ```
 
-`scripts/deploy.sh rules/gh.json` stops before any network call, because Ghana's case authorities are not published yet.
+The build-week scripts and RBREL1 mock signer verify the input against the archive before acting. The archived Ghana policy records the original pending decision. Ghana’s updated policy supports specific regulator and Financial Intelligence Centre freezes and a High Court release of the latter.
 
 The scripts create Stellar CLI identities prefixed `rb-` in your CLI config, and new `rb-issuer-*` and `rb-admin-*` identities on every deploy, because both end up multisig. Remove old ones with `stellar keys rm`. Keys never go in this repository.
 
 The recorded testnet addresses are in [`deployments/testnet.json`](deployments/testnet.json). Testnet resets every few months; rerun the deploy afterwards.
 
-## Security model and known limits
+## Build-week security model and known limits
 
 - **Admin.** The `case_freeze` admin is a 2-of-3 multisig account, so allowlisting officers and `set_token_admin` each need two signatures. On testnet, one signature was refused with `TxBadAuth`.
 - **Officers.** Officers open cases and act on them. Freeze and clawback check their respective authority lists. Unfreeze requires an open case and does not check an unfreeze authority list. Officers are trusted to record the right authority and target, and a case is not bound to one account.

@@ -1,5 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { archivedV1Policy } from "../../../scripts/v1-policy.mjs";
 import { Keypair } from "@stellar/stellar-sdk";
 import { releaseMessage, sign } from "./attest.ts";
 
@@ -20,4 +22,17 @@ test("release message matches the contract's bytes", () => {
 test("signature matches the contract test vector", () => {
   const secret = Keypair.fromRawEd25519Seed(Buffer.alloc(32, 7)).secret();
   assert.equal(sign(secret, Buffer.from(MSG_HEX, "hex")).toString("hex"), SIG_HEX);
+});
+
+test("build-week entry points accept only unversioned archive bytes", () => {
+  const archive = new URL("../../../rules/archive/", import.meta.url);
+  for (const file of readdirSync(archive).filter((file) => file.endsWith(".json"))) {
+    const path = new URL(file, archive);
+    const policy = JSON.parse(readFileSync(path, "utf8"));
+    if ("schema_version" in policy) {
+      assert.throws(() => archivedV1Policy(path), /requires an archived build-week policy/);
+    } else {
+      assert.deepEqual(archivedV1Policy(path), { policy, archivePath: "rules/archive/" + file });
+    }
+  }
 });
