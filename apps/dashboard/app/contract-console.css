@@ -1,0 +1,180 @@
+.wallet-entry {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+.wallet-trigger,
+.contract-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 10px 16px;
+  font: 600 14px/1.25 var(--font-ui);
+  white-space: nowrap;
+}
+.wallet-trigger {
+  background: var(--nav);
+  color: var(--sheet);
+}
+.wallet-trigger:hover {
+  background: var(--nav-active);
+}
+.wallet-note {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(252px, 80vw);
+  padding: 13px 25px 13px 14px;
+  background: white;
+  color: var(--ink);
+  font: 500 13px/1.5 var(--font-ui);
+  white-space: normal;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px #111b3321;
+}
+.wallet-note a {
+  color: var(--accent-text);
+}
+.wallet-note button {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+}
+.contract-card {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(22px, 3vw, 34px);
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid #d5dce8;
+  border-radius: 12px;
+  box-shadow: 0 12px 50px #070d2022;
+  text-align: left;
+  scroll-margin-top: 24px;
+}
+.contract-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.contract-card h2 {
+  margin: 0;
+  font: 600 clamp(23px, 2vw, 30px)/1.15 var(--font-ui);
+  color: var(--ink);
+  letter-spacing: -0.045em;
+}
+.contract-network {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--good);
+  font: 500 11px var(--font-mono);
+}
+.contract-network i {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: var(--good);
+}
+.contract-card fieldset {
+  display: grid;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.contract-card label {
+  display: grid;
+  gap: 5px;
+  color: var(--body);
+  font: 600 13px var(--font-ui);
+}
+.contract-card input,
+.contract-card select {
+  width: 100%;
+  height: 42px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0 10px;
+  font: 500 14px var(--font-ui);
+  color: var(--ink);
+  background: #fafbfe;
+}
+.contract-run {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 3px;
+}
+.contract-submit {
+  background: var(--accent);
+  color: white;
+}
+.contract-submit:hover {
+  background: var(--accent-text);
+}
+.contract-card button:disabled {
+  opacity: 0.67;
+}
+.contract-run > a {
+  font: 500 11px var(--font-mono);
+  text-underline-offset: 3px;
+  color: var(--muted);
+}
+.contract-hint {
+  font: 400 13px/1.5 var(--font-ui);
+  color: var(--muted);
+}
+.contract-result {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--body);
+  font: 400 13px/1.5 var(--font-ui);
+  overflow-wrap: anywhere;
+}
+.contract-result strong {
+  color: var(--ink);
+}
+.contract-result pre,
+.contract-result code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 500 11px/1.5 var(--font-mono);
+}
+.contract-result pre {
+  max-height: 220px;
+  overflow: auto;
+  margin: 8px 0 0;
+}
+.contract-result p {
+  margin: 6px 0;
+}
+.contract-result .contract-submit {
+  margin-top: 6px;
+}
+.contract-result a {
+  color: var(--accent-text);
+}
+.contract-run .wallet-note {
+  right: auto;
+  left: 0;
+}

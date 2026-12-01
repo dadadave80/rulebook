@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   caseFor,
   freezeScope,
@@ -21,6 +22,7 @@ import {
 } from "../lib/records";
 import type { DeploymentChoice } from "../lib/officer-types";
 import Officer from "./officer";
+import { WalletButton } from "./wallet";
 const paths = {
   overview: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   queue: "M4 6h16M4 12h16M4 18h11",
@@ -417,6 +419,7 @@ export default function Workspace({
       {nav("trades", "P2P settlements", "trade")}
       {nav("reserves", "Reserve coverage", "reserve")}
       {nav("officer", "Officer actions", "action")}
+      <Link href="/#contracts"><Icon name="trade" />Live contract console</Link>
     </>
   );
   const reset = () => {
@@ -439,9 +442,9 @@ export default function Workspace({
   return (
     <div className="shell" id="overview">
       <aside className="rail">
-        <a className="brand" href="#overview">
+        <Link className="brand" href="/" aria-label="Rulebook home">
           <Brand />
-        </a>
+        </Link>
         <div className="eyebrow">Workspace</div>
         <nav aria-label="Workspace">{navLinks}</nav>
         <hr />
@@ -473,21 +476,19 @@ export default function Workspace({
             <Brand />
             <span className="menu-glyph">⌄</span>
           </button>
-          <div className="aux">
-            <span className="dot" />
-            {f.mode === "replay"
-              ? "Recorded testnet"
-              : f.mode === "error"
-                ? "Feed disconnected"
-                : f.problem
-                  ? "Testnet · degraded"
-                  : "Live testnet"}
-            {f.generated_at && (
-              <>
-                {" "}
-                <span>·</span> {f.generated_at.slice(0, 10)}
-              </>
-            )}
+          <div className="workspace-tools">
+            <div className="aux">
+              <span className="dot" />
+              {f.mode === "replay"
+                ? "Recorded testnet"
+                : f.mode === "error"
+                  ? "Feed disconnected"
+                  : f.problem
+                    ? "Testnet · degraded"
+                    : "Live testnet"}
+              {f.generated_at && <span className="workspace-date">· {f.generated_at.slice(0, 10)}</span>}
+            </div>
+            <WalletButton />
           </div>
         </header>
         {menu && (

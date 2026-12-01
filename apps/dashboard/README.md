@@ -1,5 +1,9 @@
 # Rulebook officer workspace
 
+The public homepage at `/` includes a live Stellar testnet contract console. Choose Nigeria or Ghana to read a policy hash or look up a case. Connect Freighter on Testnet to review the network fee and sign a policy read. A confirmed call links to its transaction on Stellar Explorer.
+
+The reporting workspace is at `/workspace`.
+
 Run `npm ci`, then `npm run dev` from `apps/dashboard`. The reporting workspace reads the watcher's local projection. The default path is `../../data/feed.json`. If that path is absent, the workspace opens the committed `../../deployments/testnet-feed.json` replay at its original timestamp.
 
 Set `RULEBOOK_FEED` to select a specific local projection. A missing or malformed configured file produces a visible error. Set `RULEBOOK_REPLAY=1` to view a recorded file at its original clock. Live feeds refresh every 30 seconds. The default freshness limit is 900 seconds. Override it with `RULEBOOK_STALE_SECONDS` to match the watcher's operating interval. The interface retains readable history when coverage is incomplete or stale and prints the coverage warning on exports.

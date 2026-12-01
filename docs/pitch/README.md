@@ -14,7 +14,7 @@ The two tabs below use the same completed public testnet run. Its [watcher snaps
    RULEBOOK_REPLAY=1 RULEBOOK_FEED="$PWD/docs/pitch/recorded-feed.json" \
      npm --prefix apps/dashboard run dev -- --hostname 127.0.0.1 --port 3330
    ```
-2. In tab **Workspace**, open the [officer view](http://127.0.0.1:3330/). In tab **Receipts**, open [the two evidence tables](receipts.html) from disk. Enlarge either tab for the projector. Open the individual explorer links before the session if you intend to show them. The external explorer needs a network connection.
+2. In tab **Workspace**, open the [officer view](http://127.0.0.1:3330/workspace). In tab **Receipts**, open [the two evidence tables](receipts.html) from disk. Enlarge either tab for the projector. Open the individual explorer links before the session if you intend to show them. The external explorer needs a network connection.
 3. Rehearse switching between the two tabs. If the app or projector computer loses its network, the saved tables, local replay, PDF and film all work offline once dependencies are installed. If the app itself is unavailable, play the MP4 full-screen. It includes narration and captions.
 
 ## Running fresh transactions

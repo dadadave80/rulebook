@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { WalletButton, checkWallet, useWallet } from "./wallet";
 import {
   methods,
   type OfficerRequest,
@@ -32,11 +34,11 @@ export default function Officer({
   const [form, setForm] = useState(initial),
     [prepared, setPrepared] = useState<Prepared | null>(null),
     [signed, setSigned] = useState(""),
-    [wallet, setWallet] = useState(""),
     [pending, setPending] = useState(false),
     [message, setMessage] = useState(""),
     [sent, setSent] = useState(""),
     [confirmed, setConfirmed] = useState(false);
+  const { address: wallet } = useWallet();
   const router = useRouter(),
     d = choices.find((x) => x.id === form.contract) ?? choices[0],
     method = form.method,
@@ -74,6 +76,7 @@ export default function Officer({
             ? "Signing requires a healthy live testnet watcher."
             : "No verified v2 deployment matches this watcher."}
         </p>
+        <Link className="text-link" href="/#contracts">Interact with a live testnet contract ↗</Link>
       </section>
     );
   const prepare = () =>
@@ -87,6 +90,7 @@ export default function Officer({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          officer: form.officer || wallet,
           contract: d.id,
           authority: allowed.includes(form.authority)
             ? form.authority
@@ -96,16 +100,6 @@ export default function Officer({
       const result = await r.json();
       if (!r.ok) throw new Error(result.error);
       setPrepared(result);
-    });
-  const connect = () =>
-    run(async () => {
-      const api = await import("@stellar/freighter-api"),
-        res = await api.requestAccess();
-      if (res.error || !res.address)
-        throw new Error(res.error?.message ?? "Freighter could not connect.");
-      setWallet(res.address);
-      if (!form.officer) field("officer", res.address);
-      setMessage("Wallet connected · " + shortHash(res.address));
     });
   const sign = () =>
     run(async () => {
@@ -121,6 +115,7 @@ export default function Officer({
         prepared.hash
       )
         throw new Error("The envelope differs from the prepared action.");
+      await checkWallet(wallet);
       const res = await signTransaction(input, {
         networkPassphrase: Networks.TESTNET,
         address: wallet,
@@ -219,7 +214,7 @@ export default function Officer({
               Officer account
               <input
                 required
-                value={form.officer}
+                value={form.officer || wallet}
                 placeholder="G… public account"
                 onChange={(e) => field("officer", e.target.value.trim())}
               />
@@ -312,9 +307,7 @@ export default function Officer({
             <button type="submit" className="control dark">
               Prepare transaction
             </button>
-            <button type="button" className="control" onClick={connect}>
-              Connect Freighter
-            </button>
+            <WalletButton />
           </div>
         </fieldset>
       </form>

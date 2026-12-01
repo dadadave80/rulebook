@@ -10,7 +10,7 @@ Rulebook lets a fintech officer freeze a Stellar wallet under a recorded order a
 
 > **Testnet only.** These are technical controls. They do not constitute legal advice or make an operator compliant. Test orders and the identity provider are mocks. A human decides whether an order applies, submits any required filing and records its receipt.
 
-[Open the dashboard](https://rulebook-stellar.vercel.app) to explore recorded testnet cases and export filing notices.
+[Open Rulebook](https://rulebook-stellar.vercel.app) to connect a Freighter wallet and query the deployed contracts on Stellar testnet. The [reporting workspace](https://rulebook-stellar.vercel.app/workspace) contains recorded cases and downloadable filing notices.
 
 [Run the demo](docs/GETTING_STARTED.md) · [Integrate Rulebook in an afternoon](docs/INTEGRATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Contract specification](docs/SPEC.md) · [Threat model](docs/THREAT_MODEL.md)
 

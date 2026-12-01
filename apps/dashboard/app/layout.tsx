@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { WalletProvider } from "./wallet";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.RULEBOOK_PUBLIC_ORIGIN ?? "http://localhost:3000"),
   title: "Rulebook · Regulatory operations",
@@ -12,7 +13,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><WalletProvider>{children}</WalletProvider></body>
     </html>
   );
 }

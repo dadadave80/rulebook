@@ -76,12 +76,15 @@ jobs:
       - run: npm test
       - run: npm run lint
       - run: npm run build
-      - name: Render the recorded feed
+      - name: Check the public entry point and recorded workspace
         run: |
           npm start -- --hostname 127.0.0.1 --port 3100 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
-          curl -fsS --retry 15 --retry-connrefused http://127.0.0.1:3100/ -o "$RUNNER_TEMP/dashboard.html"
+          curl -fsS --retry 15 --retry-connrefused http://127.0.0.1:3100/ -o "$RUNNER_TEMP/landing.html"
+          grep -Fiq 'Connect wallet' "$RUNNER_TEMP/landing.html"
+          grep -Fq 'id="contracts"' "$RUNNER_TEMP/landing.html"
+          curl -fsS http://127.0.0.1:3100/workspace -o "$RUNNER_TEMP/dashboard.html"
           hash=$(jq -er '.trades[0].tx' ../../deployments/testnet-feed.json)
           grep -Fq "https://stellar.expert/explorer/testnet/tx/$hash" "$RUNNER_TEMP/dashboard.html"
 
