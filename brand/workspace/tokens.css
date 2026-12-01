@@ -1,0 +1,34 @@
+:root {
+  --ink: #1b2334;
+  --body: #354058;
+  --muted: #586478;
+  --faint: #647084;
+  --accent: #454cbd;
+  --accent-text: #353b9e;
+  --focus: #555bcb;
+  --wash: #efeffc;
+  --canvas: #f6f7fa;
+  --sheet: #fff;
+  --line: #d9dee8;
+  --soft-line: #e7eaf0;
+  --nav: #172033;
+  --nav-text: #f2f4fb;
+  --nav-muted: #b8c0d2;
+  --nav-line: #354058;
+  --nav-active: #303b54;
+  --plate: #141e37;
+  --plate-text: #f7f7fc;
+  --plate-muted: #c9d3ef;
+  --plate-line: #56607b;
+  --amber: #7b4614;
+  --amber-bg: #fbf0de;
+  --good: #1c6751;
+  --good-bg: #e4f2eb;
+  --rose: #913e51;
+  --rose-bg: #fae9ee;
+  --shadow: 0 1px 2px #19253e0a, 0 6px 15px -13px #19253e40;
+  --ring: 0 0 0 3px #676bcd4a;
+  --font-ui: "DM Sans", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-report: Baskervville, Georgia, serif;
+}
