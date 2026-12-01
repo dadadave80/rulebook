@@ -1,46 +1,151 @@
 {
+  "schema_version": 2,
   "jurisdiction": "GH",
   "name": "Ghana",
-  "checked": "2026-11-21",
+  "checked": "2026-12-01",
   "sources": {
+    "gh-act-1154": {
+      "title": "Virtual Asset Service Providers Act, 2025 (Act 1154)",
+      "issuer": "Parliament of Ghana",
+      "url": "https://repository.parliament.gh/items/85f2ede4-6ec6-40b8-9de1-627d48d004a7",
+      "date": "2025-12-24",
+      "note": "Parliament catalogue for the enacted Act. The Ghana Publishing Company Gazette print was read via AfricanLII. The stablecoin entry is in the Schedule at printed page 73."
+    },
+    "gh-act-1044": {
+      "title": "Anti-Money Laundering Act, 2020 (Act 1044)",
+      "issuer": "Parliament of Ghana",
+      "url": "https://osp.gov.gh/media/Resources/AntiMoneyLaunderingACT2020.pdf",
+      "date": "2020-12-29"
+    },
     "bog-vasp-faq": {
       "title": "Frequently Asked Questions: The Virtual Asset Service Providers Act",
       "issuer": "Bank of Ghana",
       "url": "https://www.bog.gov.gh/wp-content/uploads/2026/03/VASP-Act-FAQs.pdf",
-      "date": "2026-02"
+      "date": "2026-02",
+      "note": "Question 13 describes identity verification. It supplies no provider-specific P2P release field list."
     },
     "bog-vacc-remarks": {
       "title": "Governor's opening remarks at the inauguration of the Virtual Assets Coordinating Committee",
       "issuer": "Bank of Ghana",
       "url": "https://www.bog.gov.gh/wp-content/uploads/2026/08/Opening-Remarks-by-Governor-Dr-Johnson-Pandit-Asiama-at-the-Inauguration-of-the-Virtual-Assets-Coordinating-Committee-.pdf",
-      "date": "2026-08-25"
+      "date": "2026-08-25",
+      "note": "Printed pp. 1–2 describe work on operating guidelines and coordination across regulators."
     },
     "sec-sandbox": {
       "title": "Securities Industry (Regulatory Sandbox Licensing) Guidelines 2026 (SEC/GUI/001/03/2026)",
       "issuer": "Securities and Exchange Commission, Ghana",
       "url": "https://sec.gov.gh/wp-content/uploads/Final-Regulatory-Laws/Guidelines/Guidelines_Regulatory_Sandbox%20Licensing_2026.pdf",
-      "date": "2026-03-09"
+      "date": "2026-03-09",
+      "note": "Guideline 13(3) covers material incidents in the sandbox. Annex A, Addendum 3–4, printed p. 30, requests information about identification controls, client asset segregation and risk."
+    },
+    "bog-virtual-assets": {
+      "title": "Virtual assets, legal and regulatory framework",
+      "issuer": "Bank of Ghana",
+      "url": "https://www.bog.gov.gh/virtual-assets/",
+      "note": "Reviewed the Legal and Regulatory Framework index and Act entry for additional published implementing measures."
+    },
+    "bog-sec-notice": {
+      "title": "Public notice on unauthorised advertising of virtual asset and stablecoin products",
+      "issuer": "Bank of Ghana and Securities and Exchange Commission, Ghana",
+      "date": "2026-02-20",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/02/PRESS-RELEASE-PUBLIC-NOTICE-ON-UNAUTHORISED-ADVERTISING-OF-VIRTUAL-ASSET-AND-STABLECOIN-PRODUCTS-200226.pdf",
+      "note": "Paragraphs 2–5 address advertising, registration and removal of billboards. The 48-hour period is specific to the removal notice."
+    },
+    "bog-stablecoin-remarks": {
+      "title": "Governor’s goodwill message at the Africa Virtual Assets Summit",
+      "issuer": "Bank of Ghana",
+      "date": "2026-11-02",
+      "url": "https://www.bog.gov.gh/wp-content/uploads/2026/11/Goodwill-Message-by-Governor-Dr-Johnson-Pandit-Asiama-at-the-Africa-Virtual-Assets-Summit-AVAS-2026-021126-1.pdf",
+      "note": "Printed p. 3 (PDF page 4) describes the Bank’s work on its stablecoin directive."
     }
   },
   "case_authorities": {
-    "value": null,
-    "source": "bog-vacc-remarks",
-    "note": "Not found in published Bank of Ghana or SEC material. The regulators are still developing operational guidelines under the Virtual Asset Service Providers Act, 2025 (Act 1154)."
+    "value": {
+      "freeze": [
+        "RegulatorFreezeDirection",
+        "FicCeoFreezeDirection"
+      ],
+      "unfreeze": [
+        "HighCourtDefreeze"
+      ],
+      "clawback": null,
+      "unfreeze_hold_authorities": {
+        "HighCourtDefreeze": [
+          "FicCeoFreezeDirection"
+        ]
+      },
+      "clawback_requires_hold": null
+    },
+    "source": "gh-act-1154",
+    "ref": "2(1)–(2), 4(2)(b)(i)–(iii), 4(3)–(8), 33(1)(a) and Schedule, stablecoin issuance entry",
+    "checked": "2026-12-01",
+    "note": "Act on a freeze exercised by the competent regulator on a statutory ground. The Bank of Ghana supervises stablecoin issuance. Separately, the Financial Intelligence Centre chief executive may direct a freeze of a customer account held with an accountable institution on the grounds specified in Act 1044. The account must fall within the order. A direction limited to one transaction cannot justify disabling a whole wallet. The High Court may release the original FIC hold on confirmation proceedings. Await a verified release basis for other freezes and a basis for an issuer to destroy tokens. Confiscation and distribution under Act 1154 do not establish an issuer burn.",
+    "citations": {
+      "/freeze/0": {
+        "source": "gh-act-1154",
+        "ref": "2(2), 4(2)(b)(i)–(iii) and Schedule, stablecoin issuance, p. 73",
+        "checked": "2026-12-01"
+      },
+      "/freeze/1": {
+        "source": "gh-act-1044",
+        "ref": "56(1) and First Schedule (l), virtual asset service providers. Act 1154, 33(1)(a), applies Act 1044.",
+        "checked": "2026-12-01"
+      },
+      "/unfreeze": {
+        "source": "gh-act-1044",
+        "ref": "56(2)–(3)(b)",
+        "checked": "2026-12-01"
+      },
+      "/unfreeze_hold_authorities/HighCourtDefreeze": {
+        "source": "gh-act-1044",
+        "ref": "56(1)–(3)(b), confirmation of the chief executive’s freeze",
+        "checked": "2026-12-01"
+      },
+      "/clawback": {
+        "source": "gh-act-1154",
+        "ref": "4(3)–(8), in particular 4(7)–(8) on possession and realisation",
+        "checked": "2026-12-01"
+      },
+      "/clawback_requires_hold": {
+        "source": "gh-act-1154",
+        "ref": "4(3)–(8), no verified issuer burn prerequisite",
+        "checked": "2026-12-01"
+      }
+    }
   },
   "freeze_notice": {
     "value": null,
-    "source": "sec-sandbox",
-    "note": "No freeze-reporting deadline found. For context only: SEC sandbox firms must report material incidents, including fraud events, to the SEC within 24 hours (SEC/GUI/001/03/2026, 13(3)); that is not a freeze-reporting rule."
+    "source": "gh-act-1154",
+    "ref": "4(2)–(8), 22 and 33(1), reviewed for a regulator filing on each freeze",
+    "checked": "2026-12-01",
+    "note": "Await a published recipient and deadline for an operator to report each freeze to a regulator. Act 1044, 56(2) and (4), assigns the FIC chief executive a court application and a direction to notify the affected person. Act 1154, 4(4), imposes a court application after seizure. A sandbox participant reports a material incident to the SEC under guideline 13(3). A case may separately trigger suspicious-transaction reporting or a licence or order-specific duty."
+  },
+  "unfreeze_notice": {
+    "value": null,
+    "source": "gh-act-1154",
+    "ref": "4(2)–(8), 22 and 33(1), reviewed for a regulator filing on each unfreeze",
+    "checked": "2026-12-01",
+    "note": "Await a published recipient and deadline for an operator to report each unfreeze to a regulator. Act 1044, 56(3)(b), permits a High Court release on the FIC application. A sandbox participant reports a material incident to the SEC under guideline 13(3). A case may separately trigger suspicious-transaction reporting or a licence or order-specific duty."
+  },
+  "clawback_notice": {
+    "value": null,
+    "source": "gh-act-1154",
+    "ref": "4(2)–(8), 22 and 33(1), reviewed for a regulator filing on each clawback",
+    "checked": "2026-12-01",
+    "note": "Await a published recipient and deadline for an operator to report each clawback to a regulator. Act 1154, 4(7)–(8), covers confiscation and subsequent handling of assets. A sandbox participant reports a material incident to the SEC under guideline 13(3). A case may separately trigger suspicious-transaction reporting or a licence or order-specific duty."
   },
   "p2p_identity_check": {
     "value": null,
     "source": "bog-vasp-faq",
-    "ref": "Question 13",
-    "note": "Platforms must verify customer identity. No P2P-specific account-match rule found."
+    "ref": "Question 13 on customer identification. See also Act 1154, 33(1), (3)–(4).",
+    "checked": "2026-12-01",
+    "note": "Customer identification and information accompanying transfers apply. Await a published field list and bank-account match required before a P2P token release. No such list was identified in the Act, FAQ, joint advertising notice or SEC sandbox guidelines."
   },
   "min_reserve_bps": {
     "value": null,
-    "source": "bog-vacc-remarks",
-    "note": "No stablecoin reserve requirement found."
+    "source": "bog-stablecoin-remarks",
+    "ref": "Governor’s remarks, printed p. 3, development of a stablecoin directive. See also Act 1154, 32, 38 and Schedule.",
+    "checked": "2026-12-01",
+    "note": "The Act permits financial and solvency requirements and requires issuance approval. The Bank described a stablecoin directive under development. Await a published binding reserve percentage, its denominator, and its application to the issuer. SEC sandbox Annex A, Addendum 4, asks applicants about asset segregation and financial risks. It supplies no national numerical floor."
   }
 }

@@ -1,14 +1,15 @@
 {
+  "schema_version": 2,
   "jurisdiction": "NG",
   "name": "Nigeria",
-  "checked": "2026-11-21",
+  "checked": "2026-12-01",
   "sources": {
     "cbn-nsva": {
       "title": "Regulations for the Operations of Non-Security Virtual Assets in Nigeria",
       "issuer": "Central Bank of Nigeria",
       "url": "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
       "in_force": "2026-11-05",
-      "note": "Commencement is set by the issuing circular, not the regulation text (s. 56.1)."
+      "note": "The issuing circular, paragraph 4.0, brings the Regulations into effect on 5 November 2026. Regulation 56.1 provides for commencement by circular."
     }
   },
   "case_authorities": {
@@ -19,14 +20,65 @@
         "FiuInstruction",
         "SanctionsDesignation"
       ],
+      "unfreeze": [
+        "SanctionsDelisting",
+        "NonDesignationInstruction"
+      ],
       "clawback": [
         "CourtOrder",
         "RegulatoryDirective"
-      ]
+      ],
+      "unfreeze_hold_authorities": {
+        "SanctionsDelisting": [
+          "SanctionsDesignation"
+        ],
+        "NonDesignationInstruction": [
+          "SanctionsDesignation"
+        ]
+      },
+      "clawback_requires_hold": true
     },
     "source": "cbn-nsva",
-    "ref": "37.3(a)-(b), 26.8.2",
-    "note": "FiuInstruction is an NFIU instruction. Burning frozen tokens needs a court order or regulatory directive. SanctionsDesignation covers section 26.8.2, which requires freezing without delay when assets of a sanctions-designated person are found."
+    "ref": "37.3(a)–(b), 26.8.1–26.8.5, 26.18.2–26.18.3, 26.19.2, 37.4",
+    "checked": "2026-12-01",
+    "note": "Obtain the lawful instrument and match its subject and scope. FiuInstruction means an instruction from the Nigerian Financial Intelligence Unit. For a sanctions hold, establish designation and the ownership or control nexus under 26.8.2. Release that specific hold on delisting or on competent-authority instruction confirming a mistaken designation. Other lifts require a verified basis. Burning is limited to a frozen or confiscated address. Rulebook requires a recorded valid hold for both, including a separately confiscated address. A board-approved risk-based deny-list policy under 26.19.2 requires issuer-specific evidence and is outside this profile.",
+    "citations": {
+      "/freeze": {
+        "source": "cbn-nsva",
+        "ref": "37.3(a)",
+        "checked": "2026-12-01"
+      },
+      "/freeze/3": {
+        "source": "cbn-nsva",
+        "ref": "26.8.1–26.8.3, specifically 26.8.2(a)",
+        "checked": "2026-12-01"
+      },
+      "/unfreeze": {
+        "source": "cbn-nsva",
+        "ref": "26.8.5(b)",
+        "checked": "2026-12-01"
+      },
+      "/unfreeze_hold_authorities/SanctionsDelisting": {
+        "source": "cbn-nsva",
+        "ref": "26.8.1–26.8.2 and 26.8.5(b), delisting",
+        "checked": "2026-12-01"
+      },
+      "/unfreeze_hold_authorities/NonDesignationInstruction": {
+        "source": "cbn-nsva",
+        "ref": "26.8.1–26.8.2 and 26.8.5(b), competent-authority instruction",
+        "checked": "2026-12-01"
+      },
+      "/clawback": {
+        "source": "cbn-nsva",
+        "ref": "37.3(b), 26.18.2",
+        "checked": "2026-12-01"
+      },
+      "/clawback_requires_hold": {
+        "source": "cbn-nsva",
+        "ref": "37.3(b), frozen or confiscated address. The implementation supports the frozen-address path.",
+        "checked": "2026-12-01"
+      }
+    }
   },
   "freeze_notice": {
     "value": {
@@ -38,12 +90,6 @@
         "NFIU"
       ],
       "by_authority": {
-        "FiuInstruction": {
-          "to": [
-            "CBN",
-            "NFIU"
-          ]
-        },
         "SanctionsDesignation": {
           "without_delay": true,
           "to": [
@@ -51,13 +97,63 @@
             "NFIU",
             "CBN"
           ],
-          "ref": "26.8.2(c), 26.18.4"
+          "ref": "26.8.2(c) requires reporting to the Nigeria Sanctions Committee and NFIU without delay. Schedule 7 and 26.18.4 give the CBN 24 hours. The combined draft uses the earlier time."
         }
       }
     },
     "source": "cbn-nsva",
-    "ref": "26.18.4; Schedule 7",
-    "note": "Every use of freeze, block or burn functions is reported to the CBN within 24 hours, and to the NFIU where the action relates to suspected money laundering, terrorist or proliferation financing, or sanctions (Schedule 7: \"Bank; NFIU where relevant\"). Sanctions-designation freezes are also reported without delay to the Nigeria Sanctions Committee and the NFIU (26.8.2(c)). Rulebook reads an NFIU instruction as always relevant to the NFIU."
+    "ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+    "checked": "2026-12-01",
+    "note": "File with the CBN within 24 hours. Include the NFIU when the action relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. For a designation freeze, report the assets, actions and attempted transactions to the Nigeria Sanctions Committee and NFIU without delay and without prior notice. The combined draft lists the CBN at the earlier operational deadline. Its statutory limit remains 24 hours. Section 26.18.4 refers to the minting provision 26.18.1. Schedule 7 expressly lists freeze, block and burn.",
+    "citations": {
+      "/by_authority/SanctionsDesignation": {
+        "source": "cbn-nsva",
+        "ref": "26.8.2(a)–(c) and Schedule 7, freeze/block/burn row",
+        "checked": "2026-12-01"
+      },
+      "/by_authority/SanctionsDesignation/without_delay": {
+        "source": "cbn-nsva",
+        "ref": "26.8.2, introductory words and (c)",
+        "checked": "2026-12-01"
+      },
+      "/by_authority/SanctionsDesignation/to/0": {
+        "source": "cbn-nsva",
+        "ref": "26.8.2(c)",
+        "checked": "2026-12-01"
+      },
+      "/by_authority/SanctionsDesignation/to/1": {
+        "source": "cbn-nsva",
+        "ref": "26.8.2(c)",
+        "checked": "2026-12-01"
+      },
+      "/by_authority/SanctionsDesignation/to/2": {
+        "source": "cbn-nsva",
+        "ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+        "checked": "2026-12-01"
+      }
+    }
+  },
+  "unfreeze_notice": {
+    "value": null,
+    "source": "cbn-nsva",
+    "ref": "26.8.2(c), 26.8.5(b), 26.18.4 and Schedule 7, freeze/block/burn row",
+    "checked": "2026-12-01",
+    "note": "A filing recipient and time limit triggered by an unfreeze alone remain unverified. Check the order and applicable case-specific reporting duties. A missing rule calls for human review."
+  },
+  "clawback_notice": {
+    "value": {
+      "within_hours": 24,
+      "to": [
+        "CBN"
+      ],
+      "to_if_relevant": [
+        "NFIU"
+      ]
+    },
+    "source": "cbn-nsva",
+    "ref": "Schedule 7, row “Use of freeze, block or burn functions”, and 26.18.4",
+    "checked": "2026-12-01",
+    "note": "A clawback in this profile burns tokens. Report each burn to the CBN within 24 hours. Include the NFIU when the case relates to suspected money laundering, terrorist financing, proliferation financing or sanctions. Schedule 7 expressly names the burn function despite the cross-reference to minting in 26.18.4."
   },
   "p2p_identity_check": {
     "value": [
@@ -65,13 +161,15 @@
       "bvn"
     ],
     "source": "cbn-nsva",
-    "ref": "10.3.3",
-    "note": "The name and BVN on the bank account the naira payment came from, or went to, must match the verified customer before the token is released."
+    "ref": "10.3.1–10.3.4, specifically 10.3.3",
+    "checked": "2026-12-01",
+    "note": "For a naira P2P payment, match both the bank account name and Bank Verification Number to the verified customer on whose behalf the provider acts. This applies to the sending or receiving bank account, as applicable, before releasing or crediting the token. The testnet buyer-payment flow covers the sending side. These labels identify off-chain checks. Only the signed match decision reaches the ledger."
   },
   "min_reserve_bps": {
     "value": 10200,
     "source": "cbn-nsva",
-    "ref": "24.2, 24.4, 24.52",
-    "note": "Full 1:1 backing plus overcollateralisation of at least 2%."
+    "ref": "24.2–24.4, 24.52 and Schedule 6, row “Reserve buffer”",
+    "checked": "2026-12-01",
+    "note": "Back all outstanding issuance at par, including redeemed units awaiting extinguishment. Add at least 2% of the par value in circulation and hold eligible reserves before minting. The configured 10,200 basis points apply the buffer conservatively to the contract’s issuance upper bound. A signed snapshot for a mint cannot establish continuous backing or reserve composition."
   }
 }

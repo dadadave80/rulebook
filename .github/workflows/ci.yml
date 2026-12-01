@@ -21,6 +21,11 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
       - run: stellar contract build --locked
+      - name: Exercise both audited policies against one compiled case contract
+        if: hashFiles('contracts/case_freeze/examples/check_policies.rs') != ''
+        run: |
+          cargo run --locked -p case-freeze --example check_policies -- \
+            target/wasm32v1-none/release/case_freeze.wasm rules/ng.json rules/gh.json
 
   watcher:
     runs-on: ubuntu-24.04
