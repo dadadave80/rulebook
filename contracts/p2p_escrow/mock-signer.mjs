@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { parseArgs } from "node:util";
+import { policyBytes } from "../../packages/watcher/src/policy.ts";
 
 const require = createRequire(new URL("../../packages/watcher/package.json", import.meta.url));
 const { Address, BASE_FEE, Contract, Keypair, Networks, StrKey, TransactionBuilder, hash,
@@ -12,14 +13,14 @@ function requireMatch(condition, reason) {
   if (!condition) throw new Refusal(reason);
 }
 
-export function checkPolicy(bytes, supportedFields) {
-  const rules = JSON.parse(bytes);
+export function checkPolicy(bytes, filename, supportedFields) {
+  const { rule: rules } = policyBytes(bytes, filename);
   requireMatch(rules.schema_version === 2, "A validated v2 rule file is required.");
   const fields = rules.p2p_identity_check?.value;
   requireMatch(Array.isArray(fields) && fields.length > 0, "Identity rule pending.");
   requireMatch(fields.every((field) => typeof field === "string" && supportedFields.has(field)),
     "Mock provider does not support every configured identity field.");
-  return Buffer.from(hash(bytes));
+  return Buffer.from(rules.policy_hash, "hex");
 }
 
 export function verifyDeployment(deployments, contract, token, policyDigest) {
@@ -50,6 +51,7 @@ export function signMock({ contract, token, tradeId, trade, epoch, activeKey, ex
   requireMatch(network === Networks.TESTNET, "Unexpected network passphrase.");
   requireMatch(policyDigest.equals(Buffer.from(contractDigest)), "Rule file differs from the deployed policy.");
   requireMatch(trade?.status === "Open" && ledgerTime < trade.expiry, "Trade unavailable, settled or expired.");
+  requireMatch(trade.buyer !== contract, "Escrow custody cannot be the matched buyer.");
   requireMatch(activeKey && Buffer.from(activeKey).equals(Buffer.from(signer.rawPublicKey())),
     "Attester key inactive.");
   const message = releaseBytes(hash(Buffer.from(network)), contract, tradeId, trade.buyer, trade.amount,
@@ -68,7 +70,7 @@ async function run() {
     && StrKey.isValidContract(a.token ?? "") && StrKey.isValidEd25519PublicKey(a.reader ?? "")
     && /^[1-9][0-9]*$/.test(a.trade ?? "") && BigInt(a.trade) <= 0xffffffffffffffffn,
   "Supply --manifest, --rules, --contract, --token, --trade, --reader and --supports.");
-  const policyDigest = checkPolicy(readFileSync(a.rules), new Set(a.supports.split(",")));
+  const policyDigest = checkPolicy(readFileSync(a.rules), a.rules, new Set(a.supports.split(",")));
   const deployment = verifyDeployment(JSON.parse(readFileSync(a.manifest, "utf8")), a.contract, a.token, policyDigest);
   const tradeId = BigInt(a.trade);
   const server = new rpc.Server("https://soroban-testnet.stellar.org");

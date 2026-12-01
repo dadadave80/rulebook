@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { test } from "node:test";
 import { checkPolicy, releaseBytes, signMock, verifyDeployment } from "./mock-signer.mjs";
@@ -9,8 +10,16 @@ const address = (byte) => Address.contract(Buffer.alloc(32, byte)).toString();
 const contract = address(0xe5), buyer = address(0xb0), token = address(0xaa);
 const trade = { status: "Open", buyer, amount: 123456789n, expiry: 1700000000n };
 const signer = Keypair.fromRawEd25519Seed(Buffer.alloc(32, 7));
+const [deployment] = JSON.parse(readFileSync(new URL("./evidence/testnet-v2/manifest.json", import.meta.url)));
+const source = readFileSync(new URL("../../" + deployment.rules, import.meta.url));
+const original = JSON.parse(source);
+const policyName = original.jurisdiction.toLowerCase() + ".json";
+
 function policy(value) {
-  return Buffer.from(JSON.stringify({ schema_version: 2, p2p_identity_check: { value } }));
+  const rule = structuredClone(original);
+  rule.p2p_identity_check.value = value;
+  delete rule.p2p_identity_check.citations;
+  return Buffer.from(JSON.stringify(rule));
 }
 
 test("matches the approved binary v2 release vector", () => {
@@ -21,9 +30,12 @@ test("matches the approved binary v2 release vector", () => {
 
 test("requires a published rule and explicit provider capabilities", () => {
   const fields = new Set(["mock_field"]);
-  assert.throws(() => checkPolicy(policy(null), fields), /pending/);
-  assert.throws(() => checkPolicy(policy(["another_mock_field"]), fields), /does not support/);
-  assert.deepEqual(checkPolicy(policy(["mock_field"]), fields), Buffer.from(hash(policy(["mock_field"]))));
+  const fragment = Buffer.from(JSON.stringify({schema_version: 2, p2p_identity_check: {value: ["mock_field"]}}));
+  assert.throws(() => checkPolicy(fragment, policyName, fields), /invalid policy schema/);
+  assert.equal(checkPolicy(source, deployment.rules, new Set(original.p2p_identity_check.value)).toString("hex"), deployment.policy_hash);
+  assert.throws(() => checkPolicy(policy(null), policyName, fields), /pending/);
+  assert.throws(() => checkPolicy(policy(["another_mock_field"]), policyName, fields), /does not support/);
+  assert.deepEqual(checkPolicy(policy(["mock_field"]), policyName, fields), Buffer.from(hash(policy(["mock_field"]))));
 });
 
 test("signs only the matched active testnet view and labels the output", () => {
@@ -37,7 +49,7 @@ test("signs only the matched active testnet view and labels the output", () => {
   assert.equal(signed.mock, true);
   assert.equal(signer.verify(input.expectedMessage, Buffer.from(signed.signature, "hex")), true);
   for (const change of [{ network: "mock different network" }, { contractDigest: Buffer.alloc(32, 4) },
-    { epoch: 2 }, { activeKey: null }, { ledgerTime: trade.expiry }, { trade: { ...trade, amount: 1n } }]) {
+    { epoch: 2 }, { trade: { ...trade, buyer: contract } }, { activeKey: null }, { ledgerTime: trade.expiry }, { trade: { ...trade, amount: 1n } }]) {
     assert.throws(() => signMock({ ...input, ...change }, signer));
   }
 });
