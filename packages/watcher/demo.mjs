@@ -117,7 +117,11 @@ async function prepare(role, ops, smart) {
 async function send(label, role, ops, { smart = false, signers = [], expected = "SUCCESS", substitute } = {}) {
   step = label;
   let tx = await prepare(role, ops, smart);
-  if (substitute) tx = TransactionBuilder.cloneFrom(tx).clearOperations().addOperation(substitute).build();
+  if (substitute) {
+    // cloneFrom preserves the inclusion fee; the simulated Soroban footprint must be copied explicitly.
+    const resources = tx.toEnvelope().value.tx.ext.sorobanData;
+    tx = TransactionBuilder.cloneFrom(tx).setSorobanData(resources).clearOperations().addOperation(substitute).build();
+  }
   tx.sign(keys[role], ...signers.map((name) => keys[name]));
   const hash = Buffer.from(tx.hash()).toString("hex"),
     link = receiptUrl(hash);
@@ -572,13 +576,14 @@ async function exerciseTrades(d) {
     rpc.Api.isSimulationError(simulated) && /Crypto|signature|ed25519/i.test(simulated.error),
     "Expected invalid-signature diagnostic",
   );
-  await send(j + " Refuse untrusted MOCK signature", "relay", [method("release", valid)], {
+  const rejected = await send(j + " Refuse untrusted MOCK signature", "relay", [method("release", valid)], {
     smart: true,
     substitute: wrong,
     expected: "FAILED",
   });
   const stillOpen = await read(method("get_trade", { trade_id: second }));
   assert.equal(stillOpen.status, "Open");
+  assert(BigInt(rejected.createdAt) < stillOpen.expiry, "The invalid signature must be rejected before expiry");
   assert.equal(await balance(escrow), 10000000n);
   step = j + " wait for refund expiry";
   const until = Date.now() + 110000;
@@ -656,7 +661,7 @@ try {
       ". " +
       String(error.message)
         .split("\n")
-        .slice(0, 2)
+        .slice(0, 6)
         .join(" ")
         .replace(/S[A-Z2-7]{55}/g, "[redacted]"),
   );

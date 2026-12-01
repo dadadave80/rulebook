@@ -37,7 +37,7 @@ jobs:
             stellar/quickstart@sha256:228ce30e9e523213c0ed15ec0069283017a183f8745c4676b24c017f311046bf \
             --local --protocol-version 30 --enable core,horizon,rpc
           trap 'docker rm -f rulebook-ci >/dev/null || true' EXIT
-          for attempt in $(seq 1 90); do
+          for _ in $(seq 1 90); do
             if curl -fsS http://127.0.0.1:8000/rpc -H 'Content-Type: application/json' \
               --data '{"jsonrpc":"2.0","id":1,"method":"getNetwork"}' | jq -e '.result.protocolVersion == 30'; then break; fi
             sleep 2
