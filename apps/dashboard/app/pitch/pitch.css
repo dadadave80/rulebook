@@ -1,9 +1,5 @@
-:root:has(.pitch) {
-  scroll-snap-type: y proximity;
-}
 .pitch .slide {
   min-height: 100svh;
-  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -194,13 +190,18 @@
   font-size: 16px;
 }
 @media (max-width: 1000px) {
+  .pitch .slide:not(.cover) {
+    min-height: auto;
+  }
   .pitch .c4,
   .pitch .c5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 670px) {
-  .landing-header nav:not(:has(button)) { display: none; }
+  .pitch .landing-header nav > a {
+    display: inline;
+  }
   .pitch .slide:not(.cover) {
     min-height: auto;
   }
@@ -242,9 +243,6 @@
   }
 }
 @media print {
-  :root:has(.pitch) {
-    scroll-snap-type: none;
-  }
   .pitch .slide {
     min-height: auto;
     break-after: page;
