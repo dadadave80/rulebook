@@ -1,0 +1,72 @@
+[
+  {
+    "jurisdiction": "NG",
+    "network_passphrase": "Test SDF Network ; September 2015",
+    "network_epoch": "83f63344ce135c461c8561c75401e2806e8b5299c98b38825c237d67012301be",
+    "epoch_ledger": 6026586,
+    "ledger": 6026627,
+    "ledger_hash": "88bc0b69c6a6eb8215064eb527bdd9f0b9a7c2e4ad635cf5cf6c7be77226019d",
+    "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+    "rules": "contracts/p2p_escrow/evidence/testnet-v2/rules/17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218.json",
+    "abi_version": 2,
+    "issuer": "GDGFVCWZKDYKIUWTOXIRT6ZVNG3KPEQJKCLZOVYOHF5Y5BUVDQARJ56V",
+    "admin": "GBQDA4LNBBKWCTCF7OBQRFSGAVDZDD7LGFFSG5EMOV45JRCF6VHEE5MG",
+    "asset": "RBKV2:GDGFVCWZKDYKIUWTOXIRT6ZVNG3KPEQJKCLZOVYOHF5Y5BUVDQARJ56V",
+    "asset_profile": "fixed_stock",
+    "token": "CBTZZEBUHY5AP6ALUHDELMESOSJVJNJVWE4ZR2EXYSNUCHZX26JKMIZJ",
+    "contracts": {
+      "case_freeze": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO",
+      "p2p_escrow": "CCBFX62X4ON6BZSQJX22RPNJKEKHSSBATM7FRUNASLFOFQX5CLFN34QO",
+      "reserve_guard": null
+    },
+    "wasm_hashes": {
+      "case_freeze": "368eff7adbde3af9fb9ff679883043208494ddd649ea98ec7589bbce75c12470",
+      "p2p_escrow": "c701d48f7259c1aa9f0de187566d469f264a34a95893953d79090b54c6b8e4bf"
+    },
+    "deployment_txs": {
+      "case_freeze": "b69f00322e4c56891ede17f8c30866128af6ab71c01647e2fb11b48236abb91c",
+      "p2p_escrow": "7c32b70321fa7f8cf2df72707e42e5c81a61b38f48b659d9065829936eba43fc"
+    },
+    "constructors": {
+      "case_freeze": {
+        "admin": "GBQDA4LNBBKWCTCF7OBQRFSGAVDZDD7LGFFSG5EMOV45JRCF6VHEE5MG",
+        "token": "CBTZZEBUHY5AP6ALUHDELMESOSJVJNJVWE4ZR2EXYSNUCHZX26JKMIZJ",
+        "escrow": "CCBFX62X4ON6BZSQJX22RPNJKEKHSSBATM7FRUNASLFOFQX5CLFN34QO",
+        "guard": null,
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "policy": {
+          "freeze": [
+            "CourtOrder",
+            "RegulatoryDirective",
+            "FiuInstruction",
+            "SanctionsDesignation"
+          ],
+          "unfreeze": [
+            "SanctionsDelisting",
+            "NonDesignationInstruction"
+          ],
+          "clawback": [
+            "CourtOrder",
+            "RegulatoryDirective"
+          ],
+          "unfreeze_hold_authorities": {
+            "SanctionsDelisting": [
+              "SanctionsDesignation"
+            ],
+            "NonDesignationInstruction": [
+              "SanctionsDesignation"
+            ]
+          },
+          "clawback_requires_hold": true
+        }
+      },
+      "p2p_escrow": {
+        "admin": "GBQDA4LNBBKWCTCF7OBQRFSGAVDZDD7LGFFSG5EMOV45JRCF6VHEE5MG",
+        "token": "CBTZZEBUHY5AP6ALUHDELMESOSJVJNJVWE4ZR2EXYSNUCHZX26JKMIZJ",
+        "policy_hash": "17f9d9772cb74f11547f6a6cf2e291f67002494aa2a09cf83d80ed9447365218",
+        "identity_enabled": true,
+        "attester_key": "29a250dac4b9717c8733c547013678fe8f5f343c517b277966b88e6ab8eca3fb"
+      }
+    }
+  }
+]
