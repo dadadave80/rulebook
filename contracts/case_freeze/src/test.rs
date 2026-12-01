@@ -590,3 +590,20 @@ fn unfreeze_event_identifies_both_cases_and_remaining_holds() {
         vec![env, (s.cf.address.clone(), topics, data.into_val(env))]
     );
 }
+
+#[test]
+fn audit_reads_renew_the_closed_case_and_its_instance_together() {
+    use soroban_sdk::testutils::storage::{Instance, Persistent};
+    let s = fixture(mock_policy, false);
+    open(&s, 41, "MockHold");
+    s.cf.close_case(&s.officer, &41);
+    let ledger = s.env.ledger();
+    ledger.set_sequence_number(ledger.sequence() + BUMP_TO - BUMP_THRESHOLD + 1);
+    assert!(!s.cf.get_case(&41).unwrap().open);
+    s.env.as_contract(&s.cf.address, || {
+        let storage = s.env.storage();
+        assert_eq!(storage.persistent().get_ttl(&Key::Case(41)), BUMP_TO);
+        assert_eq!(storage.persistent().get_ttl(&Key::Closed(41)), BUMP_TO);
+        assert_eq!(storage.instance().get_ttl(), BUMP_TO);
+    });
+}

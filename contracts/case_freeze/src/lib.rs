@@ -488,6 +488,7 @@ impl CaseFreeze {
         Ok(())
     }
     pub fn is_officer(env: Env, officer: Address) -> bool {
+        bump_instance(&env);
         read::<()>(&env, &Key::Officer(officer)).is_some()
     }
     pub fn authorize(env: Env, officer: Address, account: Address) -> Result<(), Error> {
@@ -625,14 +626,17 @@ impl CaseFreeze {
         Ok(())
     }
     pub fn get_case(env: Env, case_id: u64) -> Option<Case> {
+        bump_instance(&env);
         let mut case: Case = read(&env, &Key::Case(case_id))?;
         case.open = read::<()>(&env, &Key::Closed(case_id)).is_none();
         Some(case)
     }
     pub fn has_hold(env: Env, case_id: u64, account: Address) -> bool {
+        bump_instance(&env);
         holds(&env, case_id).contains(account)
     }
     pub fn hold_count(env: Env, account: Address) -> u32 {
+        bump_instance(&env);
         count(&env, &account)
     }
     pub fn mint_from_guard(env: Env, to: Address, amount: i128) -> Result<(), Error> {
