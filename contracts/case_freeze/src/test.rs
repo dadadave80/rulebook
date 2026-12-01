@@ -1,339 +1,592 @@
 use super::*;
 use soroban_sdk::{
-    testutils::{Address as _, Events, IssuerFlags, MockAuth, MockAuthInvoke},
-    vec, IntoVal, Map, Symbol, Val,
+    testutils::{Address as _, Events as _, IssuerFlags, Ledger as _, MockAuth, MockAuthInvoke},
+    vec, Map,
 };
 
-struct Setup {
+struct Fixture {
     env: Env,
     cf: CaseFreezeClient<'static>,
-    token: TokenClient<'static>,
+    asset: StellarAssetClient<'static>,
+    balances: TokenClient<'static>,
+    admin: Address,
     officer: Address,
     holder: Address,
     other: Address,
+    escrow: Address,
+    guard: Address,
 }
 
-fn setup() -> Setup {
+fn sym(env: &Env, s: &str) -> Symbol {
+    Symbol::new(env, s)
+}
+fn hash(env: &Env, n: u8) -> BytesN<32> {
+    BytesN::from_array(env, &[n; 32])
+}
+fn account(env: &Env, n: u8) -> Address {
+    Address::from_payload(env, AddressPayload::AccountIdPublicKeyEd25519(hash(env, n)))
+}
+
+fn mock_policy(env: &Env) -> Policy {
+    let a = sym(env, "MockHold");
+    let b = sym(env, "MockRelease");
+    let c = sym(env, "OtherHold");
+    let list = vec![env, a.clone(), c.clone()];
+    let mut release = Map::new(env);
+    release.set(b.clone(), vec![env, a]);
+    Policy {
+        freeze: Some(list),
+        unfreeze: Some(vec![env, b.clone()]),
+        clawback: Some(vec![env, b]),
+        unfreeze_hold_authorities: Some(release),
+        clawback_requires_hold: Some(true),
+    }
+}
+
+fn fixture(configure: impl FnOnce(&Env) -> Policy, guarded: bool) -> Fixture {
     let env = Env::default();
     env.mock_all_auths();
-
-    let issuer = Address::generate(&env);
-    let sac = env.register_stellar_asset_contract_v2(issuer);
-    sac.issuer().set_flag(IssuerFlags::RevocableFlag);
-    sac.issuer().set_flag(IssuerFlags::ClawbackEnabledFlag);
-
-    let holder = Address::generate(&env);
-    let other = Address::generate(&env);
-    let asset = StellarAssetClient::new(&env, &sac.address());
-    asset.mint(&holder, &1000);
-
-    let admin = Address::generate(&env);
-    let freeze_all = vec![
-        &env,
-        Authority::CourtOrder,
-        Authority::RegulatoryDirective,
-        Authority::FiuInstruction,
-        Authority::SanctionsDesignation,
-    ];
-    let clawback_court_reg = vec![&env, Authority::CourtOrder, Authority::RegulatoryDirective];
-    let cf_id = env.register(CaseFreeze, (admin, sac.address(), freeze_all, clawback_court_reg));
-    asset.set_admin(&cf_id);
-
-    let cf = CaseFreezeClient::new(&env, &cf_id);
+    let issuer = env.register_stellar_asset_contract_v2(Address::generate(&env));
+    for flag in [
+        IssuerFlags::RequiredFlag,
+        IssuerFlags::RevocableFlag,
+        IssuerFlags::ClawbackEnabledFlag,
+    ] {
+        issuer.issuer().set_flag(flag);
+    }
+    let token = issuer.address();
+    let admin = account(&env, 1);
+    let escrow = Address::generate(&env);
+    let guard = Address::generate(&env);
+    let policy = configure(&env);
+    let id = env.register(
+        CaseFreeze,
+        (
+            &admin,
+            &token,
+            Some(&escrow),
+            guarded.then_some(&guard),
+            hash(&env, 8),
+            policy,
+        ),
+    );
+    let cf = CaseFreezeClient::new(&env, &id);
+    let asset = StellarAssetClient::new(&env, &token);
+    asset.set_admin(&id);
     let officer = Address::generate(&env);
     cf.set_officer(&officer, &true);
-
-    let token = TokenClient::new(&env, &sac.address());
-    Setup { env, cf, token, officer, holder, other }
+    let holder = Address::generate(&env);
+    let other = Address::generate(&env);
+    for a in [&holder, &other] {
+        cf.authorize(&officer, a);
+    }
+    asset.mint(&holder, &1000);
+    Fixture {
+        balances: TokenClient::new(&env, &token),
+        asset,
+        admin,
+        cf,
+        officer,
+        holder,
+        other,
+        escrow,
+        guard,
+        env,
+    }
 }
 
-fn reference(env: &Env) -> BytesN<32> {
-    BytesN::from_array(env, &[7; 32])
-}
-
-fn open(s: &Setup, case_id: u64, authority: Authority) {
-    s.cf.open_case(&s.officer, &case_id, &authority, &reference(&s.env));
+fn open(s: &Fixture, id: u64, authority: &str) {
+    s.cf.open_case(
+        &s.officer,
+        &id,
+        &sym(&s.env, authority),
+        &hash(&s.env, 7),
+        &vec![&s.env, s.holder.clone()],
+    );
 }
 
 #[test]
-fn freeze_blocks_transfer() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    s.cf.freeze(&s.officer, &1, &s.holder);
-    assert!(!StellarAssetClient::new(&s.env, &s.token.address).authorized(&s.holder));
-    assert!(s.token.try_transfer(&s.holder, &s.other, &1).is_err());
-}
-
-#[test]
-fn clawback_on_frozen_balance() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    s.cf.freeze(&s.officer, &1, &s.holder);
-    s.cf.clawback(&s.officer, &1, &s.holder, &400);
-    assert_eq!(s.token.balance(&s.holder), 600);
-}
-
-#[test]
-fn clawback_wrong_authority_rejected() {
-    let s = setup();
-    open(&s, 1, Authority::FiuInstruction);
-    s.cf.freeze(&s.officer, &1, &s.holder);
+fn authorities_are_action_specific_and_unpublished_values_stay_pending() {
+    let s = fixture(
+        |env| {
+            let mut p = mock_policy(env);
+            p.unfreeze = None;
+            p
+        },
+        false,
+    );
+    open(&s, 1, "MockHold");
     assert_eq!(
-        s.cf.try_clawback(&s.officer, &1, &s.holder, &100),
+        s.cf.try_unfreeze(&s.officer, &1, &1, &s.holder),
+        Err(Ok(Error::RulePending))
+    );
+    assert_eq!(
+        s.cf.try_clawback(&s.officer, &1, &s.holder, &1),
         Err(Ok(Error::AuthorityNotPermitted))
     );
-    assert_eq!(s.token.balance(&s.holder), 1000);
+    assert_eq!(
+        s.cf.try_open_case(
+            &s.officer,
+            &2,
+            &sym(&s.env, "Unlisted"),
+            &hash(&s.env, 7),
+            &vec![&s.env, s.holder.clone()]
+        ),
+        Err(Ok(Error::RulePending))
+    );
+
+    let empty = fixture(
+        |env| Policy {
+            freeze: Some(Vec::new(env)),
+            unfreeze: Some(Vec::new(env)),
+            clawback: Some(Vec::new(env)),
+            unfreeze_hold_authorities: None,
+            clawback_requires_hold: None,
+        },
+        false,
+    );
+    assert_eq!(
+        empty.cf.try_open_case(
+            &empty.officer,
+            &1,
+            &sym(&empty.env, "MockHold"),
+            &hash(&empty.env, 7),
+            &vec![&empty.env, empty.holder.clone()]
+        ),
+        Err(Ok(Error::AuthorityNotPermitted))
+    );
 }
 
 #[test]
-fn non_officer_rejected() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    let stranger = Address::generate(&s.env);
-    let r = reference(&s.env);
-    let e = Err(Ok(Error::NotOfficer));
-    assert_eq!(s.cf.try_open_case(&stranger, &2, &Authority::CourtOrder, &r), e);
-    assert_eq!(s.cf.try_freeze(&stranger, &1, &s.holder), e);
-    assert_eq!(s.cf.try_unfreeze(&stranger, &1, &s.holder), e);
-    assert_eq!(s.cf.try_clawback(&stranger, &1, &s.holder, &1), e);
-    assert_eq!(s.cf.try_close_case(&stranger, &1), e);
+fn no_action_without_an_open_case_covering_the_subject() {
+    let s = fixture(mock_policy, false);
+    let unknown = 99;
+    assert_eq!(
+        s.cf.try_freeze(&s.officer, &unknown, &s.holder),
+        Err(Ok(Error::CaseNotFound))
+    );
+    assert_eq!(
+        s.cf.try_unfreeze(&s.officer, &unknown, &unknown, &s.holder),
+        Err(Ok(Error::CaseNotFound))
+    );
+    assert_eq!(
+        s.cf.try_clawback(&s.officer, &unknown, &s.holder, &1),
+        Err(Ok(Error::CaseNotFound))
+    );
+    open(&s, 1, "MockHold");
+    for res in [
+        s.cf.try_freeze(&s.officer, &1, &s.other),
+        s.cf.try_unfreeze(&s.officer, &1, &1, &s.other),
+        s.cf.try_clawback(&s.officer, &1, &s.other, &1),
+    ] {
+        assert_eq!(res, Err(Ok(Error::SubjectNotInCase)));
+    }
+    let before = s.cf.get_case(&1).unwrap();
+    s.cf.close_case(&s.officer, &1);
+    let after = s.cf.get_case(&1).unwrap();
+    assert_eq!(
+        after,
+        Case {
+            open: false,
+            ..before.clone()
+        }
+    );
+    for res in [
+        s.cf.try_close_case(&s.officer, &1),
+        s.cf.try_freeze(&s.officer, &1, &s.holder),
+        s.cf.try_unfreeze(&s.officer, &1, &1, &s.holder),
+        s.cf.try_clawback(&s.officer, &1, &s.holder, &1),
+    ] {
+        assert_eq!(res, Err(Ok(Error::CaseNotOpen)));
+    }
+    assert_eq!(
+        s.cf.try_open_case(
+            &s.officer,
+            &1,
+            &before.authority,
+            &hash(&s.env, 9),
+            &before.subjects
+        ),
+        Err(Ok(Error::CaseExists))
+    );
+    assert_eq!(s.cf.get_case(&1).unwrap(), after);
 }
 
 #[test]
-fn strict_auth_officer_only() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    let env = &s.env;
-    env.mock_auths(&[MockAuth {
-        address: &s.officer,
+fn order_relationship_and_active_hold_are_independent_of_officer_role() {
+    let s = fixture(mock_policy, false);
+    open(&s, 1, "MockHold");
+    open(&s, 2, "OtherHold");
+    open(&s, 3, "MockRelease");
+    assert_eq!(
+        s.cf.try_clawback(&s.officer, &3, &s.holder, &12),
+        Err(Ok(Error::ActiveHoldRequired))
+    );
+    s.cf.freeze(&s.officer, &2, &s.holder);
+    assert_eq!(
+        s.cf.try_unfreeze(&s.officer, &3, &2, &s.holder),
+        Err(Ok(Error::HoldAuthorityNotPermitted))
+    );
+    s.cf.freeze(&s.officer, &1, &s.holder);
+    s.cf.unfreeze(&s.officer, &3, &1, &s.holder);
+    assert_eq!(s.cf.hold_count(&s.holder), 1);
+    assert!(s.cf.has_hold(&2, &s.holder));
+    assert!(!s.asset.authorized(&s.holder));
+    assert_eq!(
+        s.cf.try_clawback(&s.officer, &3, &s.holder, &0),
+        Err(Ok(Error::InvalidAmount))
+    );
+    assert!(s.cf.try_clawback(&s.officer, &3, &s.holder, &1001).is_err());
+    s.cf.clawback(&s.officer, &3, &s.holder, &12);
+    assert_eq!(s.balances.balance(&s.holder), 988);
+}
+
+#[test]
+fn qualifiers_distinguish_unknown_from_verified_permission() {
+    for (empty_map, missing_rule) in [(false, false), (true, false), (false, true)] {
+        let s = fixture(
+            |env| {
+                let mut p = mock_policy(env);
+                if missing_rule {
+                    p.unfreeze_hold_authorities = None;
+                } else if empty_map {
+                    p.unfreeze_hold_authorities = Some(Map::new(env));
+                }
+                p.clawback_requires_hold = if missing_rule { None } else { Some(false) };
+                p
+            },
+            false,
+        );
+        open(&s, 1, "MockHold");
+        open(&s, 2, "MockRelease");
+        if missing_rule {
+            assert_eq!(
+                s.cf.try_clawback(&s.officer, &2, &s.holder, &1),
+                Err(Ok(Error::RulePending))
+            );
+        } else {
+            s.cf.clawback(&s.officer, &2, &s.holder, &1);
+        }
+        s.cf.freeze(&s.officer, &1, &s.holder);
+        if empty_map || missing_rule {
+            assert_eq!(
+                s.cf.try_unfreeze(&s.officer, &2, &1, &s.holder),
+                Err(Ok(Error::RulePending))
+            );
+            assert_eq!(s.cf.hold_count(&s.holder), 1);
+        } else {
+            s.cf.unfreeze(&s.officer, &2, &1, &s.holder);
+        }
+    }
+}
+
+// Exhaust every add/remove operation in every reachable two-order hold state.
+#[test]
+fn hold_state_machine_preserves_counts_authorization_and_case_attribution() {
+    for state in 0..4_u32 {
+        for id in 1..=2u64 {
+            for add in [false, true] {
+                let s = fixture(mock_policy, false);
+                open(&s, 1, "MockHold");
+                open(&s, 2, "MockHold");
+                open(&s, 3, "MockRelease");
+                for i in 1..=2 {
+                    if state & (1 << (i - 1)) != 0 {
+                        s.cf.freeze(&s.officer, &i, &s.holder);
+                    }
+                }
+                let bit = 1 << (id - 1);
+                let already_held = state & bit != 0;
+                let result = if add {
+                    s.cf.try_freeze(&s.officer, &id, &s.holder)
+                } else {
+                    s.cf.try_unfreeze(&s.officer, &3, &id, &s.holder)
+                };
+                let expected = if add { state | bit } else { state & !bit };
+                if add == already_held {
+                    assert_eq!(
+                        result,
+                        Err(Ok(if add {
+                            Error::HoldExists
+                        } else {
+                            Error::HoldNotFound
+                        }))
+                    );
+                } else {
+                    assert_eq!(result, Ok(Ok(())));
+                }
+                assert_eq!(s.cf.hold_count(&s.holder), expected.count_ones());
+                assert_eq!(s.asset.authorized(&s.holder), expected == 0);
+                assert_eq!(
+                    s.balances.try_transfer(&s.holder, &s.other, &1).is_ok(),
+                    expected == 0
+                );
+                for i in 1..=2 {
+                    let active = expected & (1 << (i - 1)) != 0;
+                    assert_eq!(s.cf.has_hold(&i, &s.holder), active);
+                    if active {
+                        assert_eq!(
+                            s.cf.try_close_case(&s.officer, &i),
+                            Err(Ok(Error::OutstandingHolds))
+                        );
+                        assert_eq!(
+                            s.cf.try_authorize(&s.officer, &s.holder),
+                            Err(Ok(Error::AccountFrozen))
+                        );
+                    } else {
+                        s.cf.close_case(&s.officer, &i);
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn pending_onboarding_and_missing_classic_trustline() {
+    let s = fixture(mock_policy, false);
+    let missing = account(&s.env, 4);
+    let unapproved = Address::generate(&s.env);
+    let subjects = vec![&s.env, missing.clone(), unapproved.clone()];
+    s.cf.open_case_and_freeze(
+        &s.officer,
+        &1,
+        &sym(&s.env, "MockHold"),
+        &hash(&s.env, 7),
+        &subjects,
+    );
+    s.cf.open_case(
+        &s.officer,
+        &2,
+        &sym(&s.env, "MockRelease"),
+        &hash(&s.env, 9),
+        &subjects,
+    );
+    for a in subjects.iter() {
+        assert!(s.cf.has_hold(&1, &a));
+        assert_eq!(
+            s.cf.try_authorize(&s.officer, &a),
+            Err(Ok(Error::AccountFrozen))
+        );
+        s.cf.unfreeze(&s.officer, &2, &1, &a);
+        assert!(!s.cf.has_hold(&1, &a));
+    }
+    assert!(!s.asset.authorized(&unapproved));
+}
+
+#[test]
+fn batch_validates_every_subject_and_keeps_the_escrow_protected() {
+    let s = fixture(mock_policy, false);
+    let r = hash(&s.env, 7);
+    let a = sym(&s.env, "MockHold");
+    for (list, error) in [
+        (Vec::new(&s.env), Error::InvalidAccountCount),
+        (
+            vec![&s.env, s.holder.clone(), s.holder.clone()],
+            Error::InvalidAccountCount,
+        ),
+        (
+            vec![&s.env, s.holder.clone(), s.escrow.clone()],
+            Error::ProtectedAccount,
+        ),
+    ] {
+        assert_eq!(
+            s.cf.try_open_case_and_freeze(&s.officer, &1, &a, &r, &list),
+            Err(Ok(error))
+        );
+        assert!(s.cf.get_case(&1).is_none());
+        assert!(!s.cf.has_hold(&1, &s.holder));
+    }
+    open(&s, 2, "MockRelease");
+    assert_eq!(
+        s.cf.try_clawback(&s.officer, &2, &s.escrow, &1),
+        Err(Ok(Error::ProtectedAccount))
+    );
+    assert_eq!(
+        s.cf.try_freeze(&s.officer, &2, &s.escrow),
+        Err(Ok(Error::ProtectedAccount))
+    );
+    assert_eq!(
+        s.cf.try_open_case_and_freeze(
+            &s.officer,
+            &1,
+            &sym(&s.env, "MockRelease"),
+            &r,
+            &vec![&s.env, s.holder.clone()]
+        ),
+        Err(Ok(Error::AuthorityNotPermitted))
+    );
+    assert!(s.cf.get_case(&1).is_none());
+}
+
+#[test]
+fn max_batch_and_overflowing_subject_count() {
+    let s = fixture(mock_policy, false);
+    let mut subjects = Vec::new(&s.env);
+    for n in 2..22 {
+        subjects.push_back(account(&s.env, n));
+    }
+    let mut over = subjects.clone();
+    over.push_back(s.other.clone());
+    assert_eq!(
+        s.cf.try_open_case_and_freeze(
+            &s.officer,
+            &1,
+            &sym(&s.env, "MockHold"),
+            &hash(&s.env, 7),
+            &over
+        ),
+        Err(Ok(Error::InvalidAccountCount))
+    );
+    // Testutils records all nested auth calls in its native harness in addition to contract cost.
+    s.env.cost_estimate().budget().reset_unlimited();
+    s.cf.open_case_and_freeze(
+        &s.officer,
+        &1,
+        &sym(&s.env, "MockHold"),
+        &hash(&s.env, 7),
+        &subjects,
+    );
+    for a in subjects {
+        assert!(s.cf.has_hold(&1, &a));
+    }
+}
+
+#[test]
+fn authenticated_roles_and_guard() {
+    let s = fixture(mock_policy, true);
+    open(&s, 1, "MockHold");
+    assert_eq!(
+        s.cf.try_set_officer(&s.admin, &true),
+        Err(Ok(Error::AdminCannotBeOfficer))
+    );
+    s.env.mock_auths(&[]);
+    assert!(s.cf.try_set_officer(&s.other, &true).is_err());
+    assert!(s.cf.try_freeze(&s.officer, &1, &s.holder).is_err());
+    assert!(s.cf.try_mint_from_guard(&s.holder, &100).is_err());
+    s.env.mock_auths(&[MockAuth {
+        address: &s.guard,
         invoke: &MockAuthInvoke {
             contract: &s.cf.address,
-            fn_name: "freeze",
-            args: (s.officer.clone(), 1u64, s.holder.clone()).into_val(env),
+            fn_name: "mint_from_guard",
+            args: (s.holder.clone(), 100i128).into_val(&s.env),
             sub_invokes: &[],
         },
     }]);
+    s.cf.mint_from_guard(&s.holder, &100);
+    assert_eq!(s.balances.balance(&s.holder), 1100);
+    s.env.mock_all_auths();
     s.cf.freeze(&s.officer, &1, &s.holder);
-
-    // Without the officer's signature the call fails.
-    env.mock_auths(&[]);
-    assert!(s.cf.try_unfreeze(&s.officer, &1, &s.holder).is_err());
-}
-
-#[test]
-fn events_shape() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    s.cf.freeze(&s.officer, &1, &s.holder);
-    // events().all() only holds the last invocation, so check before any other call.
-    let events = s.env.events().all().filter_by_contract(&s.cf.address);
-    let env = &s.env;
-    let topics: soroban_sdk::Vec<Val> =
-        (Symbol::new(env, "frozen"), 1u64, s.holder.clone()).into_val(env);
-    let mut data: Map<Symbol, Val> = Map::new(env);
-    data.set(Symbol::new(env, "authority"), Authority::CourtOrder.into_val(env));
-    data.set(Symbol::new(env, "balance"), 1000i128.into_val(env));
-    data.set(Symbol::new(env, "officer"), s.officer.into_val(env));
-    data.set(Symbol::new(env, "reference_hash"), reference(env).into_val(env));
-    assert_eq!(events, vec![env, (s.cf.address.clone(), topics, data.into_val(env))]);
-}
-
-#[test]
-fn unfreeze_restores_transfer() {
-    let s = setup();
-    open(&s, 1, Authority::FiuInstruction);
-    s.cf.freeze(&s.officer, &1, &s.holder);
-    s.cf.unfreeze(&s.officer, &1, &s.holder);
-    s.token.transfer(&s.holder, &s.other, &10);
-    assert_eq!(s.token.balance(&s.other), 10);
-}
-
-#[test]
-fn case_id_not_reusable_and_closed_case_blocks_actions() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    s.cf.close_case(&s.officer, &1);
-    let r = reference(&s.env);
-    assert_eq!(s.cf.try_open_case(&s.officer, &1, &Authority::CourtOrder, &r), Err(Ok(Error::CaseExists)));
-    assert_eq!(s.cf.try_freeze(&s.officer, &1, &s.holder), Err(Ok(Error::CaseNotOpen)));
-    assert_eq!(s.cf.try_freeze(&s.officer, &9, &s.holder), Err(Ok(Error::CaseNotFound)));
-}
-
-#[test]
-fn clawback_nonpositive_rejected() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
-    assert_eq!(s.cf.try_clawback(&s.officer, &1, &s.holder, &0), Err(Ok(Error::InvalidAmount)));
-}
-
-#[test]
-fn revoked_officer_rejected() {
-    let s = setup();
-    s.cf.set_officer(&s.officer, &false);
-    let r = reference(&s.env);
-    assert_eq!(s.cf.try_open_case(&s.officer, &1, &Authority::CourtOrder, &r), Err(Ok(Error::NotOfficer)));
-}
-
-fn accounts(s: &Setup, n: u32) -> soroban_sdk::Vec<Address> {
-    let asset = StellarAssetClient::new(&s.env, &s.token.address);
-    let mut v = soroban_sdk::Vec::new(&s.env);
-    for _ in 0..n {
-        let a = Address::generate(&s.env);
-        asset.mint(&a, &5);
-        v.push_back(a);
-    }
-    v
-}
-
-#[test]
-fn open_case_and_freeze_freezes_every_account_in_one_call() {
-    let s = setup();
-    let list = accounts(&s, MAX_FREEZE_BATCH);
-    // The test harness's after-call auth recording exceeds its default budget at this size;
-    // the network limit was checked on testnet instead (20 accounts: about 6.5M instructions).
-    s.env.cost_estimate().budget().reset_unlimited();
-    s.cf.open_case_and_freeze(&s.officer, &1, &Authority::SanctionsDesignation, &reference(&s.env), &list);
-    // One case_opened plus one frozen event per account, all from this one invocation.
-    assert_eq!(s.env.events().all().filter_by_contract(&s.cf.address).events().len() as u32, 1 + MAX_FREEZE_BATCH);
-    let asset = StellarAssetClient::new(&s.env, &s.token.address);
-    for a in list.iter() {
-        assert!(!asset.authorized(&a));
-        assert!(s.token.try_transfer(&a, &s.other, &1).is_err());
-    }
-    assert!(s.cf.get_case(&1).unwrap().open);
-}
-
-#[test]
-fn open_case_and_freeze_rejects_bad_account_counts() {
-    let s = setup();
-    let r = reference(&s.env);
-    for n in [0, MAX_FREEZE_BATCH + 1] {
-        let res = s.cf.try_open_case_and_freeze(&s.officer, &1, &Authority::CourtOrder, &r, &accounts(&s, n));
-        assert_eq!(res, Err(Ok(Error::InvalidAccountCount)));
-    }
-    assert_eq!(s.cf.get_case(&1), None);
-}
-
-#[test]
-fn open_case_and_freeze_fails_as_a_whole() {
-    let s = setup();
-    let r = reference(&s.env);
-    let list = soroban_sdk::vec![&s.env, s.holder.clone()];
-    open(&s, 1, Authority::CourtOrder);
     assert_eq!(
-        s.cf.try_open_case_and_freeze(&s.officer, &1, &Authority::CourtOrder, &r, &list),
-        Err(Ok(Error::CaseExists))
+        s.cf.try_mint_from_guard(&s.holder, &1),
+        Err(Ok(Error::AccountFrozen))
     );
-    let stranger = Address::generate(&s.env);
+    assert!(s
+        .cf
+        .try_mint_from_guard(&Address::generate(&s.env), &1)
+        .is_err());
+    s.cf.set_officer(&s.officer, &false);
     assert_eq!(
-        s.cf.try_open_case_and_freeze(&stranger, &2, &Authority::CourtOrder, &r, &list),
+        s.cf.try_freeze(&s.officer, &1, &s.holder),
         Err(Ok(Error::NotOfficer))
     );
-    assert!(StellarAssetClient::new(&s.env, &s.token.address).authorized(&s.holder));
-}
-
-#[test]
-fn open_case_and_freeze_needs_a_freeze_authority() {
-    // Clawback-only authority: the case can't be opened through the freeze path.
-    let env = Env::default();
-    env.mock_all_auths();
-    let sac = env.register_stellar_asset_contract_v2(Address::generate(&env));
-    let admin = Address::generate(&env);
-    let cf_id = env.register(
-        CaseFreeze,
-        (admin, sac.address(), vec![&env, Authority::FiuInstruction], vec![&env, Authority::CourtOrder]),
-    );
-    let cf = CaseFreezeClient::new(&env, &cf_id);
-    let officer = Address::generate(&env);
-    cf.set_officer(&officer, &true);
-    let list = vec![&env, Address::generate(&env)];
+    let fixed = fixture(mock_policy, false);
     assert_eq!(
-        cf.try_open_case_and_freeze(&officer, &1, &Authority::CourtOrder, &BytesN::from_array(&env, &[7; 32]), &list),
-        Err(Ok(Error::AuthorityNotPermitted))
+        fixed.cf.try_mint_from_guard(&fixed.holder, &1),
+        Err(Ok(Error::GuardDisabled))
     );
-    assert_eq!(cf.get_case(&1), None);
 }
 
 #[test]
-fn authorize_refuses_a_frozen_account_until_unfreeze() {
-    let s = setup();
-    open(&s, 1, Authority::CourtOrder);
+fn upgrades_bind_the_uploaded_hash_and_preserve_live_state() {
+    let s = fixture(mock_policy, false);
+    let uploaded = s.env.upload(CaseFreeze);
+    let missing = hash(&s.env, 6);
+    assert!(s.cf.try_schedule_upgrade(&missing).is_err());
+    assert!(s.cf.pending_upgrade().is_none());
+    open(&s, 1, "MockHold");
+    open(&s, 2, "MockHold");
+    open(&s, 3, "MockRelease");
+    open(&s, 4, "MockRelease");
     s.cf.freeze(&s.officer, &1, &s.holder);
-    assert_eq!(s.cf.frozen_by(&s.holder), Some(1));
-    assert_eq!(s.cf.try_authorize(&s.officer, &s.holder), Err(Ok(Error::AccountFrozen)));
-    s.cf.unfreeze(&s.officer, &1, &s.holder);
-    assert_eq!(s.cf.frozen_by(&s.holder), None);
-    s.cf.authorize(&s.officer, &s.holder);
-    let stranger = Address::generate(&s.env);
-    assert_eq!(s.cf.try_authorize(&stranger, &s.other), Err(Ok(Error::NotOfficer)));
+    s.cf.freeze(&s.officer, &2, &s.holder);
+    s.cf.close_case(&s.officer, &4);
+    s.cf.set_officer(&s.other, &true);
+    s.cf.set_officer(&s.other, &false);
+    s.env.mock_auths(&[]);
+    assert!(s.cf.try_schedule_upgrade(&uploaded).is_err());
+    s.env.mock_all_auths();
+    s.cf.schedule_upgrade(&uploaded);
+    let first = s.cf.pending_upgrade().unwrap();
+    assert_eq!(first.execute_after, s.env.ledger().timestamp() + 172800);
+    assert_eq!(
+        s.cf.try_schedule_upgrade(&uploaded),
+        Err(Ok(Error::UpgradePending))
+    );
+    assert_eq!(
+        s.cf.try_cancel_upgrade(&missing),
+        Err(Ok(Error::UpgradeNotFound))
+    );
+    assert_eq!(
+        s.cf.try_execute_upgrade(&missing),
+        Err(Ok(Error::UpgradeNotFound))
+    );
+    s.env.mock_auths(&[]);
+    assert!(s.cf.try_cancel_upgrade(&uploaded).is_err());
+    s.env.mock_all_auths();
+    s.cf.cancel_upgrade(&uploaded);
+    assert_eq!(
+        s.cf.try_execute_upgrade(&uploaded),
+        Err(Ok(Error::UpgradeNotFound))
+    );
+    s.env.ledger().set_timestamp(first.execute_after);
+    s.cf.schedule_upgrade(&uploaded);
+    let p = s.cf.pending_upgrade().unwrap();
+    s.env.ledger().set_timestamp(p.execute_after - 1);
+    assert_eq!(
+        s.cf.try_execute_upgrade(&uploaded),
+        Err(Ok(Error::UpgradeTooEarly))
+    );
+    assert_eq!(s.cf.pending_upgrade(), Some(p.clone()));
+    s.env.ledger().set_timestamp(p.execute_after);
+    s.env.mock_auths(&[]);
+    s.cf.execute_upgrade(&uploaded);
+    assert_eq!(s.cf.pending_upgrade(), None);
+    assert_eq!(
+        s.cf.try_execute_upgrade(&uploaded),
+        Err(Ok(Error::UpgradeNotFound))
+    );
+    assert_eq!(s.cf.policy_hash(), hash(&s.env, 8));
+    assert!(!s.cf.is_officer(&s.other));
+    assert_eq!(s.cf.hold_count(&s.holder), 2);
+    assert!(s.cf.get_case(&1).unwrap().open);
+    assert!(!s.cf.get_case(&4).unwrap().open);
+    s.env.mock_all_auths();
+    s.cf.unfreeze(&s.officer, &3, &1, &s.holder);
+    s.cf.unfreeze(&s.officer, &3, &2, &s.holder);
+    assert!(s.asset.authorized(&s.holder));
 }
 
 #[test]
-fn auth_required_holder_needs_authorize_before_receiving() {
-    let env = Env::default();
-    env.mock_all_auths();
-    let sac = env.register_stellar_asset_contract_v2(Address::generate(&env));
-    sac.issuer().set_flag(IssuerFlags::RevocableFlag);
-    sac.issuer().set_flag(IssuerFlags::RequiredFlag);
-    let all = vec![&env, Authority::CourtOrder];
-    let cf_id = env.register(CaseFreeze, (Address::generate(&env), sac.address(), all.clone(), all));
-    let asset = StellarAssetClient::new(&env, &sac.address());
-    asset.set_admin(&cf_id);
-    let cf = CaseFreezeClient::new(&env, &cf_id);
-    let officer = Address::generate(&env);
-    cf.set_officer(&officer, &true);
-
-    let holder = Address::generate(&env);
-    assert!(!asset.authorized(&holder));
-    assert!(asset.try_mint(&holder, &10).is_err());
-    cf.authorize(&officer, &holder);
-    asset.mint(&holder, &10);
-    assert_eq!(TokenClient::new(&env, &sac.address()).balance(&holder), 10);
-}
-
-mod fake_escrow {
-    use soroban_sdk::{contract, contractimpl, Address, Env};
-    #[contract]
-    pub struct FakeEscrow;
-    #[contractimpl]
-    impl FakeEscrow {
-        pub fn __constructor(env: Env, seller: Address) {
-            env.storage().instance().set(&0u32, &seller);
-        }
-        pub fn seize(env: Env, _trade_id: u64) -> (Address, i128) {
-            (env.storage().instance().get(&0u32).unwrap(), 40)
-        }
-    }
-}
-
-#[test]
-fn seize_needs_a_clawback_authority_and_records_the_seller() {
-    let s = setup();
-    let esc = s.env.register(fake_escrow::FakeEscrow, (s.holder.clone(),));
-    open(&s, 1, Authority::FiuInstruction);
-    assert_eq!(s.cf.try_seize(&s.officer, &1, &esc, &3), Err(Ok(Error::AuthorityNotPermitted)));
-    open(&s, 2, Authority::CourtOrder);
-    s.cf.seize(&s.officer, &2, &esc, &3);
+fn unfreeze_event_identifies_both_cases_and_remaining_holds() {
+    let s = fixture(mock_policy, false);
     let env = &s.env;
+    open(&s, 1, "MockHold");
+    open(&s, 2, "MockHold");
+    open(&s, 3, "MockRelease");
+    s.cf.freeze(&s.officer, &1, &s.holder);
+    s.cf.freeze(&s.officer, &2, &s.holder);
+    s.cf.unfreeze(&s.officer, &3, &2, &s.holder);
     let events = env.events().all().filter_by_contract(&s.cf.address);
-    let topics: soroban_sdk::Vec<Val> = (Symbol::new(env, "seized"), 2u64, s.holder.clone()).into_val(env);
-    let mut data: Map<Symbol, Val> = Map::new(env);
-    data.set(Symbol::new(env, "amount"), 40i128.into_val(env));
-    data.set(Symbol::new(env, "authority"), Authority::CourtOrder.into_val(env));
-    data.set(Symbol::new(env, "escrow"), esc.into_val(env));
-    data.set(Symbol::new(env, "officer"), s.officer.into_val(env));
-    data.set(Symbol::new(env, "reference_hash"), reference(env).into_val(env));
-    data.set(Symbol::new(env, "trade_id"), 3u64.into_val(env));
-    assert_eq!(events, vec![env, (s.cf.address.clone(), topics, data.into_val(env))]);
-}
-
-#[test]
-fn freezing_an_account_without_a_trustline_records_it() {
-    let s = setup();
-    let g = Address::from_str(&s.env, "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF");
-    let list = vec![&s.env, g.clone(), s.holder.clone()];
-    s.cf.open_case_and_freeze(&s.officer, &1, &Authority::CourtOrder, &reference(&s.env), &list);
-    assert_eq!(s.cf.frozen_by(&g), Some(1));
-    assert!(!StellarAssetClient::new(&s.env, &s.token.address).authorized(&s.holder));
-    assert_eq!(s.cf.try_authorize(&s.officer, &g), Err(Ok(Error::AccountFrozen)));
+    let topics: Vec<Val> = (sym(env, "unfrozen"), 3u64, s.holder.clone()).into_val(env);
+    let mut data = Map::<Symbol, Val>::new(env);
+    data.set(sym(env, "officer"), s.officer.into_val(env));
+    data.set(sym(env, "authority"), sym(env, "MockRelease").into_val(env));
+    data.set(sym(env, "reference_hash"), hash(env, 7).into_val(env));
+    data.set(sym(env, "hold_case_id"), 2u64.into_val(env));
+    data.set(sym(env, "remaining_holds"), 1u32.into_val(env));
+    assert_eq!(
+        events,
+        vec![env, (s.cf.address.clone(), topics, data.into_val(env))]
+    );
 }
