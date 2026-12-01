@@ -256,6 +256,12 @@ fn invalid_open_does_not_consume_ids_or_balances() {
         Err(Ok(Error::SameParty))
     );
     assert_eq!(
+        s.escrow
+            .try_open_trade(&s.seller, &s.escrow.address, &100, &EXPIRY),
+        Err(Ok(Error::SameParty))
+    );
+    assert_eq!(s.token.balance(&s.escrow.address), 0);
+    assert_eq!(
         s.escrow.try_open_trade(&s.seller, &s.buyer, &0, &EXPIRY),
         Err(Ok(Error::InvalidAmount))
     );
@@ -275,6 +281,33 @@ fn invalid_open_does_not_consume_ids_or_balances() {
         Err(Ok(Error::TradeNotFound))
     );
     assert_eq!(s.open(), 1);
+}
+
+#[test]
+fn legacy_custody_buyer_can_only_refund() {
+    let s = setup(true, true);
+    let id = s.open();
+    let mut trade = s.escrow.get_trade(&id).unwrap();
+    trade.buyer = s.escrow.address.clone();
+    s.env.as_contract(&s.escrow.address, || {
+        s.env
+            .storage()
+            .persistent()
+            .set(&DataKey::Trade(id), &trade);
+    });
+    assert_eq!(s.escrow.try_release_message(&id), Err(Ok(Error::SameParty)));
+    assert_eq!(
+        s.escrow.try_release(
+            &id,
+            &Bytes::new(&s.env),
+            &BytesN::from_array(&s.env, &[0; 64])
+        ),
+        Err(Ok(Error::SameParty))
+    );
+    s.env.ledger().set_timestamp(EXPIRY);
+    s.escrow.refund(&id);
+    assert_eq!(s.token.balance(&s.seller), 1000);
+    assert_eq!(s.token.balance(&s.escrow.address), 0);
 }
 
 #[test]

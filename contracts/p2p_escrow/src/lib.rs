@@ -153,6 +153,13 @@ fn open_trade_of(env: &Env, trade_id: u64) -> Result<Trade, Error> {
     Ok(trade)
 }
 
+fn check_parties(env: &Env, seller: &Address, buyer: &Address) -> Result<(), Error> {
+    if buyer == seller || buyer == &env.current_contract_address() {
+        return Err(Error::SameParty);
+    }
+    Ok(())
+}
+
 fn message(env: &Env, trade_id: u64, trade: &Trade, token: &Address, epoch: u32) -> Bytes {
     (
         symbol_short!("RBREL2"),
@@ -250,9 +257,7 @@ impl P2pEscrow {
     ) -> Result<u64, Error> {
         seller.require_auth();
         active_attester(&env)?;
-        if seller == buyer {
-            return Err(Error::SameParty);
-        }
+        check_parties(&env, &seller, &buyer)?;
         if amount <= 0 {
             return Err(Error::InvalidAmount);
         }
@@ -296,6 +301,7 @@ impl P2pEscrow {
     pub fn release_message(env: Env, trade_id: u64) -> Result<Bytes, Error> {
         let (epoch, _) = active_attester(&env)?;
         let trade = open_trade_of(&env, trade_id)?;
+        check_parties(&env, &trade.seller, &trade.buyer)?;
         Ok(message(&env, trade_id, &trade, &token(&env), epoch))
     }
 
@@ -307,6 +313,7 @@ impl P2pEscrow {
     ) -> Result<(), Error> {
         let (epoch, key) = active_attester(&env)?;
         let mut trade = open_trade_of(&env, trade_id)?;
+        check_parties(&env, &trade.seller, &trade.buyer)?;
         if env.ledger().timestamp() >= trade.expiry {
             return Err(Error::Expired);
         }

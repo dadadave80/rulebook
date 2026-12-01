@@ -107,13 +107,13 @@ Application errors are `1 NotOfficer`, `2 CaseExists`, `3 CaseNotFound`, `4 Case
 | --- | --- |
 | `__constructor(admin:A,token:A,policy_hash:H,identity_enabled:bool,attester_key:?H)` | Bind the configuration. Store key epoch 1 if a key was supplied, otherwise epoch 0. |
 | `set_attester(key:?H)`, `get_attester() -> (u32,?H)` | Admin rotates or revokes. Every successful write increments the epoch, including re-enabling a previously used public key. `None` immediately disables signing authority. Anyone reads. |
-| `open_trade(seller:A,buyer:A,amount:i128,expiry:u64) -> u64` | Seller signs. Require enabled identity policy, active attester, distinct parties, positive amount and `now < expiry <= now+604800`. Transfer to escrow and allocate the next ID starting at 1. |
+| `open_trade(seller:A,buyer:A,amount:i128,expiry:u64) -> u64` | Seller signs. Require enabled identity policy, active attester, a buyer distinct from both the seller and this escrow, positive amount and `now < expiry <= now+604800`. Transfer to escrow and allocate the next ID starting at 1. |
 | `release_message(trade_id:u64) -> Bytes` | Return the canonical v2 bytes for an open trade under the active epoch. Pending policy or missing key fails. |
 | `release(trade_id:u64,attestation:Bytes,signature:Sig)` | Anyone. Require an open trade, enabled identity policy, active key, `now < expiry` and authorized seller and buyer. Compare bytes to the canonical message, verify signature, transfer to buyer and mark released atomically. |
 | `refund(trade_id:u64)` | Anyone when `now >= expiry`. Transfer to stored seller and mark refunded atomically. A frozen seller can retry after authorization is restored. |
 | `get_trade(trade_id:u64) -> ?Trade` | Public. |
 
-Errors are `1 InvalidAmount`, `2 InvalidExpiry`, `3 TradeNotFound`, `4 TradeNotOpen`, `5 Expired`, `6 NotExpired`, `7 AttestationMismatch`, `8 SellerFrozen`, `9 BuyerFrozen`, `10 RulePending`, `11 AttesterRevoked` and `12 SameParty`. A bad Ed25519 signature raises the native crypto error. The mock KYC signer simulates the configured checks, labels its output “mock” and emits no input identities. A real provider must establish the payment-account holder matches the verified buyer.
+Errors are `1 InvalidAmount`, `2 InvalidExpiry`, `3 TradeNotFound`, `4 TradeNotOpen`, `5 Expired`, `6 NotExpired`, `7 AttestationMismatch`, `8 SellerFrozen`, `9 BuyerFrozen`, `10 RulePending`, `11 AttesterRevoked` and `12 SameParty`. Opening a trade with the escrow as buyer returns `SameParty` before custody or ID allocation. After an upgrade, a pre-existing trade with that buyer rejects both release-message generation and settlement with `SameParty`. The seller can still refund it at expiry. A bad Ed25519 signature raises the native crypto error. The mock KYC signer simulates the configured checks, labels its output “mock” and emits no input identities. A real provider must establish the payment-account holder matches the verified buyer.
 
 ### reserve_guard · stretch interface
 
