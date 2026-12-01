@@ -1,6 +1,6 @@
 # Rulebook interfaces
 
-**Decision requested · 1 December 2026.** This is the v2 interface for approval. The running build-week deployment is v1. The last section records its actual ABI so a developer can decode old transactions. Approval freezes v2 for the module work. It does not certify a legal interpretation.
+**Approved · 1 December 2026.** The owner approved this v2 interface as written for the module work. The running build-week deployment is v1. The last section records its ABI for decoding historical transactions. Legal source verification is recorded with each rule.
 
 ## Ground truth on main
 

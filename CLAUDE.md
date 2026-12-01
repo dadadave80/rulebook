@@ -1,6 +1,6 @@
 # Working on Rulebook
 
-Rulebook is a testnet demonstration of technical controls. Read [the proposed interface specification](docs/SPEC.md) and its decision records before changing a module. Wait for the owner's explicit approval of v2 before writing module code. After approval, treat the spec as the interface shared by every worktree. If it contradicts the source, another module or the network, **stop and report the exact conflict**. Do not work around it locally.
+Rulebook is a testnet demonstration of technical controls. Read [the approved v2 interface specification](docs/SPEC.md) and its decision records before changing a module. The owner approved v2 on 1 December 2026. Treat it as the interface shared by every worktree. If it contradicts the source, another module or the network, **stop and report the exact conflict**. Do not work around it locally.
 
 ## Commands
 

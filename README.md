@@ -17,7 +17,7 @@ Rulebook is an open-source toolkit that turns the compliance controls virtual-as
 | Dashboard | A server-rendered, read-only page shows rules, drafts, cases and trades from a local feed or the committed snapshot. | Wallet signing, reserve reporting, CSV/PDF export and a visible replay label are pending on main. |
 | Rules | Two cited JSON files. One jurisdiction appears in the deployment manifest. | The Ghana file has four pending values. The files use the build-week format. The field-by-field legal source review is pending. |
 
-The recorded snapshot ends at ledger 6,001,190. A running watcher produces a newer feed. The [interface specification](docs/SPEC.md) describes the next version awaiting approval, including governed contract upgrades and the rules for adding a jurisdiction. [Recorded feed](deployments/testnet-feed.json)
+The recorded snapshot ends at ledger 6,001,190. A running watcher produces a newer feed. The [interface specification](docs/SPEC.md) describes the approved next version, including governed contract upgrades and the rules for adding a jurisdiction. [Recorded feed](deployments/testnet-feed.json)
 
 ## Regulatory sources
 
@@ -50,7 +50,7 @@ The demo uses the Stellar Asset Contract for authorization and clawback. Its cas
 
 ## Roadmap
 
-Build week ended on 30 November. The next milestone is approval of the shared interfaces. Reserve enforcement, filing exports and a pilot remain future work.
+Build week ended on 30 November. The shared v2 interfaces were approved on 1 December. Module implementation is underway. Reserve enforcement, filing exports and a pilot remain future work.
 
 ## Repository layout
 
