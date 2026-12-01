@@ -3,19 +3,17 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import { readFileSync, writeFileSync, mkdirSync, renameSync, existsSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { setTimeout as delay } from "node:timers/promises";
-import { ROOT, loadConfig, policyFile } from "../packages/watcher/src/config.ts";
-import { Stellar } from "../packages/watcher/src/stellar.ts";
-import { Store } from "../packages/watcher/src/store.ts";
-import { tick } from "../packages/watcher/src/index.ts";
-import { releaseBytes } from "../contracts/p2p_escrow/mock-signer.mjs";
+import { ROOT, loadConfig, policyFile } from "./src/config.ts";
+import { Stellar } from "./src/stellar.ts";
+import { Store } from "./src/store.ts";
+import { tick } from "./src/index.ts";
+import { releaseBytes } from "../../contracts/p2p_escrow/mock-signer.mjs";
 
-const require = createRequire(new URL("../packages/watcher/package.json", import.meta.url));
-const { Address, Asset, Contract, Keypair, Networks, Operation, StrKey, TransactionBuilder,
-  AuthRequiredFlag, AuthRevocableFlag, AuthClawbackEnabledFlag, contract, rpc, scValToNative, xdr } = require("@stellar/stellar-sdk");
+import { Address, Asset, Contract, Keypair, Networks, Operation, StrKey, TransactionBuilder,
+  AuthRequiredFlag, AuthRevocableFlag, AuthClawbackEnabledFlag, contract, rpc, scValToNative, xdr } from "@stellar/stellar-sdk";
 const local = process.argv[2] === "demo-local";
 assert(["demo", "demo-local"].includes(process.argv[2]), "Run make demo or make demo-local.");
 const endpoint = local ? new URL(process.env.DEMO_LOCAL_URL ?? "http://127.0.0.1:8000") : null;
