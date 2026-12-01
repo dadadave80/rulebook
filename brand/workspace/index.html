@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reporting overview · Rulebook</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="workspace.css" />
+  </head>
+  <body>
+    <div class="shell" id="overview">
+      <aside class="rail">
+        <a class="brand" href="index.html"
+          ><span class="logo" aria-hidden="true"></span>Rulebook</a
+        >
+        <div class="eyebrow">Workspace</div>
+        <nav>
+          <a class="active" href="#overview"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            Overview</a
+          ><a href="#queue"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+              <path d="M4 6h16M4 12h16M4 18h11" />
+            </svg>
+            Notice queue</a
+          ><a href="#detail"
+            ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+              <path d="M3 7h7l2 2h9v10H3z" />
+              <path d="M3 7V5h7l2 2" />
+            </svg>
+            Case evidence</a
+          >
+        </nav>
+        <hr />
+        <div class="eyebrow">Reports</div>
+        <a class="export" href="notice.html"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+            <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6" />
+          </svg>
+          Filing preview</a
+        >
+        <div class="rail-bottom">
+          <span class="avatar">Q4</span>
+          <div><strong>2026 Q4</strong><br />Reporting period</div>
+        </div>
+      </aside>
+      <div>
+        <header class="top">
+          <div class="crumb">
+            Regulatory operations <span>/</span> <strong>Overview</strong>
+          </div>
+          <a class="brand compact-brand" href="#overview"
+            ><span class="logo" aria-hidden="true"></span>Rulebook</a
+          >
+          <div class="aux">
+            <span class="dot"></span> Recorded testnet <span>·</span> 30 Nov
+            2026
+          </div>
+        </header>
+        <main class="main">
+          <div class="title-row">
+            <div>
+              <h1>Reporting overview</h1>
+              <p>Nigeria · Snapshot at 09:06 UTC, 30 November 2026</p>
+            </div>
+            <a class="control dark" href="notice.pdf" download
+              ><svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                <path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" />
+              </svg>
+              Export notice</a
+            >
+          </div>
+          <div class="summary">
+            <article class="plate">
+              <div class="eyebrow">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+                Next filing deadline
+              </div>
+              <h2>23<small>h</small>45<small>m</small></h2>
+              <p>Until 01 Dec · 08:52 UTC · CBN</p>
+              <div class="plate-foot">
+                <span>Wallet freeze · Case 1796028734</span
+                ><a href="#detail">View evidence ↗</a>
+              </div>
+            </article>
+            <article class="paper-card summary-card">
+              <h2 class="card-title">Notice composition</h2>
+              <div class="total">
+                <strong>12</strong><span>awaiting filing</span>
+              </div>
+              <div class="bar" aria-hidden="true">
+                <i style="flex: 9"></i><i style="flex: 2"></i
+                ><i style="flex: 1"></i>
+              </div>
+              <div class="legend">
+                <div><i class="sw one"></i>Wallet freeze<b>9</b></div>
+                <div><i class="sw two"></i>Clawback<b>2</b></div>
+                <div><i class="sw three"></i>Escrow seizure<b>1</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="content">
+            <section class="paper-card" id="queue">
+              <div class="queue-head">
+                <div class="section-title">
+                  <h2>Notice queue</h2>
+                  <div class="micro">Earliest deadline first</div>
+                </div>
+                <div class="tabset" aria-label="Filter notices">
+                  <button class="on" data-kind="All">All notices</button
+                  ><button data-kind="Wallet freeze">Freezes</button
+                  ><button data-kind="Clawback">Clawbacks</button
+                  ><button data-kind="Escrow seizure">Seizures</button>
+                </div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Action / case</th>
+                    <th scope="col">Deadline UTC</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+              <div class="queue-footer">
+                <span id="range" aria-live="polite"></span>
+                <div class="paging">
+                  <button id="prev" aria-label="Previous page">‹</button>
+                  <button id="next" aria-label="Next page">›</button>
+                </div>
+              </div>
+            </section>
+            <aside class="paper-card" id="detail">
+              <div class="detail-head">
+                <div class="micro">Selected notice</div>
+                <span class="chip">Draft</span>
+              </div>
+              <div class="detail-inner">
+                <h2 class="detail-title" id="kind"></h2>
+                <p id="case"></p>
+                <dl class="kv" id="fields"></dl>
+                <hr />
+                <div class="detail-links">
+                  <a id="receipt" target="_blank" rel="noreferrer"
+                    >Transaction ↗</a
+                  ><a id="source" target="_blank" rel="noreferrer"
+                    >Rule source ↗</a
+                  >
+                </div>
+              </div>
+            </aside>
+          </div>
+          <div class="sample-foot">
+            <span>Frozen at ledger 6,001,190 · Archived testnet evidence</span
+            ><span>All times UTC</span>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      const entries = [
+        {
+          id: "0025774180347711488-0000000002",
+          kind: "Wallet freeze",
+          caseId: "1796028734",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 08:52:20 UTC",
+          due: "01 Dec 2026 \u00b7 08:52:20 UTC",
+          shortDue: "01 Dec \u00b7 08:52",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,019",
+          tx: "403b97f5d861d338629b31d78699df394d6dff030d373d9732dc90718ffc94ec",
+          account: "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+        },
+        {
+          id: "0025774180347711488-0000000004",
+          kind: "Wallet freeze",
+          caseId: "1796028734",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 08:52:20 UTC",
+          due: "01 Dec 2026 \u00b7 08:52:20 UTC",
+          shortDue: "01 Dec \u00b7 08:52",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,019",
+          tx: "403b97f5d861d338629b31d78699df394d6dff030d373d9732dc90718ffc94ec",
+          account: "GCNRNGTQK6SXQZ66CEUXVFHQGGTASTF673P3MEAR7YNBQCRPOEF3WYC7",
+        },
+        {
+          id: "0025774214707474432-0000000001",
+          kind: "Clawback",
+          caseId: "1796028734",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 08:53:00 UTC",
+          due: "01 Dec 2026 \u00b7 08:53:00 UTC",
+          shortDue: "01 Dec \u00b7 08:53",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,027",
+          tx: "21acb655b978c4b73a98b7cf633803b4f6c13a94d053dd038e343733514a0d49",
+          account: "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+        },
+        {
+          id: "0025774261952126976-0000000001",
+          kind: "Wallet freeze",
+          caseId: "1796028735",
+          authority: "Financial intelligence instruction",
+          time: "30 Nov 2026 \u00b7 08:53:55 UTC",
+          due: "01 Dec 2026 \u00b7 08:53:55 UTC",
+          shortDue: "01 Dec \u00b7 08:53",
+          to: "CBN, NFIU",
+          conditional: "",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,038",
+          tx: "153488ca14beb243621954a8c70f8fbf9b95f7614daab64944fe59186ff1faf8",
+          account: "GATPDIZTD2E7KGFJRXKQW2GS43J3GLH5XNWUSP27LSDSG3JRHQTNH4YG",
+        },
+        {
+          id: "0025774412275945472-0000000002",
+          kind: "Escrow seizure",
+          caseId: "1796028736",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 08:56:50 UTC",
+          due: "01 Dec 2026 \u00b7 08:56:50 UTC",
+          shortDue: "01 Dec \u00b7 08:56",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,073",
+          tx: "c46b155310df6c9cac5f8dda2057008cd2e5a63f8476b81f4b0c5daf0339631f",
+          account: "GCDJRHFAFAATZ426QE5JG7SQS4IZ4EN3SJEGC6RJAACPCFY2SVERCN3H",
+        },
+        {
+          id: "0025774631319302144-0000000002",
+          kind: "Wallet freeze",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:01:05 UTC",
+          due: "01 Dec 2026 \u00b7 09:01:05 UTC",
+          shortDue: "01 Dec \u00b7 09:01",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,124",
+          tx: "9bc09aeb940b996a86e063134f4cf55d1c109c91951e7117d07ea8118869bd54",
+          account: "GCF6YRWCYLSHQXFZ64EXQVDOKGOWT6NHFEFULETD5GSYUEI25C5G4S24",
+        },
+        {
+          id: "0025774631319302144-0000000004",
+          kind: "Wallet freeze",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:01:05 UTC",
+          due: "01 Dec 2026 \u00b7 09:01:05 UTC",
+          shortDue: "01 Dec \u00b7 09:01",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,124",
+          tx: "9bc09aeb940b996a86e063134f4cf55d1c109c91951e7117d07ea8118869bd54",
+          account: "GAYX34MN7GWA4FXLQUC64CTXKSB3ZUHOPJFMZGKUFNCBCFF56LIBWRLW",
+        },
+        {
+          id: "0025774631319302144-0000000006",
+          kind: "Wallet freeze",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:01:05 UTC",
+          due: "01 Dec 2026 \u00b7 09:01:05 UTC",
+          shortDue: "01 Dec \u00b7 09:01",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,124",
+          tx: "9bc09aeb940b996a86e063134f4cf55d1c109c91951e7117d07ea8118869bd54",
+          account: "GBNKXAHULKIFEEH5E6OWGRNOJ4QRG24FC6Q6I2ABBWN7T5PWYIT6FE3H",
+        },
+        {
+          id: "0025774631319302144-0000000008",
+          kind: "Wallet freeze",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:01:05 UTC",
+          due: "01 Dec 2026 \u00b7 09:01:05 UTC",
+          shortDue: "01 Dec \u00b7 09:01",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,124",
+          tx: "9bc09aeb940b996a86e063134f4cf55d1c109c91951e7117d07ea8118869bd54",
+          account: "GDZU6OCXL3IXKRK6W25HEKNSZNZZ3RMJNMCGJT3YPYRMFE55RIKQ7AXH",
+        },
+        {
+          id: "0025774631319302144-0000000009",
+          kind: "Wallet freeze",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:01:05 UTC",
+          due: "01 Dec 2026 \u00b7 09:01:05 UTC",
+          shortDue: "01 Dec \u00b7 09:01",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,124",
+          tx: "9bc09aeb940b996a86e063134f4cf55d1c109c91951e7117d07ea8118869bd54",
+          account: "GCK6HDS2T7GCXYFAROIKFFOQR7A2P3MBRKXPGZM6ZJWLDZKFYPIUDBBN",
+        },
+        {
+          id: "0025774708628725760-0000000001",
+          kind: "Clawback",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:02:35 UTC",
+          due: "01 Dec 2026 \u00b7 09:02:35 UTC",
+          shortDue: "01 Dec \u00b7 09:02",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,142",
+          tx: "bd2c17678cb7326215fc06eda6036edbb7d2675c4d713db5541a331b3d5ed5fb",
+          account: "GCF6YRWCYLSHQXFZ64EXQVDOKGOWT6NHFEFULETD5GSYUEI25C5G4S24",
+        },
+        {
+          id: "0025774730103513088-0000000001",
+          kind: "Wallet freeze",
+          caseId: "1796029055",
+          authority: "Court order",
+          time: "30 Nov 2026 \u00b7 09:03:00 UTC",
+          due: "01 Dec 2026 \u00b7 09:03:00 UTC",
+          shortDue: "01 Dec \u00b7 09:03",
+          to: "CBN",
+          conditional: "NFIU",
+          ref: "26.18.4; Schedule 7",
+          url: "https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf",
+          ledger: "6,001,147",
+          tx: "a76d5b8ed60064096eb03e7766c80b421de76f80f77255272fe8134d358ea283",
+          account: "GDAXD63UNICSZUP2TRJRLFCTBMOOY4WLLQVY2RR7J4QSEWPAO7LNDZIR",
+        },
+      ];
+      let filter = "All",
+        start = 0,
+        selected = entries[0];
+      const $ = (s) => document.querySelector(s);
+      function el(tag, value) {
+        const node = document.createElement(tag);
+        node.textContent = value;
+        return node;
+      }
+      function render() {
+        const rows = entries.filter(
+          (n) => filter === "All" || n.kind === filter,
+        );
+        $("#rows").replaceChildren();
+        for (const n of rows.slice(start, start + 5)) {
+          const tr = document.createElement("tr");
+          if (n === selected) tr.className = "sel";
+          const td = document.createElement("td"),
+            button = el("button", n.kind);
+          button.setAttribute(
+            "aria-label",
+            n.kind + " case " + n.caseId + " ledger " + n.ledger,
+          );
+          button.onclick = () => {
+            selected = n;
+            render();
+          };
+          td.append(button, el("small", n.caseId));
+          tr.append(td, el("td", n.shortDue));
+          const stage = document.createElement("td"),
+            chip = el("span", "Draft");
+          chip.className = "chip";
+          stage.append(chip);
+          tr.append(stage);
+          $("#rows").append(tr);
+        }
+        $("#range").textContent =
+          start +
+          1 +
+          "–" +
+          Math.min(start + 5, rows.length) +
+          " of " +
+          rows.length +
+          " notices";
+        $("#prev").disabled = start === 0;
+        $("#next").disabled = start + 5 >= rows.length;
+        $("#kind").textContent = selected.kind;
+        $("#case").textContent = "Case " + selected.caseId;
+        $("#fields").replaceChildren();
+        for (const [k, v] of [
+          ["Recipient", selected.to],
+          ["Due", selected.due],
+          ["Authority", selected.authority],
+          ["Ledger", selected.ledger],
+          [
+            "Transaction",
+            selected.tx.slice(0, 12) + "…" + selected.tx.slice(-8),
+          ],
+          ["Filing receipt", "Awaiting submission"],
+        ]) {
+          $("#fields").append(el("dt", k), el("dd", v));
+        }
+        $("#receipt").href =
+          "https://stellar.expert/explorer/testnet/tx/" + selected.tx;
+        $("#source").href = selected.url;
+      }
+      document.querySelectorAll("[data-kind]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            document
+              .querySelectorAll("[data-kind]")
+              .forEach((o) => o.classList.toggle("on", o === b));
+            filter = b.dataset.kind;
+            start = 0;
+            selected = entries.find(
+              (n) => filter === "All" || n.kind === filter,
+            );
+            render();
+          }),
+      );
+      $("#prev").onclick = () => {
+        start -= 5;
+        render();
+      };
+      $("#next").onclick = () => {
+        start += 5;
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

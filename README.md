@@ -1,5 +1,7 @@
 # Rulebook
 
+![Rulebook — Regulatory controls for digital assets](brand/workspace/identity/readme-header.png)
+
 **Virtual-asset compliance rules, as Soroban smart contracts.**
 
 Rulebook is an open-source toolkit that turns the compliance controls virtual-asset regulators require into onchain checks. Each jurisdiction's requirements live in its own rule set, starting with Nigeria and Ghana. Stellar-based fintechs, anchors and stablecoin issuers can plug them in instead of building them from scratch.
