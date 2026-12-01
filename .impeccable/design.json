@@ -1,0 +1,917 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T06:27:15.220Z",
+  "title": "Design System: Rulebook",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Petrol Ink (N10)",
+        "canonical": "#14272A",
+        "tonalRamp": [
+          "oklch(15% 0.006 208.5)",
+          "oklch(26% 0.015 208.5)",
+          "oklch(37% 0.024 208.5)",
+          "oklch(48% 0.025 208.5)",
+          "oklch(60% 0.025 208.5)",
+          "oklch(72% 0.022 208.5)",
+          "oklch(84% 0.012 208.5)",
+          "oklch(95% 0.003 208.5)"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Body Petrol (N8)",
+        "canonical": "#405255",
+        "tonalRamp": [
+          "oklch(15% 0.005 208.8)",
+          "oklch(26% 0.013 208.8)",
+          "oklch(37% 0.022 208.8)",
+          "oklch(48% 0.023 208.8)",
+          "oklch(60% 0.023 208.8)",
+          "oklch(72% 0.019 208.8)",
+          "oklch(84% 0.011 208.8)",
+          "oklch(95% 0.003 208.8)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Secondary Sage (N7)",
+        "canonical": "#55655F",
+        "tonalRamp": [
+          "oklch(15% 0.005 170.7)",
+          "oklch(26% 0.013 170.7)",
+          "oklch(37% 0.020 170.7)",
+          "oklch(48% 0.022 170.7)",
+          "oklch(60% 0.022 170.7)",
+          "oklch(72% 0.018 170.7)",
+          "oklch(84% 0.010 170.7)",
+          "oklch(95% 0.003 170.7)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Deep Ink Field (N11)",
+        "canonical": "#102528",
+        "tonalRamp": [
+          "oklch(15% 0.006 207.5)",
+          "oklch(26% 0.016 207.5)",
+          "oklch(37% 0.026 207.5)",
+          "oklch(48% 0.027 207.5)",
+          "oklch(60% 0.027 207.5)",
+          "oklch(72% 0.023 207.5)",
+          "oklch(84% 0.013 207.5)",
+          "oklch(95% 0.004 207.5)"
+        ]
+      },
+      "rail-hover": {
+        "role": "neutral",
+        "displayName": "Ink Field Hover (N9)",
+        "canonical": "#294347",
+        "tonalRamp": [
+          "oklch(15% 0.007 208.1)",
+          "oklch(26% 0.019 208.1)",
+          "oklch(37% 0.031 208.1)",
+          "oklch(48% 0.032 208.1)",
+          "oklch(60% 0.032 208.1)",
+          "oklch(72% 0.028 208.1)",
+          "oklch(84% 0.015 208.1)",
+          "oklch(95% 0.004 208.1)"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Working Sheet (N0)",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(60% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelain (N1)",
+        "canonical": "#FAFAF6",
+        "tonalRamp": [
+          "oklch(15% 0.001 106.5)",
+          "oklch(26% 0.003 106.5)",
+          "oklch(37% 0.005 106.5)",
+          "oklch(48% 0.005 106.5)",
+          "oklch(60% 0.005 106.5)",
+          "oklch(72% 0.004 106.5)",
+          "oklch(84% 0.002 106.5)",
+          "oklch(95% 0.001 106.5)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Paper Canvas (N2)",
+        "canonical": "#F6F5EF",
+        "tonalRamp": [
+          "oklch(15% 0.002 98.9)",
+          "oklch(26% 0.005 98.9)",
+          "oklch(37% 0.008 98.9)",
+          "oklch(48% 0.008 98.9)",
+          "oklch(60% 0.008 98.9)",
+          "oklch(72% 0.007 98.9)",
+          "oklch(84% 0.004 98.9)",
+          "oklch(95% 0.001 98.9)"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Pressed Well (N3)",
+        "canonical": "#EBECE5",
+        "tonalRamp": [
+          "oklch(15% 0.002 113.2)",
+          "oklch(26% 0.005 113.2)",
+          "oklch(37% 0.009 113.2)",
+          "oklch(48% 0.009 113.2)",
+          "oklch(60% 0.009 113.2)",
+          "oklch(72% 0.008 113.2)",
+          "oklch(84% 0.004 113.2)",
+          "oklch(95% 0.001 113.2)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Content Seam (N4)",
+        "canonical": "#D6DED7",
+        "tonalRamp": [
+          "oklch(15% 0.003 149.2)",
+          "oklch(26% 0.007 149.2)",
+          "oklch(37% 0.012 149.2)",
+          "oklch(48% 0.013 149.2)",
+          "oklch(60% 0.013 149.2)",
+          "oklch(72% 0.011 149.2)",
+          "oklch(84% 0.006 149.2)",
+          "oklch(95% 0.002 149.2)"
+        ]
+      },
+      "inset": {
+        "role": "neutral",
+        "displayName": "Inset Rule (N5)",
+        "canonical": "#BDC8C2",
+        "tonalRamp": [
+          "oklch(15% 0.003 162.4)",
+          "oklch(26% 0.008 162.4)",
+          "oklch(37% 0.014 162.4)",
+          "oklch(48% 0.015 162.4)",
+          "oklch(60% 0.015 162.4)",
+          "oklch(72% 0.012 162.4)",
+          "oklch(84% 0.007 162.4)",
+          "oklch(95% 0.002 162.4)"
+        ]
+      },
+      "edge": {
+        "role": "neutral",
+        "displayName": "Field Edge (N6)",
+        "canonical": "#74857E",
+        "tonalRamp": [
+          "oklch(15% 0.005 168.8)",
+          "oklch(26% 0.013 168.8)",
+          "oklch(37% 0.021 168.8)",
+          "oklch(48% 0.022 168.8)",
+          "oklch(60% 0.022 168.8)",
+          "oklch(72% 0.019 168.8)",
+          "oklch(84% 0.011 168.8)",
+          "oklch(95% 0.003 168.8)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt (B6)",
+        "canonical": "#244AC9",
+        "tonalRamp": [
+          "oklch(15% 0.044 265.8)",
+          "oklch(26% 0.117 265.8)",
+          "oklch(37% 0.189 265.8)",
+          "oklch(48% 0.201 265.8)",
+          "oklch(60% 0.201 265.8)",
+          "oklch(72% 0.143 265.8)",
+          "oklch(84% 0.079 265.8)",
+          "oklch(95% 0.022 265.8)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Cobalt Hover (B7)",
+        "canonical": "#19399E",
+        "tonalRamp": [
+          "oklch(15% 0.037 265.4)",
+          "oklch(26% 0.097 265.4)",
+          "oklch(37% 0.158 265.4)",
+          "oklch(48% 0.168 265.4)",
+          "oklch(60% 0.168 265.4)",
+          "oklch(72% 0.143 265.4)",
+          "oklch(84% 0.079 265.4)",
+          "oklch(95% 0.022 265.4)"
+        ]
+      },
+      "accent-pressed": {
+        "role": "primary",
+        "displayName": "Cobalt Pressed (B8)",
+        "canonical": "#112A78",
+        "tonalRamp": [
+          "oklch(15% 0.030 265.4)",
+          "oklch(26% 0.079 265.4)",
+          "oklch(37% 0.128 265.4)",
+          "oklch(48% 0.137 265.4)",
+          "oklch(60% 0.137 265.4)",
+          "oklch(72% 0.116 265.4)",
+          "oklch(84% 0.064 265.4)",
+          "oklch(95% 0.018 265.4)"
+        ]
+      },
+      "selected": {
+        "role": "primary",
+        "displayName": "Selected Pale Cobalt (B1)",
+        "canonical": "#E4EAFE",
+        "tonalRamp": [
+          "oklch(15% 0.006 272.5)",
+          "oklch(26% 0.016 272.5)",
+          "oklch(37% 0.026 272.5)",
+          "oklch(48% 0.028 272.5)",
+          "oklch(60% 0.028 272.5)",
+          "oklch(72% 0.024 272.5)",
+          "oklch(84% 0.013 272.5)",
+          "oklch(95% 0.004 272.5)"
+        ]
+      },
+      "inlet": {
+        "role": "primary",
+        "displayName": "Engraving Inlet (B5)",
+        "canonical": "#3B64DE",
+        "tonalRamp": [
+          "oklch(15% 0.042 266.1)",
+          "oklch(26% 0.111 266.1)",
+          "oklch(37% 0.180 266.1)",
+          "oklch(48% 0.192 266.1)",
+          "oklch(60% 0.192 266.1)",
+          "oklch(72% 0.143 266.1)",
+          "oklch(84% 0.078 266.1)",
+          "oklch(95% 0.023 266.1)"
+        ]
+      },
+      "engraving-mid": {
+        "role": "primary",
+        "displayName": "Replay Engraving Midtone (B4)",
+        "canonical": "#6489EF",
+        "tonalRamp": [
+          "oklch(15% 0.035 267.0)",
+          "oklch(26% 0.092 267.0)",
+          "oklch(37% 0.148 267.0)",
+          "oklch(48% 0.158 267.0)",
+          "oklch(60% 0.158 267.0)",
+          "oklch(72% 0.134 267.0)",
+          "oklch(84% 0.074 267.0)",
+          "oklch(95% 0.021 267.0)"
+        ]
+      },
+      "engraving-light": {
+        "role": "primary",
+        "displayName": "Replay Engraving Upper Midtone (B3)",
+        "canonical": "#9EB7FD",
+        "tonalRamp": [
+          "oklch(15% 0.023 268.8)",
+          "oklch(26% 0.060 268.8)",
+          "oklch(37% 0.098 268.8)",
+          "oklch(48% 0.104 268.8)",
+          "oklch(60% 0.104 268.8)",
+          "oklch(72% 0.088 268.8)",
+          "oklch(84% 0.049 268.8)",
+          "oklch(95% 0.014 268.8)"
+        ]
+      },
+      "engraving-highlight": {
+        "role": "primary",
+        "displayName": "Replay Engraving Highlight (B2)",
+        "canonical": "#CAD7FF",
+        "tonalRamp": [
+          "oklch(15% 0.013 271.0)",
+          "oklch(26% 0.033 271.0)",
+          "oklch(37% 0.054 271.0)",
+          "oklch(48% 0.057 271.0)",
+          "oklch(60% 0.057 271.0)",
+          "oklch(72% 0.049 271.0)",
+          "oklch(84% 0.027 271.0)",
+          "oklch(95% 0.007 271.0)"
+        ]
+      },
+      "inverse-muted": {
+        "role": "neutral",
+        "displayName": "Inverse Secondary",
+        "canonical": "#C0D0CA",
+        "tonalRamp": [
+          "oklch(15% 0.004 171.4)",
+          "oklch(26% 0.011 171.4)",
+          "oklch(37% 0.018 171.4)",
+          "oklch(48% 0.019 171.4)",
+          "oklch(60% 0.019 171.4)",
+          "oklch(72% 0.016 171.4)",
+          "oklch(84% 0.009 171.4)",
+          "oklch(95% 0.002 171.4)"
+        ]
+      },
+      "scale": {
+        "role": "neutral",
+        "displayName": "Reporting Scale Line",
+        "canonical": "#8AA7A2",
+        "tonalRamp": [
+          "oklch(15% 0.007 183.8)",
+          "oklch(26% 0.019 183.8)",
+          "oklch(37% 0.031 183.8)",
+          "oklch(48% 0.033 183.8)",
+          "oklch(60% 0.033 183.8)",
+          "oklch(72% 0.028 183.8)",
+          "oklch(84% 0.015 183.8)",
+          "oklch(95% 0.004 183.8)"
+        ]
+      },
+      "ice": {
+        "role": "secondary",
+        "displayName": "Ice, Confirmed Branch",
+        "canonical": "#ADF2ED",
+        "tonalRamp": [
+          "oklch(15% 0.015 190.4)",
+          "oklch(26% 0.040 190.4)",
+          "oklch(37% 0.063 190.4)",
+          "oklch(48% 0.069 190.4)",
+          "oklch(60% 0.069 190.4)",
+          "oklch(72% 0.059 190.4)",
+          "oklch(84% 0.032 190.4)",
+          "oklch(95% 0.009 190.4)"
+        ]
+      },
+      "buff": {
+        "role": "secondary",
+        "displayName": "Buff, Simulated Branch",
+        "canonical": "#F3D79A",
+        "tonalRamp": [
+          "oklch(15% 0.018 86.0)",
+          "oklch(26% 0.049 86.0)",
+          "oklch(37% 0.075 86.0)",
+          "oklch(48% 0.084 86.0)",
+          "oklch(60% 0.084 86.0)",
+          "oklch(72% 0.071 86.0)",
+          "oklch(84% 0.039 86.0)",
+          "oklch(95% 0.011 86.0)"
+        ]
+      },
+      "frozen": {
+        "role": "tertiary",
+        "displayName": "Hold Teal",
+        "canonical": "#164D61",
+        "tonalRamp": [
+          "oklch(15% 0.014 226.5)",
+          "oklch(26% 0.038 226.5)",
+          "oklch(37% 0.061 226.5)",
+          "oklch(48% 0.065 226.5)",
+          "oklch(60% 0.065 226.5)",
+          "oklch(72% 0.055 226.5)",
+          "oklch(84% 0.031 226.5)",
+          "oklch(95% 0.008 226.5)"
+        ]
+      },
+      "frozen-wash": {
+        "role": "tertiary",
+        "displayName": "Hold Teal Tint",
+        "canonical": "#DDF3F5",
+        "tonalRamp": [
+          "oklch(15% 0.005 203.4)",
+          "oklch(26% 0.014 203.4)",
+          "oklch(37% 0.022 203.4)",
+          "oklch(48% 0.023 203.4)",
+          "oklch(60% 0.023 203.4)",
+          "oklch(72% 0.020 203.4)",
+          "oklch(84% 0.011 203.4)",
+          "oklch(95% 0.003 203.4)"
+        ]
+      },
+      "released": {
+        "role": "tertiary",
+        "displayName": "Release Green",
+        "canonical": "#205846",
+        "tonalRamp": [
+          "oklch(15% 0.015 168.8)",
+          "oklch(26% 0.039 168.8)",
+          "oklch(37% 0.062 168.8)",
+          "oklch(48% 0.066 168.8)",
+          "oklch(60% 0.066 168.8)",
+          "oklch(72% 0.056 168.8)",
+          "oklch(84% 0.031 168.8)",
+          "oklch(95% 0.009 168.8)"
+        ]
+      },
+      "released-wash": {
+        "role": "tertiary",
+        "displayName": "Release Green Tint",
+        "canonical": "#E2F1E8",
+        "tonalRamp": [
+          "oklch(15% 0.004 159.7)",
+          "oklch(26% 0.012 159.7)",
+          "oklch(37% 0.019 159.7)",
+          "oklch(48% 0.020 159.7)",
+          "oklch(60% 0.020 159.7)",
+          "oklch(72% 0.017 159.7)",
+          "oklch(84% 0.009 159.7)",
+          "oklch(95% 0.003 159.7)"
+        ]
+      },
+      "refused": {
+        "role": "tertiary",
+        "displayName": "Refusal Rust",
+        "canonical": "#7F351D",
+        "tonalRamp": [
+          "oklch(15% 0.024 38.2)",
+          "oklch(26% 0.063 38.2)",
+          "oklch(37% 0.103 38.2)",
+          "oklch(48% 0.109 38.2)",
+          "oklch(60% 0.109 38.2)",
+          "oklch(72% 0.093 38.2)",
+          "oklch(84% 0.051 38.2)",
+          "oklch(95% 0.014 38.2)"
+        ]
+      },
+      "refused-wash": {
+        "role": "tertiary",
+        "displayName": "Refusal Rust Tint",
+        "canonical": "#FFE7D6",
+        "tonalRamp": [
+          "oklch(15% 0.008 57.6)",
+          "oklch(26% 0.020 57.6)",
+          "oklch(37% 0.033 57.6)",
+          "oklch(48% 0.035 57.6)",
+          "oklch(60% 0.035 57.6)",
+          "oklch(72% 0.030 57.6)",
+          "oklch(84% 0.016 57.6)",
+          "oklch(95% 0.005 57.6)"
+        ]
+      },
+      "pending": {
+        "role": "tertiary",
+        "displayName": "Pending Ochre",
+        "canonical": "#694C04",
+        "tonalRamp": [
+          "oklch(15% 0.019 82.7)",
+          "oklch(26% 0.051 82.7)",
+          "oklch(37% 0.077 82.7)",
+          "oklch(48% 0.088 82.7)",
+          "oklch(60% 0.088 82.7)",
+          "oklch(72% 0.075 82.7)",
+          "oklch(84% 0.041 82.7)",
+          "oklch(95% 0.011 82.7)"
+        ]
+      },
+      "pending-wash": {
+        "role": "tertiary",
+        "displayName": "Pending Ochre Tint",
+        "canonical": "#FBEDBF",
+        "tonalRamp": [
+          "oklch(15% 0.013 93.1)",
+          "oklch(26% 0.036 93.1)",
+          "oklch(37% 0.058 93.1)",
+          "oklch(48% 0.061 93.1)",
+          "oklch(60% 0.061 93.1)",
+          "oklch(72% 0.052 93.1)",
+          "oklch(84% 0.029 93.1)",
+          "oklch(95% 0.008 93.1)"
+        ]
+      },
+      "overdue": {
+        "role": "tertiary",
+        "displayName": "Overdue Claret",
+        "canonical": "#80273C",
+        "tonalRamp": [
+          "oklch(15% 0.027 10.2)",
+          "oklch(26% 0.071 10.2)",
+          "oklch(37% 0.115 10.2)",
+          "oklch(48% 0.123 10.2)",
+          "oklch(60% 0.123 10.2)",
+          "oklch(72% 0.104 10.2)",
+          "oklch(84% 0.058 10.2)",
+          "oklch(95% 0.016 10.2)"
+        ]
+      },
+      "overdue-wash": {
+        "role": "tertiary",
+        "displayName": "Overdue Claret Tint",
+        "canonical": "#FCE3E8",
+        "tonalRamp": [
+          "oklch(15% 0.006 4.0)",
+          "oklch(26% 0.016 4.0)",
+          "oklch(37% 0.026 4.0)",
+          "oklch(48% 0.028 4.0)",
+          "oklch(60% 0.028 4.0)",
+          "oklch(72% 0.024 4.0)",
+          "oklch(84% 0.013 4.0)",
+          "oklch(95% 0.004 4.0)"
+        ]
+      },
+      "error": {
+        "role": "tertiary",
+        "displayName": "Error Crimson",
+        "canonical": "#852D40",
+        "tonalRamp": [
+          "oklch(15% 0.027 10.7)",
+          "oklch(26% 0.070 10.7)",
+          "oklch(37% 0.114 10.7)",
+          "oklch(48% 0.121 10.7)",
+          "oklch(60% 0.121 10.7)",
+          "oklch(72% 0.103 10.7)",
+          "oklch(84% 0.057 10.7)",
+          "oklch(95% 0.016 10.7)"
+        ]
+      },
+      "error-wash": {
+        "role": "tertiary",
+        "displayName": "Error Crimson Tint",
+        "canonical": "#FCE6EC",
+        "tonalRamp": [
+          "oklch(15% 0.006 359.1)",
+          "oklch(26% 0.015 359.1)",
+          "oklch(37% 0.024 359.1)",
+          "oklch(48% 0.025 359.1)",
+          "oklch(60% 0.025 359.1)",
+          "oklch(72% 0.021 359.1)",
+          "oklch(84% 0.012 359.1)",
+          "oklch(95% 0.003 359.1)"
+        ]
+      },
+      "plate-lit": {
+        "role": "neutral",
+        "displayName": "Exhibit Light",
+        "canonical": "#244447",
+        "tonalRamp": [
+          "oklch(15% 0.010 203.4)",
+          "oklch(26% 0.023 203.4)",
+          "oklch(37% 0.034 203.4)",
+          "oklch(48% 0.038 203.4)",
+          "oklch(60% 0.034 203.4)",
+          "oklch(72% 0.025 203.4)",
+          "oklch(84% 0.015 203.4)",
+          "oklch(95% 0.004 203.4)"
+        ]
+      },
+      "plate-shade": {
+        "role": "neutral",
+        "displayName": "Exhibit Shade",
+        "canonical": "#132F32",
+        "tonalRamp": [
+          "oklch(15% 0.009 204.7)",
+          "oklch(26% 0.021 204.7)",
+          "oklch(37% 0.031 204.7)",
+          "oklch(48% 0.034 204.7)",
+          "oklch(60% 0.031 204.7)",
+          "oklch(72% 0.022 204.7)",
+          "oklch(84% 0.014 204.7)",
+          "oklch(95% 0.003 204.7)"
+        ]
+      },
+      "plate-edge": {
+        "role": "neutral",
+        "displayName": "Exhibit Lower Edge",
+        "canonical": "#1A393B",
+        "tonalRamp": [
+          "oklch(15% 0.009 201.0)",
+          "oklch(26% 0.022 201.0)",
+          "oklch(37% 0.033 201.0)",
+          "oklch(48% 0.037 201.0)",
+          "oklch(60% 0.033 201.0)",
+          "oklch(72% 0.024 201.0)",
+          "oklch(84% 0.015 201.0)",
+          "oklch(95% 0.004 201.0)"
+        ]
+      },
+      "plate-rule": {
+        "role": "neutral",
+        "displayName": "Exhibit Header Rule",
+        "canonical": "#56716E",
+        "tonalRamp": [
+          "oklch(15% 0.008 187.8)",
+          "oklch(26% 0.019 187.8)",
+          "oklch(37% 0.029 187.8)",
+          "oklch(48% 0.032 187.8)",
+          "oklch(60% 0.029 187.8)",
+          "oklch(72% 0.021 187.8)",
+          "oklch(84% 0.013 187.8)",
+          "oklch(95% 0.003 187.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "claim": {
+        "displayName": "Claim",
+        "purpose": "Landing hero headline only, set on two lines (“Tie asset freezes” / “to case authority.”). Schibsted Grotesk 650, clamp(48px, 4.85vw, 70px), line-height 1.045, -0.036em. Steps down to clamp(43px, 5.45vw, 56px) at 1000px, clamp(32px, 4.45vw, 40px) from 701 to 900px, clamp(36px, 10.4vw, 55px) at line-height 1.08 at 700px and below, and 33px at 370px. The engraving starts under its last phrase. The replay sets its own title in Public Sans 640 at clamp(2.45rem, 4.9vw, 4.35rem)."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Landing section headings: authority check and the two-hold case. Schibsted Grotesk 630, clamp(30px, 3vw, 42px), line-height 1.12, -0.028em. Reference sections (escrow, rule sets, deployment) ship smaller at clamp(26px, 2.4vw, 34px); the two closing lists at 620, clamp(24px, 2.4vw, 34px); Issuer controls at clamp(24px, 2.1vw, 32px)."
+      },
+      "title": {
+        "displayName": "Workspace Title",
+        "purpose": "The page title of the issuer workspace (Ledger, Escrow, Rule sets) with one line of context beneath. Schibsted Grotesk 650 at 3rem/1.13, -0.03em; 2.375rem/1.16 below 768px."
+      },
+      "decision": {
+        "displayName": "Decision",
+        "purpose": "The two outcome titles in the recorded exhibit, at equal size and weight. Schibsted Grotesk 630 at clamp(21px, 2.1vw, 32px), line-height 1.16, -0.026em; clamp(20px, 5.4vw, 27px) at 700px and below. The case heading above them uses 620 at clamp(22px, 2.1vw, 32px)."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "Workspace section headings: Case activity, Trades and each rule-set name. Schibsted Grotesk 640, 1.5rem, line-height 1.3, -0.022em. The operation dock heading and the escrow balance figure step up to 620 at 1.75rem/1.25, -0.025em; the notice deadline is 600 at clamp(1.3rem, 1.75vw, 1.65rem)/1.24."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading and interface text. Public Sans 400, 1rem/1.5. The hero paragraph runs clamp(16px, 1.32vw, 20px); prose stops at the 34em measure. Numerals are proportional in prose and tabular in case IDs, dates, counts and amounts."
+      },
+      "record": {
+        "displayName": "Record",
+        "purpose": "The decision line of a ledger record: the affected object and what happened to it. Public Sans 600, 1rem, line-height 1.44, allowed to wrap."
+      },
+      "authority": {
+        "displayName": "Authority",
+        "purpose": "The authority line under a decision, the last recorded state and row details. Public Sans 400, 0.875rem, line-height 1.5, in the body petrol."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Public Sans buttons and chips use 14px/1.35 at weight 600. Checker chips use weight 550. Desktop rail tabs use 15px at 550, or 650 when selected. Landing inputs are 15px, workspace inputs 16px."
+      },
+      "evidence": {
+        "displayName": "Evidence",
+        "purpose": "The evidence column of a record (time, ledger, transaction link), field hints, notes and footers. Public Sans 400, 0.8125rem, line-height 1.46. Times and ledger numbers use tabular lining figures."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "IBM Plex Mono 400, the only weight loaded, with synthetic faces disabled. Addresses, transaction hashes, contract symbols, contract errors, CLI output and JSON only. Inline code is max(12px, 0.91em), the .mono utility max(12px, 0.89em); the minimum is 12px."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-shadow",
+        "value": "0 2px 4px rgb(16 37 40 / 6%), 0 14px 32px -8px rgb(16 37 40 / 18%)",
+        "purpose": "One shadow and a shared 16px perimeter around the landing exhibit and the offline replay plate. The landing docket is white, the replay docket ink. Forced colours use an outline."
+      },
+      {
+        "name": "overlay-shadow",
+        "value": "0 2px 6px rgb(16 37 40 / 10%), 0 18px 44px -10px rgb(16 37 40 / 24%)",
+        "purpose": "A genuinely floating menu: the open Sections list in the landing header. Nothing else floats; the page, rail, dock, tables, checker and notice band are opaque flat fills with one functional seam."
+      },
+      {
+        "name": "focus-gap",
+        "value": "0 0 0 2px var(--sheet)",
+        "purpose": "Not elevation. The 2px white gap drawn under the 3px cobalt focus outline (offset 2px) on every :focus-visible, on light and ink surfaces alike. Forced colours drop it and use a Highlight outline, dashed with 3px clearance in the workspace."
+      },
+      {
+        "name": "selected-inset",
+        "value": "inset 0 0 0 1px var(--accent)",
+        "purpose": "Not elevation. A pressed chip on a light surface: a full inset cobalt outline over the pale cobalt fill. Chips on the ink checker use a solid pale cobalt fill with no inset."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover",
+        "value": "background-color 100ms ease-out, border-color 100ms ease-out",
+        "purpose": "Routine hover on buttons, chips and icon buttons. Link underlines thicken from 1px to 2px with no transition."
+      },
+      {
+        "name": "press",
+        "value": "transform 80ms ease-out",
+        "purpose": "An enabled button, chip or icon button moves 1px down inside its hit box while pressed (translateY(1px)). Disabled controls stay still."
+      },
+      {
+        "name": "settle-line",
+        "value": "settle-line 200ms cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The one authored moment. When a pointer changes the checker's verdict, the text updates at once and the evidence line beside it scales from 0.88 to 1 from its right edge. Keyboard activation and reduced motion get the final state immediately."
+      },
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "The settle curve, used only by settle-line."
+      },
+      {
+        "name": "replay-link",
+        "value": "color 100ms ease-out, transform 80ms ease",
+        "purpose": "Links and disclosure summaries in the offline replay; a pressed stage link moves 1px."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: no-preference) { … }",
+        "purpose": "Every transition and the settle animation are declared only under no-preference, so reduced motion gets static controls and immediate state. Native disclosures open immediately, the chevron turns without a transition, and pending states, receipts and feed refreshes have no entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "landing-rebalance",
+        "value": "max-width: 1000px"
+      },
+      {
+        "name": "landing-reference-stack",
+        "value": "max-width: 900px"
+      },
+      {
+        "name": "landing-tablet",
+        "value": "(min-width: 701px) and (max-width: 900px)"
+      },
+      {
+        "name": "landing-steps-stack",
+        "value": "max-width: 800px"
+      },
+      {
+        "name": "landing-phone",
+        "value": "max-width: 700px"
+      },
+      {
+        "name": "landing-narrow",
+        "value": "max-width: 370px"
+      },
+      {
+        "name": "app-compact",
+        "value": "max-width: 1199px"
+      },
+      {
+        "name": "app-tablet",
+        "value": "(min-width: 768px) and (max-width: 1199px)"
+      },
+      {
+        "name": "app-phone",
+        "value": "max-width: 767px"
+      },
+      {
+        "name": "app-trade-card-narrow",
+        "value": "max-width: 600px"
+      },
+      {
+        "name": "app-scale-labels",
+        "value": "@container (min-width: 561px)"
+      },
+      {
+        "name": "app-narrow",
+        "value": "max-width: 360px"
+      },
+      {
+        "name": "ledger-record-stack",
+        "value": "@container (max-width: 640px)"
+      },
+      {
+        "name": "trades-reflow",
+        "value": "@container (max-width: 710px)"
+      },
+      {
+        "name": "replay-compact",
+        "value": "max-width: 64rem"
+      },
+      {
+        "name": "replay-phone",
+        "value": "max-width: 47rem"
+      },
+      {
+        "name": "replay-narrow",
+        "value": "max-width: 22rem"
+      },
+      {
+        "name": "replay-wide-branches",
+        "value": "@container replay (width > 64em)"
+      },
+      {
+        "name": "replay-evidence-narrow",
+        "value": "@container evidence (max-width: 16em)"
+      },
+      {
+        "name": "replay-minimal",
+        "value": "@container replay (max-width: 18em)"
+      },
+      {
+        "name": "replay-short-desktop",
+        "value": "(min-width: 64rem) and (max-height: 50rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The one cobalt action per task: white 14px 600 label on cobalt, 44px minimum, 10px 16px padding, 8px corners. Hover darkens to cobalt hover, press goes to cobalt pressed and moves the face 1px. A wide signing control fills its form at 46px with the external arrow at the far end; disabled is secondary text on the well. The landing header's entry into the app is the same control filled with deep ink, hovering to the lighter ink field.",
+      "html": "<div class=\"ds-primary-demo\"><a class=\"ds-btn-primary\" href=\"#\">Open the testnet app <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a><a class=\"ds-btn-ink\" href=\"#\">Open the app <svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a><button type=\"button\" class=\"ds-btn-primary\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h17v13H3z M3 7l13-4v4 M20 12h-5v4h5\"/></svg>Connect Freighter</button><button type=\"button\" class=\"ds-btn-primary ds-btn-wide\">Open case · sign in Freighter <svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button type=\"button\" class=\"ds-btn-primary ds-btn-wide\" disabled>Open case and freeze · sign in Freighter <svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-primary-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 338px; } .ds-btn-primary { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; background: var(--accent, #244ac9); color: var(--sheet, #ffffff); } .ds-btn-primary svg { flex: none; } .ds-btn-primary:hover { background: var(--accent-hover, #19399e); color: var(--sheet, #ffffff); } .ds-btn-primary:active { background: var(--accent-pressed, #112a78); } .ds-btn-wide { width: 100%; min-height: 46px; justify-content: space-between; text-align: start; white-space: normal; } .ds-btn-primary:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-btn-primary:disabled, .ds-btn-primary:disabled:hover { cursor: not-allowed; background: var(--well, #ebece5); border-color: var(--line, #d6ded7); color: var(--muted, #55655f); } @media (prefers-reduced-motion: no-preference) { .ds-btn-primary { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-btn-primary:active:not(:disabled) { transform: translateY(1px); } } .ds-btn-ink { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; background: var(--rail, #102528); color: var(--sheet, #ffffff); } .ds-btn-ink svg { flex: none; } .ds-btn-ink:hover { background: var(--rail-hover, #294347); color: var(--sheet, #ffffff); } .ds-btn-ink:active { background: var(--ink, #14272a); } .ds-btn-ink:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-btn-ink:disabled, .ds-btn-ink:disabled:hover { cursor: not-allowed; background: var(--well, #ebece5); border-color: var(--line, #d6ded7); color: var(--muted, #55655f); } @media (prefers-reduced-motion: no-preference) { .ds-btn-ink { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-btn-ink:active:not(:disabled) { transform: translateY(1px); } }"
+    },
+    {
+      "name": "Secondary and Ghost Buttons",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary buttons use a 1px field edge on white. Ghost labels are cobalt on transparent, with ink text on the well on hover. The escrow account panel uses ink text on white for recovery. Desktop row actions and icon buttons are at least 36px and phone actions reserve 44×44px. Draft copying has a visible label. Icon buttons use the 8px control radius. The escrow ghost action has an ice hover, pale-cobalt press and muted disabled face.",
+      "html": "<div class=\"ds-quiet-demo\"><button type=\"button\" class=\"ds-btn-secondary\">Authorize · sign in Freighter</button><button type=\"button\" class=\"ds-btn-secondary\" aria-expanded=\"false\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h8m4 0h6M3 17h3m4 0h11M11 4v6 M7 14v6\"/></svg>Filters</button><button type=\"button\" class=\"ds-btn-secondary\" disabled>Clear filters</button><button type=\"button\" class=\"ds-btn-ghost\">Cancel</button><button type=\"button\" class=\"ds-btn-ghost ds-btn-row\">Release</button><button type=\"button\" class=\"ds-btn-ghost ds-btn-row\">Claw back</button><button type=\"button\" class=\"ds-btn-ghost ds-btn-row\">Close</button><button type=\"button\" class=\"ds-btn-secondary\">Copy draft</button></div>",
+      "css": ".ds-quiet-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-btn-secondary { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; background: var(--sheet, #ffffff); border-color: var(--edge, #74857e); color: var(--ink, #14272a); } .ds-btn-secondary svg { flex: none; } .ds-btn-secondary:hover { background: var(--well, #ebece5); color: var(--ink, #14272a); } .ds-btn-secondary:active { background: var(--selected, #e4eafe); color: var(--accent-pressed, #112a78); } .ds-btn-secondary:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-btn-secondary:disabled, .ds-btn-secondary:disabled:hover { cursor: not-allowed; background: var(--well, #ebece5); border-color: var(--line, #d6ded7); color: var(--muted, #55655f); } @media (prefers-reduced-motion: no-preference) { .ds-btn-secondary { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-btn-secondary:active:not(:disabled) { transform: translateY(1px); } } .ds-btn-ghost { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; background: transparent; color: var(--accent, #244ac9); } .ds-btn-ghost svg { flex: none; } .ds-btn-ghost:hover { background: var(--well, #ebece5); color: var(--ink, #14272a); } .ds-btn-ghost:active { background: var(--selected, #e4eafe); color: var(--accent-pressed, #112a78); } .ds-btn-row { min-height: 36px; padding: 4px 8px; } .ds-btn-ghost:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-btn-ghost:disabled, .ds-btn-ghost:disabled:hover { cursor: not-allowed; background: var(--well, #ebece5); border-color: var(--line, #d6ded7); color: var(--muted, #55655f); } @media (prefers-reduced-motion: no-preference) { .ds-btn-ghost { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-btn-ghost:active:not(:disabled) { transform: translateY(1px); } } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; min-height: 36px; padding: 4px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); background: transparent; color: var(--accent, #244ac9); cursor: pointer; } .ds-icon-btn:hover { background: var(--well, #ebece5); } .ds-icon-btn:active { background: var(--selected, #e4eafe); color: var(--accent-pressed, #112a78); } .ds-icon-btn:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } @media (prefers-reduced-motion: no-preference) { .ds-icon-btn { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-icon-btn:active { transform: translateY(1px); } } @media (max-width: 700px) { .ds-btn-row, .ds-icon-btn { min-width: 44px; min-height: 44px; } }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "White label on error crimson, only on the submit that actually claws back or seizes; the label names the operation and the trade. Hover and press both go to petrol ink. The simulation, signing and refusal path is the same as any other write.",
+      "html": "<div class=\"ds-destructive-demo\"><button type=\"button\" class=\"ds-btn-destructive\">Claw back · sign in Freighter</button><button type=\"button\" class=\"ds-btn-destructive\">Seize trade 8</button><button type=\"button\" class=\"ds-btn-destructive\" disabled>Seize trade 8</button></div>",
+      "css": ".ds-destructive-demo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } .ds-btn-destructive { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 10px 16px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); text-decoration: none; cursor: pointer; background: var(--error, #852d40); color: var(--sheet, #ffffff); } .ds-btn-destructive svg { flex: none; } .ds-btn-destructive:hover { background: var(--ink, #14272a); color: var(--sheet, #ffffff); } .ds-btn-destructive:active { background: var(--ink, #14272a); } .ds-btn-destructive:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-btn-destructive:disabled, .ds-btn-destructive:disabled:hover { cursor: not-allowed; background: var(--well, #ebece5); border-color: var(--line, #d6ded7); color: var(--muted, #55655f); } @media (prefers-reduced-motion: no-preference) { .ds-btn-destructive { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-btn-destructive:active:not(:disabled) { transform: translateY(1px); } }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Persistent 14px 600 label, native control, 13px hint. One 44px height on white with the 1px field edge and 8px corners; 12px leading inset in the workspace. A genuine select keeps the native picker and draws the house chevron 12px from the end inside a 36px inset. The textarea opens at three lines and stays vertically resizable. Cobalt caret, cobalt focus outline with a white gap, error crimson edge and message on an invalid value, raw input preserved.",
+      "html": "<form class=\"ds-field-demo\" onsubmit=\"return false\"><label class=\"ds-field\"><span class=\"ds-field-label\">Authority</span><select class=\"ds-input\"><option>Court order</option><option>Regulatory directive</option><option>FIU instruction</option><option>Sanctions designation</option></select><span class=\"ds-field-hint\">May freeze and claw back under the Jurisdiction A rule set.</span></label><label class=\"ds-field\"><span class=\"ds-field-label\">Order reference</span><input class=\"ds-input\" placeholder=\"Order or directive number\"><span class=\"ds-field-hint\">Your browser hashes this text with SHA-256. Only the hash goes on chain. You must verify the order, authority and target.</span></label><label class=\"ds-field\"><span class=\"ds-field-label\">Accounts to freeze (up to 20)</span><textarea class=\"ds-input\" rows=\"3\" placeholder=\"One G… or C… address per line\" spellcheck=\"false\"></textarea><span class=\"ds-field-hint\">Leave empty to open the case without freezing.</span></label><label class=\"ds-field\"><span class=\"ds-field-label\">Authorize a holder</span><input class=\"ds-input ds-input-mono\" value=\"GATP\" aria-invalid=\"true\" aria-describedby=\"ds-holder-error\" spellcheck=\"false\"><span class=\"ds-field-hint\">The account needs a trustline first. Frozen accounts are refused.</span></label><p class=\"ds-field-error\" id=\"ds-holder-error\">Enter a G… account to authorize.</p></form>",
+      "css": ".ds-field-demo { display: grid; gap: 16px; max-width: 338px; color: var(--ink, #14272a); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); } .ds-field { display: grid; gap: 6px; min-width: 0; align-content: start; } .ds-field-label { font-size: 14px; font-weight: 600; } .ds-input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px 8px 12px; border: var(--rule-line, 1px) solid var(--edge, #74857e); border-radius: var(--radius-input, 8px); background: var(--sheet, #ffffff); color: var(--ink, #14272a); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); caret-color: var(--accent, #244ac9); } textarea.ds-input { min-height: 90px; resize: vertical; field-sizing: content; } .ds-input::placeholder { opacity: 1; color: var(--muted, #55655f); font-family: var(--body, \"Public Sans\", system-ui, sans-serif); } .ds-input-mono { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-size: 14px; } select.ds-input { appearance: none; padding-inline-end: 36px; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23405255' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E\"); background-repeat: no-repeat; background-position: right 12px center; } .ds-input:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-input[aria-invalid=\"true\"] { border-color: var(--error, #852d40); } .ds-field-hint { color: var(--muted, #55655f); font-size: 13px; line-height: 1.46; } .ds-field-error { margin: 0; color: var(--error, #852d40); font-size: 14px; } @media (forced-colors: active) { select.ds-input { appearance: auto; background-image: none; } }"
+    },
+    {
+      "name": "Semantic State",
+      "kind": "chip",
+      "description": "Routine ledger states use plain text. Holds, unresolved signatures, pending rules, refusals, overdue reporting and errors use their semantic pairs. In the recorded account archive, a released hold has a green inset. A deployed rule set uses pale cobalt. An unresolved submitted receipt retains its action, signer and explorer link and gives its primary position to Check transaction status.",
+      "html": "<div class=\"ds-state-demo\"><div class=\"ds-state-row\"><span class=\"ds-status ds-status-frozen\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5v14 M16 5v14\"/></svg>Hold in force</span><span class=\"ds-status ds-status-pending\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2\"/></svg>Pending</span><span class=\"ds-status ds-status-refused\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 18 18 6\"/></svg>Refused</span><span class=\"ds-status ds-status-overdue\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 10 17H2z M12 9v4m0 3v.1\"/></svg>Overdue</span><span class=\"ds-status ds-status-released\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Hold released</span><span class=\"ds-status ds-status-live\">Deployed on testnet</span></div><div class=\"ds-receipt\" data-tone=\"pending\"><div class=\"ds-receipt-verdict\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2\"/></svg><strong>Awaiting your signature in Freighter</strong></div><p>Open case 1796065797 and freeze 1&nbsp;account</p><small>Signer · <a class=\"ds-receipt-mono\" href=\"#\">GAI4…LSLR</a></small></div><div class=\"ds-receipt\" data-tone=\"refused\"><div class=\"ds-receipt-verdict\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 18 18 6\"/></svg><strong>Refused in simulation</strong></div><p>Claw back 5&nbsp;RBK from GATP…H4YG under case 1796033914</p><small>Signer · <a class=\"ds-receipt-mono\" href=\"#\">GAI4…LSLR</a></small><p>Never signed. <code>AuthorityNotPermitted · </code><code>Error(Contract, #5)</code></p></div><div class=\"ds-receipt\" data-tone=\"error\"><div class=\"ds-receipt-verdict\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 10 17H2z M12 9v4m0 3v.1\"/></svg><strong>Signature declined</strong></div><p>Release GATP…H4YG from case 1796033914</p><small>Signer · <a class=\"ds-receipt-mono\" href=\"#\">GAI4…LSLR</a></small></div><div class=\"ds-receipt\" data-tone=\"done\"><div class=\"ds-receipt-verdict\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg><strong>Confirmed</strong></div><p>Close case 1796065797</p><small>Signer · <a class=\"ds-receipt-mono\" href=\"#\">GAI4…LSLR</a></small><small>Ledger 6,008,457</small><a class=\"ds-receipt-tx\" href=\"#\"><span class=\"ds-receipt-sr\">Inspect transaction </span><code>bb4ccc…bf75</code><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div>",
+      "css": ".ds-state-demo { display: grid; gap: 12px; max-width: 440px; color: var(--ink, #14272a); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); font-variant-numeric: lining-nums tabular-nums; } .ds-state-row { display: flex; flex-wrap: wrap; gap: 8px; } .ds-status { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 7px; border-radius: var(--radius-status, 4px); font-size: 12px; font-weight: 650; line-height: 1.4; color: var(--body-color, #405255); background: var(--well, #ebece5); } .ds-status svg, .ds-receipt svg { flex: none; } .ds-status-frozen { color: var(--frozen, #164d61); background: var(--frozen-wash, #ddf3f5); } .ds-status-released { color: var(--released, #205846); background: var(--released-wash, #e2f1e8); } .ds-status-refused { color: var(--refused, #7f351d); background: var(--refused-wash, #ffe7d6); } .ds-status-pending { color: var(--pending, #694c04); background: var(--pending-wash, #fbedbf); } .ds-status-overdue { color: var(--overdue, #80273c); background: var(--overdue-wash, #fce3e8); } .ds-status-live { color: var(--accent, #244ac9); background: var(--selected, #e4eafe); } .ds-receipt { display: grid; gap: 4px; padding: 10px 12px; font-size: 14px; background: var(--well, #ebece5); color: var(--text-2, #405255); overflow-wrap: anywhere; } .ds-receipt p { margin: 0; } .ds-receipt-verdict { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; } .ds-receipt[data-tone=\"pending\"] { background: var(--pending-wash, #fbedbf); color: var(--pending, #694c04); } .ds-receipt[data-tone=\"refused\"] { background: var(--refused-wash, #ffe7d6); color: var(--refused, #7f351d); } .ds-receipt[data-tone=\"error\"] { background: var(--error-wash, #fce6ec); color: var(--error, #852d40); } .ds-receipt small { font-size: 13px; } .ds-receipt code, .ds-receipt-mono { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: max(.89em, 12px); } .ds-receipt a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-receipt a:hover { text-decoration-thickness: 2px; } .ds-receipt a:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-receipt-tx { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; width: fit-content; } .ds-receipt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } @media (forced-colors: active) { .ds-receipt { border: 1px solid CanvasText; } }"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "description": "The persistent 180px workspace rail on the paper canvas with one seam to the white record area: mark and wordmark, exactly three text destinations with glyphs in an arrow-key tablist, and the environment as text with the network glyph at the foot. The selected destination takes the full deep-ink fill with white 650 text; the others hover on the well. The rail narrows to 152px below 1200px and becomes a masthead with horizontal tabs below 768px.",
+      "html": "<aside class=\"ds-rail\" aria-label=\"Issuer workspace\"><a class=\"ds-rail-brand\" href=\"#\" aria-label=\"Rulebook home\"><svg class=\"ds-mark-svg\" width=\"25\" height=\"25\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect class=\"ds-mark-bg\" width=\"32\" height=\"32\" rx=\"7\"/><path class=\"ds-mark-lines\" d=\"M6.5 10h11m-11 6h11m-11 6h7m8-15v18m0-15h4\"/></svg><b>Rulebook</b></a><div class=\"ds-rail-nav\"><div class=\"ds-rail-tabs\" role=\"tablist\" aria-label=\"Workspace sections\"><button type=\"button\" role=\"tab\" aria-selected=\"true\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16v16H4z M8 4v16 M11 9h6 M11 14h6\"/></svg><span>Ledger</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m3 8 5-4 5 4 M8 4v12 M21 16l-5 4-5-4 M16 20V8\"/></svg><span>Escrow</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5h6c2 0 3 1 3 2 0-1 1-2 3-2h6v14h-6c-2 0-3 1-3 2 0-1-1-2-3-2H3z M12 7v14\"/></svg><span>Rule sets</span></button></div></div><span class=\"ds-rail-env\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 3 9 9-9 9-9-9z M9 12h6\"/></svg>Stellar Testnet</span></aside>",
+      "css": ".ds-rail { box-sizing: border-box; display: flex; flex-direction: column; width: 180px; min-height: 380px; padding: 20px 12px; background: var(--canvas, #f6f5ef); border-inline-end: 1px solid var(--line, #d6ded7); color: var(--ink, #14272a); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); } .ds-rail-brand { display: inline-flex; width: fit-content; gap: 6px; align-items: center; margin-inline: 8px; color: var(--ink, #14272a); text-decoration: none; } .ds-rail-brand b { white-space: nowrap; font: 700 24px/1 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.04em; } .ds-rail .ds-mark-svg { flex: none; border-radius: 7px; } .ds-rail .ds-mark-bg { fill: var(--brand, #244ac9); } .ds-rail .ds-mark-lines { fill: none; stroke: var(--sheet, #ffffff); stroke-width: 2.2; stroke-linecap: square; } .ds-rail-nav { margin-block: 56px 20px; } .ds-rail-tabs { display: flex; flex-direction: column; gap: 4px; } .ds-rail-tabs button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 14px; border: 0; border-radius: var(--radius-button, 8px); background: transparent; color: var(--text-2, #405255); font: 550 15px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); text-align: start; cursor: pointer; } .ds-rail-tabs svg, .ds-rail-env svg { flex: none; } .ds-rail-tabs [aria-selected=\"true\"] { background: var(--rail, #102528); color: var(--sheet, #ffffff); font-weight: 650; } @media (hover: hover) { .ds-rail-tabs button:hover { background: var(--well, #ebece5); } .ds-rail-tabs [aria-selected=\"true\"]:hover { background: var(--rail-hover, #294347); } } .ds-rail-env { box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; width: calc(100% - 16px); margin: auto 8px 0; padding: 16px 7px 3px; border-block-start: 1px solid var(--line, #d6ded7); font-size: 12px; font-weight: 650; line-height: 1.4; white-space: nowrap; } .ds-rail a:focus-visible, .ds-rail-tabs button:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } @media (forced-colors: active) { .ds-rail-tabs [aria-selected=\"true\"] { outline: 2px solid Highlight; outline-offset: -2px; font-weight: bold; } }"
+    },
+    {
+      "name": "Decision Junction Exhibit",
+      "kind": "card",
+      "refersTo": "exhibit",
+      "description": "The landing plate uses one 16px perimeter with one shadow and a white docket. Seven contours connect the headline to an ice ring at the confirmed freeze and a buff stop at the recorded refusal. At 700px and below, one shared stem divides into two paths in a 48–64px lane. The docket labels the time as the reporting deadline and places the prepared draft on a separate line below it. The ink docket in the replay keeps the deadline attached to the case.",
+      "html": "<article class=\"ds-exhibit\" aria-labelledby=\"ds-exhibit-case\"><div class=\"ds-exhibit-ink\"><header class=\"ds-exhibit-head\"><h2 id=\"ds-exhibit-case\">Case <span class=\"ds-num\">1796033914</span></h2><span>Recorded · Stellar Testnet</span></header><p class=\"ds-exhibit-authority\">Simulated FIU instruction</p><div class=\"ds-junction\"><svg class=\"ds-engraving\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 326 224\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"ds-freeze-line\"><stop stop-color=\"var(--inlet, #3b64de)\"/><stop offset=\".74\" stop-color=\"var(--ice, #adf2ed)\"/></linearGradient><linearGradient id=\"ds-burn-line\"><stop stop-color=\"var(--inlet, #3b64de)\"/><stop offset=\".78\" stop-color=\"var(--buff, #f3d79a)\"/></linearGradient></defs><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 95.05 C101.06 97, 156.48 -11, 231.46 13.4 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 95.05 C117.36 95.5, 149.96 88, 215.16 105.5 S280.36 141, 317 141\"/></g><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 95.7 C101.06 97, 156.48 -3, 231.46 16.6 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 95.7 C117.36 96, 149.96 93, 215.16 109 S280.36 141, 317 141\"/></g><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 96.35 C101.06 97, 156.48 5, 231.46 19.8 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 96.35 C117.36 96.5, 149.96 98, 215.16 112.5 S280.36 141, 317 141\"/></g><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 97 C101.06 97, 156.48 13, 231.46 23 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 97 C117.36 97, 149.96 103, 215.16 116 S280.36 141, 317 141\"/></g><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 97.65 C101.06 97, 156.48 21, 231.46 26.2 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 97.65 C117.36 97.5, 149.96 108, 215.16 119.5 S280.36 141, 317 141\"/></g><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 98.3 C101.06 97, 156.48 29, 231.46 29.4 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 98.3 C117.36 98, 149.96 113, 215.16 123 S280.36 141, 317 141\"/></g><g fill=\"none\"><path stroke=\"url(#ds-freeze-line)\" d=\"M0 98.95 C101.06 97, 156.48 37, 231.46 32.6 S293.4 35, 310 35\"/><path stroke=\"url(#ds-burn-line)\" d=\"M0 98.95 C117.36 98.5, 149.96 118, 215.16 126.5 S280.36 141, 317 141\"/></g><path class=\"ds-ring\" d=\"M317 35h.01\"/><path class=\"ds-ring-core\" d=\"M317 35h.01\"/><path class=\"ds-stop\" d=\"M317 132v18\"/></svg><div class=\"ds-outcome\"><h3>900&nbsp;RBK frozen</h3><span>Ledger <span class=\"ds-num\">6,002,077</span></span><a href=\"#\" aria-label=\"Inspect freeze transaction 85b4c4…7225\"><code>85b4c4…7225</code><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div><div class=\"ds-outcome ds-outcome-denied\"><h3>Clawback refused</h3><span>CLI simulation · error 5</span><a href=\"#\"><code>AuthorityNotPermitted</code><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a></div></div></div><div class=\"ds-docket\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2\"/></svg><a href=\"#\"><span>Reporting deadline</span><time datetime=\"2026-12-01T10:20:30.000Z\">1 Dec 2026 · 10:20:30 UTC</time><small class=\"ds-docket-state\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"/></svg> Draft prepared</small></a><a class=\"ds-read-case\" href=\"#\"><span>Read the recorded case</span><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></a></div></article>",
+      "css": ".ds-exhibit { position: relative; max-width: 700px; min-width: 0; background: var(--sheet, #ffffff); border-radius: var(--radius-panel, 16px); box-shadow: var(--sheet-shadow, 0 2px 4px rgb(16 37 40 / 6%), 0 14px 32px -8px rgb(16 37 40 / 18%)); color: var(--ink, #14272a); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); } .ds-exhibit-ink { color: var(--sheet, #ffffff); border-radius: var(--radius-panel, 16px) var(--radius-panel, 16px) 0 0; padding: 24px 0; background: linear-gradient(142deg, var(--plate-lit, #244447) 0%, var(--plate-shade, #132f32) 24%, var(--rail, #102528) 58%, var(--plate-edge, #1a393b) 100%); } .ds-exhibit-head, .ds-exhibit-authority { margin-inline: 28px; } .ds-exhibit-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; border-bottom: 1px solid var(--plate-rule, #56716e); padding-bottom: 16px; } .ds-exhibit-head h2 { margin: 0; font: 620 clamp(22px, 2.1vw, 32px)/1.16 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.026em; } .ds-exhibit-head > span { color: var(--inverse-muted, #c0d0ca); font-size: 13px; } .ds-exhibit-authority { margin-block: 16px 0; font-size: 15px; font-weight: 550; } .ds-junction { display: grid; position: relative; margin-top: 12px; grid-template-columns: 51% minmax(0, 1fr); grid-template-rows: repeat(2, minmax(101px, auto)); padding-block: 6px; } .ds-engraving { position: absolute; inset: 0 auto 0 0; width: 51%; height: 100%; overflow: visible; pointer-events: none; } .ds-engraving path { vector-effect: non-scaling-stroke; } .ds-engraving g { stroke-width: 1.25px; } .ds-engraving .ds-ring { fill: none; stroke: var(--ice, #adf2ed); stroke-width: 16.5px; stroke-linecap: round; } .ds-engraving .ds-ring-core { fill: none; stroke: var(--rail, #102528); stroke-width: 11.5px; stroke-linecap: round; } .ds-engraving .ds-stop { fill: none; stroke: var(--buff, #f3d79a); stroke-width: 3px; stroke-linecap: round; } .ds-outcome { grid-column: 2; min-width: 0; align-self: center; padding: 10px 16px 10px 8px; line-height: 1.4; } .ds-outcome h3 { margin: 0; font: 630 clamp(21px, 2.1vw, 32px)/1.16 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.026em; } .ds-outcome > span { display: block; color: var(--inverse-muted, #c0d0ca); font-size: 14px; margin-block: 6px 1px; } .ds-outcome a { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; font-size: 14px; color: var(--ice, #adf2ed); text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-outcome a:hover { text-decoration-thickness: 2px; } .ds-outcome-denied a { color: var(--buff, #f3d79a); } .ds-outcome code { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: max(12px, .91em); } .ds-exhibit svg { flex: none; } .ds-num, .ds-exhibit time { font-variant-numeric: tabular-nums; } .ds-docket { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 16px 24px; } .ds-docket > a:first-of-type { color: var(--ink, #14272a); text-decoration: none; } .ds-docket > a:first-of-type:hover time { text-decoration: underline; } .ds-docket > a:first-of-type > span { display: block; color: var(--muted, #55655f); font-size: 13px; } .ds-docket time { font-size: clamp(14px, 1.2vw, 17px); font-weight: 600; } .ds-read-case { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; width: fit-content; margin-left: auto; font-size: 14px; font-weight: 550; color: var(--accent, #244ac9); text-decoration: none; } .ds-read-case > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-read-case > svg { margin-inline-start: .2em; } .ds-read-case:hover { color: var(--accent-hover, #19399e); } .ds-read-case:hover > span { text-decoration-thickness: 2px; } .ds-read-case:active { color: var(--accent-pressed, #112a78); } .ds-exhibit a:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } @media (forced-colors: active) { .ds-engraving { display: none; } .ds-exhibit { border: 1px solid CanvasText; } } .ds-docket-state { display:flex; align-items:center; gap:5px; margin-top:4px; color:var(--muted,#55655f); font-size:12px; }"
+    },
+    {
+      "name": "Authority Check",
+      "kind": "custom",
+      "description": "An authority-list lookup against the selected rule-set file in the watcher feed. The four authorities use a 2×2 choice group with a reserved 12px selection check. Conditional headings identify the chosen action. The reason, source and checked date remain visible. Technical detail contains the rule file, contract call and applicable error. Only the evidence line settles over 200ms.",
+      "html": "<div class=\"ds-checker\"><div class=\"ds-check-controls\"><fieldset><legend>Rule set</legend><div class=\"ds-choices\"><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Ghana · pending</button><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Nigeria · deployed</button></div></fieldset><fieldset><legend>Authority on the case</legend><div class=\"ds-choices ds-authorities\"><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Court order</button><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Regulatory directive</button><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>FIU instruction</button><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Sanctions designation</button></div></fieldset><fieldset><legend>Action</legend><div class=\"ds-choices\"><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Freeze an account</button><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"true\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Claw back funds</button><button type=\"button\" class=\"ds-check-chip\" aria-pressed=\"false\"><svg aria-hidden=\"true\" width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>Seize an escrow trade</button></div></fieldset></div><div class=\"ds-verdict\"><div class=\"ds-verdict-head\"><h3>Would refuse clawback</h3><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M6 18 18 6\"/></svg><span class=\"ds-verdict-line\" data-settle=\"true\" aria-hidden=\"true\"></span></div><p>FIU instruction is outside the Nigeria rule set’s list of authorities for clawback.</p><div class=\"ds-verdict-source\"><a class=\"ds-rule-source\" href=\"https://www.cbn.gov.ng/Out/2026/CCD/REGULATIONS%20FOR%20THE%20OPERATIONS%20OF%20NON-SECURITY%20VIRTUAL%20ASSETS%20IN%20NIGERIA.pdf\"><span>Regulations for the Operations of Non-Security Virtual Assets in Nigeria</span><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a><span>37.3(a)-(b), 26.8.2</span><small>Sources checked <time datetime=\"2026-11-21\">2026-11-21</time></small></div><details><summary>Technical detail</summary><p>Rule file <code>rules/ng.json</code> · <code>case_authorities.clawback</code></p><p>Contract call <code>case_freeze.clawback</code></p><p>Expected error <code>AuthorityNotPermitted</code> · <code>Error(Contract, #5)</code></p></details></div></div>",
+      "css": ".ds-checker { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); border-radius: var(--radius-panel, 16px); background: var(--rail, #102528); color: var(--sheet, #ffffff); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); } .ds-check-controls, .ds-verdict { padding: clamp(24px, 2.8vw, 40px); } .ds-check-controls { display: grid; align-content: center; gap: 22px; } .ds-check-controls fieldset { min-width: 0; margin: 0; padding: 0; border: 0; } .ds-check-controls legend { padding: 0 0 8px; font-weight: 600; font-size: 14px; color: var(--inverse-muted, #c0d0ca); } .ds-choices { display: flex; flex-wrap: wrap; gap: 8px; } .ds-check-chip { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: var(--rule-line, 1px) solid var(--edge, #74857e); border-radius: var(--radius-chip, 6px); background: transparent; color: var(--sheet, #ffffff); font: 550 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); cursor: pointer; } .ds-checker svg { flex: none; } .ds-check-chip[aria-pressed=\"false\"] > svg { visibility: hidden; } .ds-check-chip:hover { background: var(--rail-hover, #294347); } .ds-check-chip[aria-pressed=\"true\"] { color: var(--ink, #14272a); background: var(--selected, #e4eafe); border-color: var(--selected, #e4eafe); } .ds-check-chip:active { background: var(--inverse-muted, #c0d0ca); color: var(--ink, #14272a); } .ds-check-chip:focus-visible, .ds-verdict a:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } .ds-verdict { display: grid; gap: 12px; align-content: center; border-left: 1px solid var(--text-2, #405255); } .ds-verdict-head { display: flex; align-items: center; gap: 12px; } .ds-verdict h3 { margin: 0; font: 600 clamp(30px, 2.9vw, 42px)/1.1 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.022em; } .ds-verdict-head > svg, .ds-verdict-line { color: var(--buff, #f3d79a); } .ds-verdict-line { position: relative; flex: 1; height: 1px; background: currentColor; } .ds-verdict-ok .ds-verdict-head > svg, .ds-verdict-ok .ds-verdict-line { color: var(--ice, #adf2ed); } .ds-verdict code { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: max(12px, .91em); overflow-wrap: anywhere; } .ds-verdict > code { color: var(--inverse-muted, #c0d0ca); } .ds-verdict p { margin: 0; max-width: 34em; font-size: 16px; font-weight: 500; } .ds-verdict-source { display: grid; gap: 4px; padding: 12px 0 0; border-top: 1px solid var(--text-2, #405255); color: var(--inverse-muted, #c0d0ca); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; } .ds-verdict-source small { font-size: 12px; } .ds-verdict a { color: var(--ice, #adf2ed); } .ds-rule-source { display: block; width: fit-content; text-decoration: none; text-wrap: pretty; } .ds-rule-source > span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-rule-source:hover > span { text-decoration-thickness: 2px; } .ds-rule-source > svg { margin-inline-start: .2em; vertical-align: -.12em; } @media (max-width: 700px) { .ds-checker { grid-template-columns: minmax(0, 1fr); } .ds-check-controls, .ds-verdict { padding: 20px 16px; } .ds-check-controls { gap: 18px; } .ds-verdict { border-left: 0; border-top: 1px solid var(--text-2, #405255); } .ds-check-chip { min-width: 44px; min-height: 44px; } } @media (prefers-reduced-motion: no-preference) { .ds-check-chip { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-check-chip:active { transform: translateY(1px); } .ds-verdict-line[data-settle=\"true\"] { animation: ds-settle-line 200ms cubic-bezier(.16, 1, .3, 1); transform-origin: right center; } @keyframes ds-settle-line { from { transform: scaleX(.88); } to { transform: scaleX(1); } } } @media (forced-colors: active) { .ds-checker { border: 1px solid CanvasText; } .ds-check-chip[aria-pressed=\"true\"] { outline: 2px solid Highlight; outline-offset: -3px; } } .ds-check-controls .ds-authorities { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:29rem } .ds-authorities button { text-align:start; justify-content:start } .ds-verdict summary { color:var(--ice, #adf2ed); cursor:pointer; min-height:36px; align-content:center } @media(max-width:700px){ .ds-verdict summary {min-height:44px} }"
+    },
+    {
+      "name": "Ledger Record",
+      "kind": "custom",
+      "refersTo": "ledger",
+      "description": "Case activity as square rows on the white sheet, one 1px seam between them. A day group on the canvas labels the columns: the decision with its authority beneath, the last recorded state, and the evidence (the opening time and receipt for a case; the UTC time, ledger and transaction link for an event). An ordinary two-line record ships at a 62px minimum with 12px inline padding and grows for notices and row actions; routine states are plain words and only an active hold earns a tinted inset. Borderless event chips sit above with a 4px gap and a pale cobalt pressed fill. When the list container is 640px or narrower the evidence moves under the decision. Closed-case disclosures hold the opening reference and officer. Dense filter chips start at 34px. The record padding is 8px vertically and 12px horizontally.",
+      "html": "<section class=\"ds-ledger\" aria-label=\"Case activity\"><header class=\"ds-ledger-title\"><h2>Case activity</h2><span>29&nbsp;deployment events</span></header><div class=\"ds-ledger-filters\"><button type=\"button\" class=\"ds-filter-chip\" aria-pressed=\"true\">All</button><button type=\"button\" class=\"ds-filter-chip\" aria-pressed=\"false\">Opened</button><button type=\"button\" class=\"ds-filter-chip\" aria-pressed=\"false\">Frozen</button><button type=\"button\" class=\"ds-filter-chip\" aria-pressed=\"false\">Released</button><button type=\"button\" class=\"ds-filter-chip\" aria-pressed=\"false\">Clawed back</button><button type=\"button\" class=\"ds-filter-chip\" aria-pressed=\"false\">Seized</button></div><ul class=\"ds-ledger-rows\"><li class=\"ds-day\"><strong>30 Nov 2026</strong><span class=\"ds-day-state\">Last recorded state</span><span class=\"ds-day-evidence\">Evidence</span></li><li class=\"ds-event\"><div class=\"ds-record\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"/></svg><div class=\"ds-decision\"><strong>Case 1796065797</strong><details class=\"ds-authority\"><summary>Court order</summary>ref <code>1c2850…a8f5</code> · by <a href=\"#\">you</a></details></div><span class=\"ds-row-state\">Closed</span><div class=\"ds-evidence\"><div class=\"ds-evidence-meta\"><time datetime=\"2026-11-30T19:10:05Z\">Opened 19:10:05&nbsp;UTC</time></div><a class=\"ds-tx\" href=\"#\"><span class=\"ds-link-text\">Opening receipt</span><code class=\"ds-link-text\">bb4ccc…bf75</code><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div></li><li class=\"ds-event\"><div class=\"ds-record\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5v14 M16 5v14\"/></svg><div class=\"ds-decision\"><strong><a class=\"ds-addr\" href=\"#\">GATP…H4YG</a> frozen</strong><div class=\"ds-authority\">FIU instruction · Case 1796033914<span class=\"ds-extra\">900&nbsp;RBK held</span></div></div><span class=\"ds-row-state\"><span class=\"ds-hold\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 5v14 M16 5v14\"/></svg>Hold in force</span></span><div class=\"ds-evidence\"><div class=\"ds-evidence-meta\"><time datetime=\"2026-11-30T10:20:30Z\">10:20:30&nbsp;UTC</time><span>Ledger 6,002,077</span></div><a class=\"ds-tx\" href=\"#\" aria-label=\"Inspect transaction 85b4c4…7225\"><code class=\"ds-link-text\">85b4c4…7225</code><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div><div class=\"ds-acts\"><button type=\"button\" class=\"ds-row-action\">Release</button><button type=\"button\" class=\"ds-row-action\" title=\"The rule set doesn't list this authority for clawback; the contract will refuse.\">Claw back (not permitted)</button></div></li><li class=\"ds-event\"><div class=\"ds-record\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 4h10v8H3z M12 14h8v6h-8z M17 5l3 3-3 3 M14 8h6\"/></svg><div class=\"ds-decision\"><strong>Trade 8 seized</strong><div class=\"ds-authority\">Court order · Case 1796056048<span class=\"ds-extra\">1&nbsp;RBK burned · Other trades untouched</span></div></div><span class=\"ds-row-state\"></span><div class=\"ds-evidence\"><div class=\"ds-evidence-meta\"><time datetime=\"2026-11-30T16:27:55Z\">16:27:55&nbsp;UTC</time><span>Ledger 6,006,486</span></div><a class=\"ds-tx\" href=\"#\" aria-label=\"Inspect transaction 9ba53f…a99f\"><code class=\"ds-link-text\">9ba53f…a99f</code><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\"><path d=\"M4 10 10 4 M4.5 4H10v5.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div></div></li></ul></section>",
+      "css": ".ds-ledger { container-type: inline-size; max-width: 810px; background: var(--sheet, #ffffff); color: var(--ink, #14272a); font: 400 16px/1.5 var(--body, \"Public Sans\", system-ui, sans-serif); font-variant-numeric: lining-nums tabular-nums; } .ds-ledger-title { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px; } .ds-ledger-title h2 { margin: 0; font: 640 24px/1.3 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.022em; } .ds-ledger-title > span { color: var(--muted, #55655f); font-size: 13px; } .ds-ledger-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 10px 8px; } .ds-filter-chip { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 4px 12px; border: 0; border-radius: var(--radius-chip, 6px); background: transparent; color: var(--text-2, #405255); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); cursor: pointer; } .ds-filter-chip:hover { background: var(--well, #ebece5); } .ds-filter-chip[aria-pressed=\"true\"] { background: var(--selected, #e4eafe); color: var(--accent, #244ac9); box-shadow: inset 0 0 0 var(--rule-line, 1px) var(--accent, #244ac9); } .ds-filter-chip:active { background: var(--selected, #e4eafe); color: var(--accent-pressed, #112a78); } .ds-ledger-rows { list-style: none; margin: 0; padding: 0; } .ds-day, .ds-record { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(74px, .38fr) minmax(195px, .58fr); gap: 4px 12px; align-items: start; } .ds-day { padding: 9px 12px; background: var(--canvas, #f6f5ef); color: var(--text-2, #405255); font-size: 13px; } .ds-day strong { grid-column: 1 / 3; } .ds-day-state { grid-column: 3; } .ds-day-evidence { grid-column: 4; } .ds-event { border-block-end: 1px solid var(--line, #d6ded7); } .ds-record { min-height: 62px; padding: 8px 12px; line-height: 1.45; } .ds-record > * { min-width: 0; } .ds-ledger svg { flex: none; } .ds-record > svg { margin-top: 3px; color: var(--text-2, #405255); } .ds-decision strong { display: block; font-size: 16px; line-height: 1.44; font-weight: 600; overflow-wrap: anywhere; } .ds-authority, .ds-row-state { color: var(--text-2, #405255); font-size: 14px; line-height: 1.5; } .ds-extra { display: block; color: var(--muted, #55655f); font-size: 13px; } .ds-hold { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 7px; border-radius: var(--radius-status, 4px); font-size: 12px; font-weight: 650; line-height: 1.4; color: var(--frozen, #164d61); background: var(--frozen-wash, #ddf3f5); } .ds-evidence { display: flex; align-items: flex-start; flex-direction: column; gap: 0; font-size: 13px; line-height: 1.46; color: var(--text-2, #405255); } .ds-evidence-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; } .ds-evidence-meta time { white-space: nowrap; } .ds-ledger a { color: var(--accent, #244ac9); text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-ledger a:hover { color: var(--accent-hover, #19399e); text-decoration-thickness: 2px; } .ds-ledger code, .ds-addr { font-family: var(--mono, \"IBM Plex Mono\", ui-monospace, monospace); font-weight: 400; font-size: max(.89em, 12px); } .ds-tx { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; max-width: 100%; text-decoration: none; } .ds-tx code { font-size: 13px; } .ds-link-text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } .ds-tx:hover .ds-link-text { text-decoration-thickness: 2px; } .ds-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 0 12px 12px; } .ds-row-action { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 4px 8px; border: var(--rule-line, 1px) solid transparent; border-radius: var(--radius-button, 8px); background: transparent; color: var(--accent, #244ac9); font: 600 14px/1.35 var(--body, \"Public Sans\", system-ui, sans-serif); cursor: pointer; } .ds-row-action:hover { background: var(--well, #ebece5); color: var(--ink, #14272a); } .ds-row-action:active { background: var(--selected, #e4eafe); color: var(--accent-pressed, #112a78); } .ds-ledger a:focus-visible, .ds-ledger button:focus-visible { outline: var(--rule-indicator, 3px) solid var(--brand, #244ac9); outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet, #ffffff); } @container (max-width: 640px) { .ds-record { grid-template-columns: 16px minmax(0, 1fr) auto; column-gap: 8px; padding: 10px 4px 4px; } .ds-record > svg { width: 16px; } .ds-row-state { max-width: 115px; } .ds-evidence { grid-column: 2 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 14px; } .ds-day { display: block; padding-inline: 4px; } .ds-day span { display: none; } } @media (prefers-reduced-motion: no-preference) { .ds-filter-chip, .ds-row-action { transition: background-color 100ms ease-out, border-color 100ms ease-out, transform 80ms ease-out; } .ds-filter-chip:active, .ds-row-action:active { transform: translateY(1px); } } @media (forced-colors: active) { .ds-filter-chip[aria-pressed=\"true\"] { outline: 2px solid Highlight; outline-offset: -2px; font-weight: bold; } }"
+    },
+    {
+      "name": "Notice Scale",
+      "kind": "custom",
+      "description": "Deployment notices show the earliest reporting deadline, draft preparation and overdue count. The graduated scale plots the known event, generation time within the interval, and rule deadline. Queue entries lead with action, case and account. Review draft exposes the original selectable text, source transaction, rule window and Copy draft. Stale overdue entries qualify what the feed records. Review is available without a wallet. The queue toggle describes relative timing. A without-delay draft identifies its ledger event time. The scale’s feed label joins the ruler at a band width of 561px when sufficiently far from either end.",
+      "html": "<section class=\"ds-notice\" aria-labelledby=\"ds-notices-heading\"><div class=\"ds-notice-band\"><div class=\"ds-clock-head\"><h2 id=\"ds-notices-heading\"><svg class=\"ds-glyph\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 7v5l3 2\"></path></svg>Deployment notices</h2><button class=\"ds-clock-toggle\" type=\"button\" aria-expanded=\"false\" aria-controls=\"ds-notice-list\" aria-describedby=\"ds-earliest-notice-timing\" aria-label=\"Show 10 deployment notices\"><span>10&nbsp;notices</span><svg class=\"ds-glyph\" aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></div><span class=\"ds-sr-only\" id=\"ds-earliest-notice-timing\">Earliest reporting deadline · <span class=\"ds-measure\">due in 3h 53m</span></span><div class=\"ds-clock-record\"><div class=\"ds-clock-due\"><span>Earliest reporting deadline</span><strong><time datetime=\"2026-12-01T10:18:40.000Z\">1 Dec 2026 · <span class=\"ds-measure\">10<span class=\"ds-time-colon\">:</span>18<span class=\"ds-time-colon\">:</span>40&nbsp;UTC</span></time></strong></div><div class=\"ds-clock-case\"><div><b>Case 1796033913</b><span class=\"ds-clock-draft\"><svg class=\"ds-glyph\" aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6\"></path></svg>Draft prepared</span></div><span>CBN · NFIU if relevant</span></div></div><div class=\"ds-clock-scale\"><span class=\"ds-sr-only\">Ledger event 30 Nov 2026 · 10:18:40&nbsp;UTC. Feed generated 1 Dec 2026 · 05:56:56&nbsp;UTC. Deadline 1 Dec 2026 · 10:18:40&nbsp;UTC.</span><div class=\"ds-clock-track\" aria-hidden=\"true\"><svg viewBox=\"0 0 240 14\" preserveAspectRatio=\"none\"><path d=\"M0 6.5H240\" fill=\"none\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M10 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M20 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M30 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M40 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M50 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M60 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M70 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M80 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M90 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M100 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M110 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M120 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M130 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M140 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M150 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M160 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M170 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M180 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M190 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M200 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M210 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M220 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path><path d=\"M230 7v4\" stroke=\"currentColor\" vector-effect=\"non-scaling-stroke\"></path></svg><i data-position=\"81.82\" style=\"left:81.82424074074073%\"></i></div><div class=\"ds-clock-labels\" aria-hidden=\"true\" data-near-edge=\"true\"><span>Ledger event</span><span class=\"ds-scale-feed\" style=\"left:clamp(3.7em, 81.82424074074073%, calc(100% - 3.7em))\">Feed generated</span><span class=\"ds-measure\">24h deadline</span></div></div></div><div id=\"ds-notice-list\" hidden></div></section>",
+      "css": ".ds-notice { max-width:810px; font:400 16px/1.5 var(--body,\"Public Sans\",system-ui,sans-serif); font-variant-numeric:lining-nums tabular-nums; } .ds-notice * { box-sizing:border-box; } .ds-notice h2,.ds-notice p { margin:0; } .ds-notice .ds-clock-toggle { font-family:inherit; line-height:inherit; cursor:pointer; } .ds-notice .ds-clock-toggle[aria-expanded=\"true\"] .ds-glyph { rotate:180deg; } .ds-notice .ds-clock-toggle:focus-visible { outline:3px solid var(--accent,#244ac9); outline-offset:2px; box-shadow:0 0 0 2px var(--sheet,#fff); } .ds-notice .ds-glyph { flex:none; vertical-align:middle; } .ds-notice .ds-measure { white-space:nowrap; } .ds-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; } .ds-record-status { display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border-radius:4px; font-size:12px; font-weight:650; } .ds-status-overdue { color:var(--overdue,#80273c); background:var(--overdue-wash,#fce3e8); } .ds-notice-band { container-type: inline-size; padding: 16px 20px; border-radius: var(--radius-panel, 16px); background: var(--rail, #102528); color: var(--sheet, #fff); } .ds-clock-head, .ds-clock-record { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 4px 16px; } .ds-clock-head { position: relative; margin-bottom: 4px; } .ds-clock-head h2 { display: flex; align-items: center; gap: 8px; font: 620 1.0625rem/1.35 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.015em; } .ds-clock-head h2 .ds-glyph { color: var(--ice, #adf2ed); } .ds-clock-record { grid-template-columns: minmax(0,1.2fr) minmax(0,.85fr); } .ds-clock-due > span, .ds-clock-case span, .ds-queue-late > span { color: var(--inverse-muted, #c0d0ca); font-size: .8125rem; } .ds-clock-due > strong { display: block; margin-top: 2px; font: 600 clamp(1.3rem,1.75vw,1.65rem)/1.24 var(--display, \"Schibsted Grotesk\", system-ui, sans-serif); letter-spacing: -.026em; } .ds-time-colon { font-family: var(--body, \"Public Sans\", system-ui, sans-serif); font-variant-numeric: proportional-nums; } .ds-clock-case { display: grid; gap: 2px; } .ds-clock-case > div, .ds-clock-draft { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; } .ds-clock-draft { gap: 4px; } .ds-clock-case b { font-size: .9375rem; } .ds-clock-toggle { display: inline-flex; align-items: center; justify-content: end; gap: 6px; min-height: 44px; padding: 0 4px; margin-block: -4px; border: 0; border-radius: var(--radius-chip, 6px); background: transparent; color: var(--sheet, #fff); font-size: .8125rem; } .ds-clock-toggle::after { content: \"\"; position: absolute; inset: 0; } .ds-queue-late { display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; margin-top: 8px; } .ds-clock-empty { margin-top: 4px; } .ds-clock-scale { margin-top: 12px; } .ds-clock-track { position: relative; height: 14px; color: var(--scale, #8aa7a2); } .ds-clock-track svg { width: 100%; height: 14px; display: block; } .ds-clock-track::before, .ds-clock-track::after { content: \"\"; position: absolute; inset: 0 auto auto 0; width: 2px; height: 13px; background: var(--ice, #adf2ed); } .ds-clock-track::after { left: auto; right: 0; background: var(--buff, #f3d79a); } .ds-clock-track i { position: absolute; width: 9px; height: 9px; border-radius: 50%; top: 2px; translate: -50% 0; background: var(--ice, #adf2ed); } .ds-clock-labels { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; color: var(--inverse-muted, #c0d0ca); font-size: .75rem; line-height: 1.5; } .ds-clock-labels > .ds-measure { grid-area: 1 / 2; text-align: end; } .ds-scale-feed { grid-area: 2 / 1 / auto / -1; justify-self: center; display: inline-flex; align-items: center; gap: 6px; } .ds-scale-feed::before { content: \"\"; width: 6px; height: 6px; border-radius: var(--radius-round, 50%); background: var(--ice, #adf2ed); } @container (min-width: 561px) { .ds-clock-labels:not([data-near-edge]) .ds-scale-feed { position: absolute; grid-area: auto; justify-self: start; top: 0; translate: -50% 0; } .ds-clock-labels:not([data-near-edge]) .ds-scale-feed::before { display: none; } } @media (max-width:767px) { .ds-notice-band { padding: 14px 16px 16px; } .ds-clock-head { gap: 4px 8px; } .ds-clock-record { grid-template-columns: 1fr; gap: 4px; } .ds-clock-due > strong { font-size: 1.375rem; line-height: 1.26; } .ds-clock-case { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; } .ds-clock-case b, .ds-clock-case span { font-size: .8125rem; } .ds-clock-scale { margin-top: 10px; } .ds-clock-labels { font-size: .75rem; } } @media (hover:hover) { .ds-clock-toggle:hover { background: var(--rail-hover, #294347); } } @media (forced-colors:active) { .ds-clock-track, .ds-clock-toggle::after { display: none; } .ds-clock-labels, .ds-clock-labels[data-near-edge] { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; min-height: 0; color: CanvasText; } .ds-clock-labels .ds-scale-feed, .ds-clock-labels:not([data-near-edge]) .ds-scale-feed { position: static; translate: none; } .ds-clock-labels .ds-scale-feed::before { display: none; } .ds-notice-band { border: 1px solid CanvasText; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The decision junction",
+    "overview": "Trace an instruction from its authority to the limit of its reach. On the landing, an engraved line leaves the words “case authority” and divides on a dark plate. An open ring marks a confirmed freeze with its ledger receipt. A stop marks a refused clawback with its recorded simulation. Both outcomes carry equal typographic weight. In the workspace a straight, graduated line dates a reporting obligation. The reporting deadline and the prepared draft have separate labels. An officer can inspect the original notice or check a submitted transaction by hash.\n\nCase 1796033914 anchors the introduction even when the watcher is unavailable. Its authority label reads “Simulated FIU instruction” at every viewport. The separate account sample follows the active feed. The offline replay carries the freeze, CLI refusal and original watcher draft. Keep the exact distinctions among simulated, submitted, confirmed, drafted and filed.",
+    "keyCharacteristics": [],
+    "rules": [
+      {
+        "name": "Control density",
+        "section": "components",
+        "body": "Primary controls are at least 44px, desktop landing chips 40px, filter chips 34px, row actions, icon buttons and hold/draft disclosures 36px. Reserve 44×44px on phones, with distinct targets for the signer, recovery action and legal citation."
+      },
+      {
+        "name": "Working insets",
+        "section": "layout",
+        "body": "Use 28px 24px 32px for the desktop operation dock, a 16px phone inset, and 8px by 12px in ledger rows with a 62px minimum. The spacing scale includes the smaller optical gaps and intermediate layout steps in the frontmatter. The mark has a 7px radius and floating Sections uses the 16px panel radius. Canvas is the body background. Porcelain marks the operation dock and checker section. Compact action bodies use 24px horizontally at 768–1199px and 16px through 767px. Small glyph and baseline exceptions and fluid section gaps are listed in DESIGN.md."
+      },
+      {
+        "name": "Recorded time",
+        "section": "layout",
+        "body": "Connect each desktop caption to its elapsed instant. At 800px and below, put the same 60-second scale inside each transition, drawn through that event with a single elapsed label. The labelled overlap covers +40s to +50s. Pair each UTC instant with its ledger receipt."
+      },
+      {
+        "name": "Review and recovery",
+        "section": "components",
+        "body": "View case activity applies the active case filter. What can still move explains the separate issuer revoke. The optional role panel starts collapsed and Review draft works without a wallet. Capture the signed hash before sending. Let the original signer check it once per activation with a 15-second limit, or start a new action during a read. Show other signers’ receipts read-only. A confirmed lookup refreshes the account and ledger and clears the originating draft as a normal confirmation would. Same-tab session storage retains unresolved receipts for the deployment."
+      },
+      {
+        "name": "Browser surfaces",
+        "section": "motion",
+        "body": "App and replay underlines sit .2em below text. Routine transitions use 100ms, press 80ms. Only the checker evidence line scales from .88 to 1 over 200ms."
+      }
+    ],
+    "dos": [
+      "Use a ring and stop when one documented instruction supports both outcomes.",
+      "Put each actual source next to the decision it substantiates.",
+      "Use a straight calibrated scale for a single reporting interval.",
+      "Keep jurisdiction names in the policy or case they describe.",
+      "Reserve mono for strings a machine consumes or returns.",
+      "All shipped product text and controls are HTML."
+    ],
+    "donts": [
+      "Do not suggest that a simulation reached the ledger, a notice was filed, a stale read reflects current state, or that Rulebook can attribute changes made outside its contracts.",
+      "Avoid signifiers borrowed from official seals, decorative kickers, status dots on environment names, isolated side bars on rounded controls, ornamental grid lines, glass, noise filters, gradient text and stacked dummy sheets."
+    ]
+  }
+}
