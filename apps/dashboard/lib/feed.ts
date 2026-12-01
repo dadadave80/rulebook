@@ -33,7 +33,7 @@ export async function getFeed(): Promise<Feed> {
   const paths = configured
     ? [configured]
     : [
-        path.join(base, "data/feed.json"),
+        path.join(/*turbopackIgnore: true*/ base, "data/feed.json"),
         path.join(base, "deployments/testnet-feed.json"),
       ];
   for (const [index, file] of paths.entries()) {

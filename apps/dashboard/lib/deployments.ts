@@ -56,12 +56,12 @@ export async function manifestRows(): Promise<Manifest[]> {
 }
 export async function verifiedPolicy(d: Manifest) {
   const archived = path.join(
-    path.dirname(manifestPath()),
+    /*turbopackIgnore: true*/ path.dirname(manifestPath()),
     "rules",
     d.policy_hash + ".json",
   );
   const bytes = await readFile(/*turbopackIgnore: true*/ archived).catch(() =>
-    readFile(/*turbopackIgnore: true*/ path.resolve(base, d.rules)),
+    readFile(path.resolve(/*turbopackIgnore: true*/ base, d.rules)),
   );
   if (hash(bytes) !== d.policy_hash)
     throw new Error("Policy file digest mismatch.");
