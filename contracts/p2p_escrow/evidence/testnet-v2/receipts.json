@@ -1,0 +1,212 @@
+{
+  "network": "testnet",
+  "jurisdiction": "NG",
+  "fixture": "Mock legal orders and mock KYC. Fixed stock issued before the v2 issuer lock.",
+  "asset": "RBKV2:GDGFVCWZKDYKIUWTOXIRT6ZVNG3KPEQJKCLZOVYOHF5Y5BUVDQARJ56V",
+  "contracts": {
+    "case_freeze": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO",
+    "p2p_escrow": "CCBFX62X4ON6BZSQJX22RPNJKEKHSSBATM7FRUNASLFOFQX5CLFN34QO",
+    "reserve_guard": null
+  },
+  "officer": "GCOFRMLH4KRBU57YZRVC32JRZT57RJHYNM2C6TBIOXYDSOEJSX3KSXYD",
+  "seller": "GBXWQPNLRA6W6NQ6LGSMXSYC6ZMAWZWR3HMAFUMN2ZOHE7U35PJ3RMPS",
+  "buyer": "GA3W3DUQOGKTFZMONGJVMQMW5N5FYTMNYVUUZZPURW4Q2HP5TZBFTNBB",
+  "checks": {
+    "escrow_balance": "0",
+    "buyer_hold_count": 0,
+    "release_trade": {
+      "id": "1",
+      "status": "Released"
+    },
+    "rejected_then_refunded_trade": {
+      "id": "2",
+      "expiry": "1796156981",
+      "rejected_at": "1796156896",
+      "status": "Refunded"
+    },
+    "source_hashes": {
+      "case_freeze": "368eff7adbde3af9fb9ff679883043208494ddd649ea98ec7589bbce75c12470",
+      "p2p_escrow": "c701d48f7259c1aa9f0de187566d469f264a34a95893953d79090b54c6b8e4bf"
+    },
+    "issuer_flags_set_before_trustlines": true,
+    "governor": "2-of-3",
+    "officer": "2-of-3",
+    "issuer_locked": true
+  },
+  "transactions": {
+    "accounts": {
+      "hash": "c3c413afbbe612fb2515364a4a3511b6130e094c244988802ec54f41b236511b",
+      "ledger": 6026589,
+      "status": "SUCCESS"
+    },
+    "issuer_flags": {
+      "hash": "880004d5729cebec457b5718cacc7dce7aab883b4f7dddabcde6a9dc26cd085d",
+      "ledger": 6026590,
+      "status": "SUCCESS"
+    },
+    "governor_multisig": {
+      "hash": "f0404969dd2af4dd8a1bbe9b980afd193ee1b0ded6b87f7a668f175ffd613477",
+      "ledger": 6026591,
+      "status": "SUCCESS"
+    },
+    "seller_trustline": {
+      "hash": "e6b0b8cdac90e300f006a0761d9225997536dd3921f4688d97363d5069bfe48a",
+      "ledger": 6026592,
+      "status": "SUCCESS"
+    },
+    "buyer_trustline": {
+      "hash": "0e3a2ae6caa26c0ad564bc6dc263eaa30c9b930b3fc3ab3266a94b40a1b01510",
+      "ledger": 6026593,
+      "status": "SUCCESS"
+    },
+    "asset_contract": {
+      "hash": "d8c3c9645f8dd163cead4eee85fccdcf744c08fc9319176e9f63baafb82661a3",
+      "ledger": 6026594,
+      "status": "SUCCESS",
+      "result": "CBTZZEBUHY5AP6ALUHDELMESOSJVJNJVWE4ZR2EXYSNUCHZX26JKMIZJ"
+    },
+    "case_code": {
+      "hash": "2dedffd3c2d0c55629b531dc60e07050b9515576f00a5efe2b973cdeb5601236",
+      "ledger": 6026595,
+      "status": "SUCCESS"
+    },
+    "escrow_code": {
+      "hash": "acb6e2fdcf5413f375b6b4c1d18b285e64b68074e2afabbfb9a00a4c390a7aee",
+      "ledger": 6026596,
+      "status": "SUCCESS"
+    },
+    "officer_multisig": {
+      "hash": "3dfc55a1d1516e19a59cee3eb155f30cbe68d691379b79e96ff295a6b9499e26",
+      "ledger": 6026625,
+      "status": "SUCCESS"
+    },
+    "case_instance": {
+      "hash": "b69f00322e4c56891ede17f8c30866128af6ab71c01647e2fb11b48236abb91c",
+      "ledger": 6026627,
+      "status": "SUCCESS",
+      "result": "CAMDNUPRFH2D3AS4PAT3A5EJLHIIAJVDMGR6GW5O5N4EVWUTP3F524HO"
+    },
+    "escrow_instance": {
+      "hash": "7c32b70321fa7f8cf2df72707e42e5c81a61b38f48b659d9065829936eba43fc",
+      "ledger": 6026628,
+      "status": "SUCCESS",
+      "result": "CCBFX62X4ON6BZSQJX22RPNJKEKHSSBATM7FRUNASLFOFQX5CLFN34QO"
+    },
+    "handover": {
+      "hash": "0564a5e9bda3c12613b15a8c3e1c40a3cad906d58b1bee84cb1fa9eb2dc2a0a3",
+      "ledger": 6026629,
+      "status": "SUCCESS"
+    },
+    "officer_allowed": {
+      "hash": "d31dbb0293412d3c44496794db208fa6afe31c2c614df4ca1ed351a5b543a61c",
+      "ledger": 6026630,
+      "status": "SUCCESS"
+    },
+    "onboard_seller": {
+      "hash": "4a03c12ae9583dbdfdda49f8de12436b909d8fda0702797685524b72faf660be",
+      "ledger": 6026631,
+      "status": "SUCCESS"
+    },
+    "onboard_buyer": {
+      "hash": "d9dfe30ec364e88b2c05b529b4c2e3cabca255eb0a5c9cb867e12f02d257520c",
+      "ledger": 6026632,
+      "status": "SUCCESS"
+    },
+    "onboard_escrow": {
+      "hash": "2209328e8c35c8a767330df093d9bbe0b2f9cef902b0f210ce478171a277a6db",
+      "ledger": 6026633,
+      "status": "SUCCESS"
+    },
+    "initial_fixed_stock": {
+      "hash": "b6c875dd78ed68576dbc6c9db7a5006406ee41f3a02c42ad81aab90ead981448",
+      "ledger": 6026634,
+      "status": "SUCCESS"
+    },
+    "issuer_lock": {
+      "hash": "4f000a46890c85ec4004d761ad4c35b4c1c4cd3dc6be933accd0fab283f05569",
+      "ledger": 6026635,
+      "status": "SUCCESS"
+    },
+    "open_release_trade": {
+      "hash": "9a590e6ea948eee881e4c2e9fb3ec65605d1e93a69afd0023e7f9feda954cee4",
+      "ledger": 6026643,
+      "status": "SUCCESS",
+      "result": "1"
+    },
+    "release": {
+      "hash": "1ca60e5ca0f210f6c270d88090dc01b7c3d8256f354d3cf04ad9c19181b2e646",
+      "ledger": 6026645,
+      "status": "SUCCESS"
+    },
+    "open_refund_trade": {
+      "hash": "35304a8a673dccbc6008a0d47934aeafbf54f3435dc7cc324548824e9f6e9e4b",
+      "ledger": 6026646,
+      "status": "SUCCESS",
+      "result": "2"
+    },
+    "freeze": {
+      "hash": "e6abba129dd36df3ab5769f26704d298eedb2930729e2e0f0a678541874007e0",
+      "ledger": 6026648,
+      "status": "SUCCESS"
+    },
+    "blocked_transfer": {
+      "hash": "92c9bee15574ba33f8399124063878d37507974099a783cc61e50b44523326f5",
+      "ledger": 6026649,
+      "status": "FAILED",
+      "operation_result": "paymentNotAuthorized"
+    },
+    "blocked_release": {
+      "hash": "f7d9bafd5c869d0bfb1d2e79ec6678cf4ec74d4474aa1524f44b9b82671dbc1c",
+      "ledger": 6026650,
+      "status": "FAILED",
+      "operation_result": "invokeHostFunctionTrapped",
+      "contract_error": 9,
+      "contract_error_name": "BuyerFrozen"
+    },
+    "court_order": {
+      "hash": "918dce16cf5c657c7a0acb73673b9ad7f1e6d1e73b2d3a9b7abb6434ab153a82",
+      "ledger": 6026651,
+      "status": "SUCCESS"
+    },
+    "clawback": {
+      "hash": "d98b29a9b0d69eb85cd481a8e0a8c1aa6b2aacf7ffcc8eb770673637b1fa9af3",
+      "ledger": 6026652,
+      "status": "SUCCESS"
+    },
+    "delisting_order": {
+      "hash": "a199e01a882afd50becd30847b353e1a7db85cada4a973f068a2fb842914ad47",
+      "ledger": 6026653,
+      "status": "SUCCESS"
+    },
+    "unfreeze": {
+      "hash": "c8b0e14db98924fef200b62cb5549f2e24d6c539698806ff864a3d1aebfc176d",
+      "ledger": 6026654,
+      "status": "SUCCESS"
+    },
+    "successful_transfer": {
+      "hash": "b36fd9ea6f6d1082c7f705d5409f5f4775c8eeeb03031dbcb352153ed171cc4c",
+      "ledger": 6026655,
+      "status": "SUCCESS"
+    },
+    "case_closed_1001": {
+      "hash": "f56b9e5e81837dba3a6deb802bb41cd8a7a64cc24b836f46d1efc25bd3315716",
+      "ledger": 6026656,
+      "status": "SUCCESS"
+    },
+    "case_closed_1002": {
+      "hash": "0a141019d330e241c4d5b7c52dfc34cb383eb1b660a645cdc1aae0bb980d2ccb",
+      "ledger": 6026657,
+      "status": "SUCCESS"
+    },
+    "case_closed_1003": {
+      "hash": "809c414439236946a174257b8cdcd26421d447441da130b8625c739e40cf1374",
+      "ledger": 6026658,
+      "status": "SUCCESS"
+    },
+    "refund": {
+      "hash": "8a51669185b0c3e76c9fcce68c0ee8e1042ae6a6d51863f43771f497d9d4031e",
+      "ledger": 6026668,
+      "status": "SUCCESS"
+    }
+  }
+}
